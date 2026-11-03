@@ -16,6 +16,18 @@
 
 ## 更新日志
 
+### 2026-11-03
+- **回链：** 原本读完即「死路」的 5 篇文档（[AI-SE](AI-SE.html)、[AI-Architecture](AI-Architecture.html)、[AI-Engineering](AI-Engineering.html)、[AI-Audit-PPT](AI-Audit-PPT.html)、[Workflow → Agent](workflow-to-agent.html)）补上「← 返回文档索引」——族Ⅰ 页脚药丸描边、族Ⅱ 页脚栏描边、PPT 左下角 HUD，均沿用本页 token，打印时隐藏
+- **配图：** `Images/Workflow vs Agent.png`（1.2MB）转 WebP q85 → **117KB**（缩至 1/10，分辨率仍为 1197×1089）；两篇带图文档补 `width` / `height`、`decoding="async"`，并用 `fetchpriority="high"`（两张图都在首屏，不用 `loading="lazy"`），消除布局抖动
+- **分享：** 8 篇补齐 `description`、`og:title/description/type/locale/site_name`、`theme-color`（按各自配色家族取值）与内联 SVG favicon（data URI，不新增文件）。**未加** `og:image` / `og:url`：仓库尚无可确认的线上域名，宁可留空也不写错链接
+- **主题互通：** `AI-SE` / `AI-Architecture` 接入 `talks.theme`（`<head>` 首屏前恢复），四个色点补 `type` / `aria-label` / `aria-pressed`，`theme-color` 随主题同步；与索引页来回跳转不再被重置回深色
+- **索引徽章：** `NEW` 不再手写 —— 按条目 `<time datetime>` 现算（45 天窗口，已有 `BETA` 的条目不重复挂），当前只有「AI 的下一步」命中；无 JS 时不出徽章
+- **无障碍：** 架构图 `<svg role="img" aria-label>`、主题按钮 `aria-pressed`、PPT 导航 `role="group"` + 翻页圆点 `aria-label` / `aria-current`（运行时挂载）、Token 图表 `role="img"`、PPT 收尾页 `h1 → h2`（全篇单一 `h1`）、`workflow-to-agent` 页脚改语义化 `<footer aria-label>`
+- **减动效：** `AI-SE` / `AI-Architecture` 的无限 pulse 补 `prefers-reduced-motion: reduce`——规则必须写在样式表末尾，否则会被后面的 `.pulse-dot` 同优先级覆盖
+- **打印：** PPT 打印时 `#deck` 由 `fixed` 转静态流、每页分页、隐藏 canvas 背景与翻页 UI；`workflow-to-agent` 打印强制 `.reveal` 可见（否则可能印在动画中途的透明态）并隐藏回链
+- **修复：** `AI-Architecture` 卡片网格由固定 `repeat(4, 1fr)` 改 `auto-fit`，375px 下的横向溢出（39px）消失，卡片宽度从 72px 恢复到 311px
+- **文案：** 索引 hero 的「更新」改为「最新」——该值取的是最新文档日期，不是站点更新时间，避免与 README 更新日志的日期混淆
+
 ### 2026-10-27
 - **调整：** 文档索引 ([index.html](index.html)) 不再列出 README —— README 面向仓库维护者，不属于这个阅读索引的目标内容；列表条目 9 → 8，`文档` 计数、空态筛选计数与页长同步收敛，末尾条目为 AI-SE。README 仍可从 GitHub 仓库首页进入
 

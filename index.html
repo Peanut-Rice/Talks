@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Talks — 文档索引</title>
+  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talks">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Talks — 文档索引">
+  <meta property="og:description" content="Talks 文档索引 — AI 学习记录与架构推演的静态文档集合，可按关键词筛选。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23020617'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%2322d3ee'/%3E%3C/svg%3E">
   <meta name="description" content="Talks 文档索引 — AI 学习记录与架构推演的静态文档集合，可按关键词筛选。">
   <script>
     // 首屏前恢复主题（避免闪烁）；同时标记 JS 可用 —— 筛选器只在有 JS 时出现
@@ -448,7 +455,7 @@
       <p class="hero-lead">AI 学习记录 — 从能讲清结构，到能讲给人用，再到问自己怎样才算真的懂</p>
       <div class="hero-meta">
         <span class="meta"><span class="meta-k">文档</span><span class="meta-v" id="doc-count">08</span></span>
-        <span class="meta"><span class="meta-k">更新</span><time class="meta-v" id="last-update" datetime="2026-10-15">2026.10.15</time></span>
+        <span class="meta"><span class="meta-k">最新</span><time class="meta-v" id="last-update" datetime="2026-10-15">2026.10.15</time></span>
         <a class="repo-link" href="https://github.com/Peanut-Rice/Talks" target="_blank" rel="noopener">github.com/Peanut-Rice/Talks ↗</a>
       </div>
     </section>
@@ -488,7 +495,6 @@
             <div class="doc-body">
               <div class="doc-head">
                 <h3 class="doc-title">AI 的下一步 · 从生成答案到生成理解工具</h3>
-                <span class="badge badge--new">NEW</span>
               </div>
               <p class="doc-desc">学习笔记：AI 产出正从“答案”变成“认知工具”，理解成为新瓶颈——ASD-STE100 改写对照、“应用 vs 能力”图示、应用数量 × 复用程度交互实验</p>
             </div>
@@ -507,7 +513,6 @@
             <div class="doc-body">
               <div class="doc-head">
                 <h3 class="doc-title">E-Work · 你的 AI 同事</h3>
-                <span class="badge badge--new">NEW</span>
               </div>
               <p class="doc-desc">集团内网 AI 智能助手使用手册：三种工作方式、六项核心技能、addoil 出错兜底机制</p>
             </div>
@@ -544,7 +549,6 @@
             <div class="doc-body">
               <div class="doc-head">
                 <h3 class="doc-title">大模型在审计条线的应用 · 金控集团</h3>
-                <span class="badge badge--new">NEW</span>
               </div>
               <p class="doc-desc">审计领域 AI 能力场景：13 页场景化呈现，覆盖数据采集到风险识别</p>
             </div>
@@ -563,7 +567,6 @@
             <div class="doc-body">
               <div class="doc-head">
                 <h3 class="doc-title">从 Workflow 到 Agent · 企业 AI 应用的范式转移</h3>
-                <span class="badge badge--new">NEW</span>
               </div>
               <p class="doc-desc">企业 AI 从流程编排到自主决策的能力跃迁：Agent Runtime 承载业务知识、工具与领域 Skill</p>
             </div>
@@ -582,7 +585,6 @@
             <div class="doc-body">
               <div class="doc-head">
                 <h3 class="doc-title">AI Engineering · Prompt → Context → Harness → Loop</h3>
-                <span class="badge badge--new">NEW</span>
               </div>
               <p class="doc-desc">大模型应用的四次能力升维：Prompt → Context → Harness → Loop，智能增益的演进路径</p>
             </div>
@@ -601,7 +603,6 @@
             <div class="doc-body">
               <div class="doc-head">
                 <h3 class="doc-title">AI 驱动软件研发机制 · 四区架构</h3>
-                <span class="badge badge--new">NEW</span>
               </div>
               <p class="doc-desc">四区协作模型：创造、审查、适配、部署——各司其职的研发能力分区</p>
             </div>
@@ -659,6 +660,7 @@
 
       /* 主题：切换 + 记忆（首屏恢复在 head 的内联脚本里完成） */
       const themeBtns = Array.from(document.querySelectorAll('.theme-btn'));
+      const THEME_TINT = { dark: '#020617', light: '#f8fafc', warm: '#fef7ed', cool: '#f0f4f8' };
       const syncTheme = () => {
         const active = root.getAttribute('data-theme') || 'dark';
         themeBtns.forEach(btn => {
@@ -666,6 +668,8 @@
           btn.classList.toggle('active', on);
           btn.setAttribute('aria-pressed', String(on));
         });
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && THEME_TINT[active]) meta.setAttribute('content', THEME_TINT[active]);
       };
       themeBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -695,6 +699,24 @@
         .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
         .sort();
       const latest = dates[dates.length - 1];
+
+      /* NEW 徽章：按 <time datetime> 现算，超过 45 天自动消失（此前是手写标签，不会过期） */
+      const NEW_DAYS = 45;
+      const today = new Date();
+      items.forEach(li => {
+        const t = li.querySelector('time[datetime]');
+        const head = li.querySelector('.doc-head');
+        if (!t || !head || head.querySelector('.badge')) return;
+        const d = new Date(t.getAttribute('datetime') + 'T00:00:00');
+        if (isNaN(d)) return;
+        const days = (today - d) / 86400000;
+        if (days >= 0 && days <= NEW_DAYS) {
+          const badge = document.createElement('span');
+          badge.className = 'badge badge--new';
+          badge.textContent = 'NEW';
+          head.appendChild(badge);
+        }
+      });
 
       if (countEl) countEl.textContent = pad(total);
       if (latest && lastUpdateEl) {

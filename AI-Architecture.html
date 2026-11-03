@@ -3,7 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // 主题与索引页共用 talks.theme，首屏前恢复，避免跨页跳变
+    (function () {
+      try {
+        var saved = localStorage.getItem('talks.theme');
+        if (saved) document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
   <title>金控集团 · AI 架构</title>
+  <meta name="description" content="金控集团国企智能办公 AI 架构：三库一平台一网关，含模型网关五维能力与企业指标数据能力发布平台。">
+  <meta name="theme-color" content="#020617">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Talks">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="金控集团 · AI 架构">
+  <meta property="og:description" content="金控集团国企智能办公 AI 架构：三库一平台一网关，含模型网关五维能力与企业指标数据能力发布平台。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23020617'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%2322d3ee'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -34,6 +51,7 @@
       }
       body { padding: 0; } .theme-bar { display: none !important; }
     }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'JetBrains Mono', 'Microsoft YaHei', monospace;
@@ -61,7 +79,7 @@
       padding: 1.5rem; overflow-x: auto; transition: background 0.3s, border-color 0.3s;
     }
     .diagram-container svg { width: 100%; min-width: 1200px; display: block; filter: var(--svg-filter); transition: filter 0.4s; }
-    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.875rem; margin-top: 1rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.875rem; margin-top: 1rem; }
     .card { background: var(--bg-card); border-radius: 0.75rem; border: 1px solid var(--border); padding: 1rem; transition: background 0.3s, border-color 0.3s; }
     .card:hover { background: var(--card-hover); }
     .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.625rem; }
@@ -74,15 +92,32 @@
     .card ul { list-style: none; color: var(--text-secondary); font-size: 0.7rem; }
     .card li { margin-bottom: 0.3rem; line-height: 1.4; }
     .footer { text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.7rem; }
+    .back-index { text-align: center; margin-top: 0.75rem; }
+    .back-index a {
+      display: inline-block; padding: 0.4rem 0.95rem;
+      border: 1px solid var(--border); border-radius: 999px;
+      color: var(--text-secondary); text-decoration: none;
+      font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.04em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-index a:hover, .back-index a:focus-visible { color: var(--text); border-color: var(--text-secondary); }
+    @media print { .back-index { display: none; } }
+
+    /* 置于样式表末尾：早于 .pulse-dot 定义会被同优先级覆盖 */
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { animation: none; }
+      .theme-btn, .diagram-container svg, .back-index a { transition: none; }
+    }
   </style>
 </head>
 <body>
   <div class="theme-bar">
     <span>主题：</span>
-    <button class="theme-btn dark active" onclick="setTheme('dark')" title="深邃黑"></button>
-    <button class="theme-btn light"       onclick="setTheme('light')" title="典雅白"></button>
-    <button class="theme-btn warm"        onclick="setTheme('warm')" title="暖米白"></button>
-    <button class="theme-btn cool"        onclick="setTheme('cool')" title="冷灰白"></button>
+    <button type="button" class="theme-btn dark active" data-theme="dark" onclick="setTheme('dark')" title="深邃黑" aria-label="深邃黑主题" aria-pressed="true"></button>
+    <button type="button" class="theme-btn light" data-theme="light" onclick="setTheme('light')" title="典雅白" aria-label="典雅白主题" aria-pressed="false"></button>
+    <button type="button" class="theme-btn warm" data-theme="warm" onclick="setTheme('warm')" title="暖米白" aria-label="暖米白主题" aria-pressed="false"></button>
+    <button type="button" class="theme-btn cool" data-theme="cool" onclick="setTheme('cool')" title="冷灰白" aria-label="冷灰白主题" aria-pressed="false"></button>
   </div>
 
   <div class="container">
@@ -94,7 +129,7 @@
       <p class="subtitle">三库一平台一网关 —— 统一知识库 · 统一指标库 · Skills Hub · Agent 平台 · AI 模型网关</p>
     </div>
     <div class="diagram-container">
-      <svg viewBox="0 0 1250 950">
+      <svg viewBox="0 0 1250 950" role="img" aria-label="金控集团智能办公 AI 架构图：从入口层、模型网关到基础设施共七层">
         <defs>
           <marker id="arrow-slate" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker>
           <marker id="arrow-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee"/></marker>
@@ -307,10 +342,29 @@
     </div>
 
     <p class="footer">金控集团智能办公 AI 架构 v2.0 · 三库一平台一网关 · 核心原则：不改动基础设施，不绕过治理流程</p>
+    <p class="back-index"><a href="index.html">← 返回文档索引</a></p>
   </div>
 
   <script>
-    function setTheme(n){document.documentElement.setAttribute('data-theme',n);document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));document.querySelector(`.theme-btn.${n}`).classList.add('active');}
+    const THEME_TINT = { dark: '#020617', light: '#f8fafc', warm: '#fef7ed', cool: '#f0f4f8' };
+
+    function syncTheme(n) {
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const on = b.dataset.theme === n;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && THEME_TINT[n]) meta.setAttribute('content', THEME_TINT[n]);
+    }
+
+    function setTheme(n) {
+      document.documentElement.setAttribute('data-theme', n);
+      try { localStorage.setItem('talks.theme', n); } catch (e) {}
+      syncTheme(n);
+    }
+
+    syncTheme(document.documentElement.getAttribute('data-theme') || 'dark');
   </script>
 </body>
 </html>

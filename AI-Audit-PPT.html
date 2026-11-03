@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>大模型在审计条线的应用 · 金控集团</title>
+<meta name="description" content="大模型在审计条线的应用交流材料：13 页幻灯片，覆盖七个审计场景、落地路径与三库一平台一网关支撑。">
+<meta name="theme-color" content="#0a1f3d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Talks">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="大模型在审计条线的应用 · 金控集团">
+<meta property="og:description" content="大模型在审计条线的应用交流材料：13 页幻灯片，覆盖七个审计场景、落地路径与三库一平台一网关支撑。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23020617'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%2322d3ee'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#0a1f3d;--ink-rgb:10,31,61;--paper:#f1f3f5;--paper-rgb:241,243,245;--paper-tint:#e4e8ec;--ink-tint:#152a4a;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif-en:"Playfair Display","Source Serif 4",Georgia,serif;--serif-body-en:"Source Serif 4",Georgia,serif;--serif-zh:"Noto Serif SC",source-han-serif-sc,serif;--sans-zh:"Noto Sans SC",source-han-sans-sc,sans-serif}
@@ -65,8 +73,19 @@
   body.light-bg #nav{background:rgba(255,255,255,.25)}
   body.light-bg #nav .dot{background:rgba(var(--ink-rgb),.25)}
   body.light-bg #nav .dot.active{background:rgba(var(--ink-rgb),.9)}
+  .back-index{position:fixed;left:5.5vw;bottom:2.6vh;z-index:30;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);opacity:.45;text-decoration:none;transition:opacity .25s}
+  .back-index:hover,.back-index:focus-visible{opacity:.9}
+  body.light-bg .back-index{color:var(--ink)}
   #hint{position:fixed;bottom:3vh;right:3vw;z-index:30;font-family:var(--mono);font-size:10px;letter-spacing:.2em;opacity:.4;mix-blend-mode:difference;color:#aaa}
   @media(max-width:900px){.h-hero{font-size:14vw}.h-xl{font-size:8vw}.grid-2,.grid-2-6-6{grid-template-columns:1fr}}
+  @media print{
+    html,body{overflow:visible;height:auto}
+    canvas.bg,#nav,#hint,.back-index{display:none!important}
+    #deck{position:static;width:auto!important;height:auto;display:block;transform:none!important}
+    .slide{width:auto;height:auto;min-height:0;page-break-after:always;break-after:page;padding:1.4cm}
+    .slide::before{display:none}
+    [data-anim]{opacity:1!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
@@ -379,7 +398,7 @@
   <div class="chrome"><div>交流 · 讨论</div><div>12 / 12</div></div>
   <div class="frame" style="display:grid;gap:5vh;align-content:center;min-height:78vh">
     <div class="kicker" data-anim>THANK YOU</div>
-    <h1 class="h-hero" style="font-size:8vw" data-anim>谢谢<br>请多指教</h1>
+    <h2 class="h-hero" style="font-size:8vw" data-anim>谢谢<br>请多指教</h2>
     <p class="lead" style="max-width:50vw" data-anim>欢迎各位老师就实际业务需求提出意见——哪些场景最急、哪些数据最缺、哪些流程最痛。</p>
     <div class="meta-row" data-anim><span>2026</span></div>
   </div>
@@ -388,7 +407,8 @@
 
 </div>
 
-<div id="nav"></div>
+<a class="back-index" href="index.html">← Index</a>
+<div id="nav" role="group" aria-label="幻灯片导航"></div>
 
 <script>
 // WebGL
@@ -404,9 +424,9 @@ start();addEventListener('ppt-low-power-change',e=>{e.detail.on?stop():start()})
 
 // Navigation
 const deck=document.getElementById('deck'),slides=deck.querySelectorAll('.slide'),nav=document.getElementById('nav');let idx=0,total=slides.length,lock=false;deck.style.width=(total*100)+'vw';
-slides.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.dataset.i=i;b.onclick=()=>go(i);nav.appendChild(b)});
-function go(n){if(lock)return;idx=Math.max(0,Math.min(total-1,n));window.__currentSlideIndex=idx;deck.style.transform=`translateX(${-idx*100}vw)`;nav.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===idx));const el=slides[idx];const th=(el.classList.contains('light')?'light':'dark');document.body.classList.toggle('light-bg',th==='light');if(window.__playSlide)setTimeout(()=>window.__playSlide(idx),450);lock=true;setTimeout(()=>lock=false,700)}
-addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key&&e.key.toLowerCase()==='b'){e.preventDefault();window.__setLowPowerMode(!window.__lowPowerMode);return}if(e.key==='ArrowRight'||e.key===' '||e.key==='ArrowDown'){go(idx+1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(idx-1);if(e.key==='Home')go(0);if(e.key==='End')go(total-1)});
+slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='dot';b.dataset.i=i;b.setAttribute('aria-label',`第 ${i+1} 页，共 ${total} 页`);b.onclick=()=>go(i);nav.appendChild(b)});
+function go(n){if(lock)return;idx=Math.max(0,Math.min(total-1,n));window.__currentSlideIndex=idx;deck.style.transform=`translateX(${-idx*100}vw)`;nav.querySelectorAll('.dot').forEach((d,i)=>{const on=i===idx;d.classList.toggle('active',on);if(on)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});const el=slides[idx];const th=(el.classList.contains('light')?'light':'dark');document.body.classList.toggle('light-bg',th==='light');if(window.__playSlide)setTimeout(()=>window.__playSlide(idx),450);lock=true;setTimeout(()=>lock=false,700)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){location.href='index.html';return}if(e.key&&e.key.toLowerCase()==='b'){e.preventDefault();window.__setLowPowerMode(!window.__lowPowerMode);return}if(e.key==='ArrowRight'||e.key===' '||e.key==='ArrowDown'){go(idx+1)}if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(idx-1);if(e.key==='Home')go(0);if(e.key==='End')go(total-1)});
 let wa=0,wt=null;addEventListener('wheel',e=>{wa+=e.deltaY+e.deltaX;if(Math.abs(wa)>50){go(idx+(wa>0?1:-1));wa=0}clearTimeout(wt);wt=setTimeout(()=>wa=0,150)},{passive:true});
 let tx=0,ty=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const dx=(e.changedTouches[0].clientX-tx),dy=(e.changedTouches[0].clientY-ty);if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(idx+(dx<0?1:-1))},{passive:true});
 go(0);

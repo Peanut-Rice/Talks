@@ -161,10 +161,10 @@ font-variant-numeric: tabular-nums;
 | 入场动效 | `translateY(12–24px)` + `opacity` | 只做位移与淡入，不做扫描线/故障字等装饰效果。索引页按**整块列表**入场（不是逐行）：逐行动画会在筛选回填时重播，导致行半透明闪烁。学习笔记不做入场动画，只保留 0.2s 级交互过渡 |
 
 **减动效：** 有动画的文档必须支持 `prefers-reduced-motion: reduce`。
-现状：除 [`AI-SE.html`](AI-SE.html)、[`AI-Architecture.html`](AI-Architecture.html) 外均已支持（这两页仍有无限 pulse，待补）。
+现状：9 篇全部支持。AI-SE / AI-Architecture 的无限 pulse 已补齐——**该规则必须写在样式表末尾**，放在 `.pulse-dot` 定义之前会被同优先级覆盖（本轮踩过一次，`getComputedStyle().animationName` 仍是 `pulse`）。
 
 **打印：** 有吸顶/固定顶栏或交互 UI 的文档应提供 `@media print` 隐藏交互 UI。
-现状：仅 [`AI-Audit-PPT.html`](AI-Audit-PPT.html) 与 [`workflow-to-agent.html`](workflow-to-agent.html) **缺**；[`index.html`](index.html)（吸顶栏 + 筛选器 + 主题切换器全部隐藏）、[`e-work-intro.html`](e-work-intro.html)、[`digital-employee.html`](digital-employee.html)、[`ai_understanding_tool.html`](ai_understanding_tool.html)、[`AI-Engineering.html`](AI-Engineering.html)、[`AI-SE.html`](AI-SE.html)、[`AI-Architecture.html`](AI-Architecture.html) 均已提供。
+现状：9 篇全部提供。`index.html` 隐藏吸顶栏 / 筛选器 / 主题切换器；`AI-SE` / `AI-Architecture` 隐藏主题栏与回链；`AI-Audit-PPT` 把 `#deck` 从 `fixed` 改为静态流式、每页 `page-break-after`、隐藏 canvas 背景与翻页 UI；`workflow-to-agent` 强制 `.reveal` 可见（否则打印到动画中途的透明态）并隐藏回链。
 
 ---
 
@@ -180,8 +180,10 @@ font-variant-numeric: tabular-nums;
 
 1. **配色家族未完全收敛** —— 4 族共存（均已 token 化）。新文档应复用族 Ⅰ 或族 Ⅱ，不要再开新色板。
 2. **阴影政策仍不一致** —— [`AI-Engineering.html`](AI-Engineering.html) 仍有 9 处 `box-shadow`；其余文档已收敛为「1px 描边 + 零卡片阴影」（索引仅主题按钮的选中环、学习笔记仅滑杆 thumb 使用 `box-shadow`）。
-3. **无障碍仍不均衡** —— [`index.html`](index.html) 37 处 `aria-*`、[`ai_understanding_tool.html`](ai_understanding_tool.html) 17 处、[`e-work-intro.html`](e-work-intro.html) 与 [`digital-employee.html`](digital-employee.html) 各 5 处；其余 5 个文档仍为 **0**：AI-Engineering / AI-SE / AI-Architecture / AI-Audit-PPT / workflow-to-agent。其中 PPT 的 6 个翻页圆点无 `aria-label`，AI-Engineering 没有任何可聚焦链接。
-4. **[`index.html`](index.html) 的 `NEW` 徽章不自动过期** —— 仍然是手写标签（6 个条目挂 `NEW`），最久的来自 6 月。索引已按日期倒序排列，但徽章不会随日期失效。
+3. **无障碍仍不均衡** —— [`index.html`](index.html) 35 处 `aria-*`、[`ai_understanding_tool.html`](ai_understanding_tool.html) 17 处、[`AI-SE.html`](AI-SE.html) 与 [`AI-Architecture.html`](AI-Architecture.html) 各 10 处（主题按钮 `aria-pressed` + 架构图 `role="img"`）、[`e-work-intro.html`](e-work-intro.html) 与 [`digital-employee.html`](digital-employee.html) 各 5 处；[`AI-Audit-PPT.html`](AI-Audit-PPT.html) 4 处（导航组 + 运行时挂 `aria-label` / `aria-current` 的翻页圆点）、[`AI-Engineering.html`](AI-Engineering.html) 1 处（Token 图表 `role="img"`）、[`workflow-to-agent.html`](workflow-to-agent.html) 1 处（页脚 landmark）。剩余缺口：AI-Audit-PPT 的幻灯片本身没有 `aria-hidden`，屏幕阅读器会把 13 页内容一次读完。
+4. **响应式断点未统一** —— 两个架构图文档仍无 `max-width` 断点；AI-Architecture 的卡片网格已从固定 4 列改为 `auto-fit`（窄屏不再溢出，但 1024px 宽度下会出现 3+1 的排布）。架构图在手机上仍需横向拖动。
+
+> **2026-11-03 已收敛：** `NEW` 徽章改为按条目 `<time datetime>` 现算（45 天窗口，已有 `BETA` 的条目不重复挂；无 JS 时不出徽章）；主题在 `index` / `AI-SE` / `AI-Architecture` 间共用 `talks.theme`，换页不再跳回默认色；`theme-color` 随主题同步。
 
 ### 各文档断点明细
 
@@ -209,6 +211,8 @@ font-variant-numeric: tabular-nums;
 - [ ] 有吸顶/固定顶栏或交互 UI 则提供 `@media print`
 - [ ] 移动端导航不得整体 `display:none`：用两行横向滚动或抽屉，并给 section 配 `scroll-margin-top`
 - [ ] 交互控件用原生 `button`（带 `aria-pressed`），动态结果用 `aria-live`；首屏内容不依赖 JS 才有值
+- [ ] 页脚/角落有回 `index.html` 的入口，且 `@media print` 时隐藏
+- [ ] 若用四主题：色点带 `type` / `aria-label` / `aria-pressed`，切换写入 `localStorage['talks.theme']`，并在 `<head>` 首屏前恢复
 - [ ] 图片路径 `Images/`（**大写 I**，GitHub Pages 大小写敏感）
 - [ ] **同时**登记到 [`index.html`](index.html) 与 [`README.md`](README.md)
 - [ ] 验证方式用 §1.3 的几何检测 + 计算字体断言，不用逐像素对照

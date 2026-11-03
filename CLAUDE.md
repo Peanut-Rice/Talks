@@ -47,7 +47,7 @@ The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer she
 2. Reuse palette family Ⅰ (`#020617` nav / cyan) or Ⅱ (warm gray / teal). Don't invent a new palette.
 3. Reference images with relative paths: `Images/filename.png` — **capital `I`**. GitHub Pages is case-sensitive; lowercase `images/` silently works on Windows and 404s in production.
 4. Add an entry to **both** `index.html` (file-card in the list) and `README.md` (文档索引 + 更新日志).
-5. Images go in `Images/` — keep files under ~500KB where possible; the existing `Workflow vs Agent.png` at 1.2MB is an outlier.
+5. Images go in `Images/` — prefer WebP for diagrams and keep files under ~500KB (`Workflow vs Agent.png` was 1.2MB; it is now `workflow-vs-agent.webp` at 117KB, same 1197×1089). Always set `width`/`height` so the figure cannot shift layout.
 
 ## Fonts
 

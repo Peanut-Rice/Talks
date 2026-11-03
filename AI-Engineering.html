@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Engineering — Prompt → Context → Harness → Loop</title>
+  <meta name="description" content="AI 应用深化的四次升维：从 Prompt 到 Context、Harness、Loop Engineering，以及 Token 成本的指数级膨胀。">
+  <meta name="theme-color" content="#f4f2ef">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Talks">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="AI Engineering — Prompt → Context → Harness → Loop">
+  <meta property="og:description" content="AI 应用深化的四次升维：从 Prompt 到 Context、Harness、Loop Engineering，以及 Token 成本的指数级膨胀。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23020617'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%2322d3ee'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ========================================================================
@@ -100,7 +108,7 @@
       background: var(--bg-card);
       box-shadow: var(--shadow-lg);
     }
-    .hero-image img { width: 100%; display: block; }
+    .hero-image img { width: 100%; height: auto; display: block; }
 
     /* ========================================================================
        SECTION TITLE
@@ -381,6 +389,17 @@
       font-size: 0.68rem; letter-spacing: 0.04em;
     }
 
+    .back-index { text-align: center; margin-top: 1.75rem; }
+    .back-index a {
+      display: inline-block; padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border); border-radius: 999px;
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.02em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-index a:hover { color: var(--accent); border-color: var(--accent); }
+    @media print { .back-index { display: none; } }
+
     /* ========================================================================
        REVEAL ANIMATIONS
        ======================================================================== */
@@ -456,7 +475,7 @@
 
   <!-- Hero Image -->
   <div class="hero-image reveal reveal-d3">
-    <img src="Images/prompt2loop.jpg" alt="Prompt → Context → Harness → Loop Engineering">
+    <img src="Images/prompt2loop.jpg" alt="Prompt → Context → Harness → Loop Engineering" width="1086" height="1448" decoding="async" fetchpriority="high">
   </div>
 
   <!-- Section Title -->
@@ -568,7 +587,7 @@
   <!-- Token Explosion Visualization -->
   <div class="token-viz reveal reveal-d7" id="tokenViz">
     <h3><span class="dot"></span> Token 消耗数量级对比（单次任务估算）</h3>
-    <div class="token-bars">
+    <div class="token-bars" role="img" aria-label="单次任务 Token 消耗量级：Prompt 约 10²，Context 约 10⁴，Harness 约 10⁵，Loop 约 10⁶ 以上">
       <div class="token-bar-row">
         <div class="token-bar-label" style="color:var(--blue)">Prompt</div>
         <div class="token-bar-track">
@@ -616,6 +635,8 @@
   <div class="footer reveal reveal-d7">
     AI Engineering · Prompt → Context → Harness → Loop Engineering · 2026
   </div>
+
+  <p class="back-index"><a href="index.html">← 返回文档索引</a></p>
 
 </main>
 

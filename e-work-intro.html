@@ -149,6 +149,16 @@ h2{font-size:28px;font-weight:800;color:var(--brand-deep);margin-bottom:12px;let
   color:var(--gold);border:1px solid rgba(184,134,11,.4);border-radius:999px;
   padding:3px 11px;white-space:nowrap;
 }
+.film-dl{
+  margin-left:auto;font-size:12px;color:var(--brand);text-decoration:none;
+  border-bottom:1px solid rgba(31,68,56,.35);white-space:nowrap;
+}
+.film-dl:hover,.film-dl:focus-visible{color:var(--gold);border-color:var(--gold);}
+.film-fail{
+  margin:10px 4px 0;padding-left:10px;border-left:2px solid var(--gold);
+  font-size:12.5px;line-height:1.65;color:var(--ink-soft);
+}
+.film-fail a{color:var(--brand);}
 
 /* === 是什么 === */
 .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;margin-top:40px;}
@@ -438,7 +448,9 @@ footer{
         <figcaption class="film-cap">
           <span class="film-tag">横版 · 16:9 · 60s</span>
           <span>投屏、会议开场、随邮件发送</span>
+          <a class="film-dl" href="Videos/e-work-film-landscape.mp4" download>下载</a>
         </figcaption>
+        <p class="film-fail" hidden>视频没能加载——手机网络或内网代理可能拦住了视频流。<a href="Videos/e-work-film-landscape.mp4" download>下载后本地播放（5.6 MB）</a></p>
       </figure>
       <figure class="film-card film-portrait">
         <div class="film-phone">
@@ -453,7 +465,9 @@ footer{
         <figcaption class="film-cap">
           <span class="film-tag">竖版 · 9:16 · 60s</span>
           <span>手机、企微转发</span>
+          <a class="film-dl" href="Videos/e-work-film-portrait.mp4" download>下载</a>
         </figcaption>
+        <p class="film-fail" hidden>视频没能加载——手机网络或内网代理可能拦住了视频流。<a href="Videos/e-work-film-portrait.mp4" download>下载后本地播放（5.0 MB）</a></p>
       </figure>
     </div>
   </div>
@@ -617,14 +631,14 @@ footer{
 <section id="addoil" class="addoil-sec">
   <div class="wrap">
     <span class="section-tag">07 / addoil · 出错兜底</span>
-    <h2 class="reveal">说一句"加油"，剩下交给它</h2>
-    <p class="lead reveal">任务总有出错的时候。E-Work 有一套兜底机制，叫 addoil——出错不瞎试、不烂尾、不假装成功。</p>
+    <h2 class="reveal">说一句"加油"或"继续"</h2>
+    <p class="lead reveal">任务总有做不成的时候——材料太长、口径说不清、工具或权限受限，都可能让它停在半路。这不算白做：addoil 兜底让它不瞎试、不烂尾；你要做的，往往只是说一句"加油"或"继续"，让它接着往下走。</p>
 
     <div class="addoil-triggers">
       <div class="trigger reveal">
-        <div class="when">触发一 · 你说"加油"</div>
-        <h3>一句"加油"，它格外上心</h3>
-        <p>你对它说"加油"、"别放弃"、"这个任务很重要"，它就明白这事你要它格外上心，进入严格模式。</p>
+        <div class="when">触发一 · 任务中途停住或失败</div>
+        <h3>让它接着跑，不用从头再来</h3>
+        <p>说"继续"，它从断点续上，不必重述需求；说"加油"，它把这件事当成重点，进入严格模式。</p>
       </div>
       <div class="trigger reveal">
         <div class="when">触发二 · 它遇到报错</div>
@@ -711,6 +725,22 @@ footer{
 </footer>
 
 <script>
+// 视频源前缀：留空 = 用仓库内的 Videos/。
+// 若把片子改放到国内对象存储/内网服务器，填到目录为止即可，例如
+// window.FILM_CDN = 'https://ew-media.oss-cn-hangzhou.aliyuncs.com/films/';
+window.FILM_CDN = '';
+(function(){
+  if(!window.FILM_CDN)return;
+  var base=window.FILM_CDN.replace(/\/?$/,'/');
+  [].forEach.call(document.querySelectorAll('#film video'),function(v){
+    var src=v.querySelector('source');
+    if(src){src.src=base+src.getAttribute('src').split('/').pop();v.load();}
+  });
+  [].forEach.call(document.querySelectorAll('#film .film-dl, #film .film-fail a'),function(a){
+    a.href=base+a.getAttribute('href').split('/').pop();
+  });
+})();
+
 // 滚动 reveal：进入视口时淡入上移
 (function(){
   var els=document.querySelectorAll('.reveal');
@@ -730,6 +760,18 @@ footer{
       if(el.getBoundingClientRect().top<window.innerHeight){
         el.classList.add('visible');io.unobserve(el);
       }
+    });
+  });
+})();
+
+// 视频兜底：网络受限/代理拦截时把下载入口亮出来，避免出现点不动的播放器
+(function(){
+  [].forEach.call(document.querySelectorAll('#film video'),function(v){
+    var card=v.closest('.film-card'),tip=card&&card.querySelector('.film-fail');
+    if(!tip)return;
+    v.addEventListener('error',function(){tip.hidden=false;});
+    v.addEventListener('play',function(){
+      setTimeout(function(){ if(v.readyState<3&&v.currentTime<0.1)tip.hidden=false; },12000);
     });
   });
 })();

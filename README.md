@@ -6,7 +6,7 @@
 
 - [设计规范 · Design System](DESIGN-SYSTEM.md) — 视觉规则的事实来源：中文走系统字体、拉丁与数字走等宽、配色家族、验证方法（**改视觉前先读**）。[DESIGN.md](DESIGN.md) 是外部风格参考（Pirsch Analytics），非本仓库规范
 - [AI 的下一步 · 从生成答案到生成理解工具](ai_understanding_tool.html) — AI 学习记录上的认知节点：AI 产出正从"答案"变成"认知工具"，理解成为新瓶颈；含 ASD-STE100 改写对照、"应用 vs 能力"可视化与交互实验
-- [E-Work · 你的 AI 同事](e-work-intro.html) — 集团内网 AI 智能助手使用手册：三种工作方式、六项核心技能与 addoil 出错兜底机制
+- [E-Work · 你的 AI 同事](e-work-intro.html) — 集团内网 AI 智能助手使用手册：含横/竖两版 60 秒宣传片、三种工作方式、六项核心技能与 addoil 出错兜底机制
 - [AI 驱动软件研发机制 · 四区架构](AI-SE.html) — 外网 AI 创造 + 审查 → 安全摆渡 → 内网适配 → 自动部署
 - [金控集团 · 国企智能办公 AI 架构](AI-Architecture.html) — 面向金融控股集团的智能化办公架构方案（含企业指标数据能力发布平台）
 - [大模型在审计条线的应用 · 交流材料](AI-Audit-PPT.html) — 大模型用于审计领域的 PPT 风格幻灯片（13 页翻页式）
@@ -15,6 +15,11 @@
 - [从 AI 应用到数字员工 · 初步思考](digital-employee.html) — **BETA**。承接 AI 架构图，回答如何从「AI 应用」过渡到「数字员工」：核心判断是技术侧已具备上岗条件、缺口集中在组织层；含存量盘点、七道组织关口、三个岗位画像、三阶段路线、等效人力核算口径与六个翻车风险
 
 ## 更新日志
+
+### 2026-12-01
+- **宣传片：** E-Work ([e-work-intro.html](e-work-intro.html)) 新增「01 宣传片」章节，接入横版 `16:9` 与竖版 `9:16` 两支 60 秒片（`Videos/`），配 WebP 海报与 `preload="none"`——页面初始不下载任何视频字节，点击才拉流。原 01–07 顺延为 02–08，导航、章节标签与 Hero 主按钮同步；打印样式隐藏整段
+- **视频处理：** 两支片重封装为 faststart（`moov` 前置，否则线上要拉完文件尾才起播），并转码压缩：20MB→5.6MB、18MB→5.0MB（libx264 CRF 26，PSNR 46.2 / 48.5 dB），文件名改为 `e-work-film-landscape.mp4` / `e-work-film-portrait.mp4`
+- **架构图：** [AI-Architecture.html](AI-Architecture.html) 统一 Skills Hub 更名「统一技能库」并把插件纳入库内（四张卡），业务系统层新增「★ 审计系统」，`NanoBot` 更名为 `NanoBot / DSH`；「调用 Skills」连线改走两列之间的走廊，修掉三处文字与标签被遮挡的问题
 
 ### 2026-11-03
 - **回链：** 原本读完即「死路」的 5 篇文档（[AI-SE](AI-SE.html)、[AI-Architecture](AI-Architecture.html)、[AI-Engineering](AI-Engineering.html)、[AI-Audit-PPT](AI-Audit-PPT.html)、[Workflow → Agent](workflow-to-agent.html)）补上「← 返回文档索引」——族Ⅰ 页脚药丸描边、族Ⅱ 页脚栏描边、PPT 左下角 HUD，均沿用本页 token，打印时隐藏

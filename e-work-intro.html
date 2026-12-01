@@ -136,6 +136,20 @@ h2{font-size:28px;font-weight:800;color:var(--brand-deep);margin-bottom:12px;let
 .hero-stat .num{font-size:34px;font-weight:800;color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
 .hero-stat .lbl{font-size:13px;color:#9fb0a7;margin-top:2px;}
 
+/* === 宣传片 === */
+.film-grid{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:28px;margin-top:40px;align-items:start;}
+.film-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;}
+.film-card video{display:block;width:100%;height:auto;border-radius:10px;background:#0b1613;}
+.film-landscape video{aspect-ratio:16/9;}
+.film-phone{background:linear-gradient(160deg,#17342b,#0f211b);border:1px solid #22463a;border-radius:26px;padding:9px;}
+.film-phone video{aspect-ratio:9/16;border-radius:18px;}
+.film-cap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 4px 2px;font-size:13px;color:var(--ink-soft);}
+.film-tag{
+  font-family:var(--label);font-size:11px;font-weight:700;letter-spacing:.1em;
+  color:var(--gold);border:1px solid rgba(184,134,11,.4);border-radius:999px;
+  padding:3px 11px;white-space:nowrap;
+}
+
 /* === 是什么 === */
 .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;margin-top:40px;}
 .intro-features{display:flex;flex-direction:column;gap:16px;}
@@ -319,8 +333,10 @@ footer{
   .ways,.skills,.safety-grid,.ending .tips{grid-template-columns:1fr 1fr;}
   .intro-grid{grid-template-columns:1fr;}
   .hero h1{font-size:46px;}
+  .film-grid{grid-template-columns:1fr;gap:24px;}
+  .film-grid > .film-portrait{max-width:300px;margin:0 auto;}
 }
-@media (max-width:768px){
+@media (max-width:860px){
   .nav-inner{height:auto;flex-wrap:wrap;padding-top:.55rem;padding-bottom:.55rem;row-gap:.4rem;}
   .nav-links{flex:1 1 100%;margin-left:0;gap:14px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
   .nav-links::-webkit-scrollbar{display:none;}
@@ -349,6 +365,7 @@ footer{
 }
 @media print{
   .nav,.hero-actions,.foot-nav{display:none!important;}
+  #film{display:none!important;}
   .hero{padding:24px 0;background:#fff;color:#000;}
   .hero h1,.hero .sub,.hero h1 em,.hero-stat .num,.hero-stat .lbl{color:#000;}
   .hero-kicker{color:#b8860b;border-color:#e7e2d6;}
@@ -373,13 +390,14 @@ footer{
       <span class="nav-name">E-Work</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#what">01 是什么</a></li>
-      <li><a href="#ways">02 三种方式</a></li>
-      <li><a href="#skills">03 六项技能</a></li>
-      <li><a href="#chain">04 流程</a></li>
-      <li><a href="#promise">05 工作承诺</a></li>
-      <li><a href="#addoil">06 出错兜底</a></li>
-      <li><a href="#safety">07 边界安全</a></li>
+      <li><a href="#film">01 宣传片</a></li>
+      <li><a href="#what">02 是什么</a></li>
+      <li><a href="#ways">03 三种方式</a></li>
+      <li><a href="#skills">04 六项技能</a></li>
+      <li><a href="#chain">05 流程</a></li>
+      <li><a href="#promise">06 工作承诺</a></li>
+      <li><a href="#addoil">07 出错兜底</a></li>
+      <li><a href="#safety">08 边界安全</a></li>
     </ul>
   </div>
 </nav>
@@ -391,8 +409,8 @@ footer{
     <h1>E-Work<br>你的 <em>AI 同事</em></h1>
     <p class="sub">阅读、理解、分析、写作、计算——把重复的工作交给它，把判断留给自己。</p>
     <div class="hero-actions">
-      <a href="#what" class="btn btn-primary">开始了解</a>
-      <a href="#skills" class="btn btn-ghost">看六项技能</a>
+      <a href="#film" class="btn btn-primary">看 60 秒宣传片</a>
+      <a href="#what" class="btn btn-ghost">开始了解</a>
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><div class="num">3</div><div class="lbl">种工作方式</div></div>
@@ -402,10 +420,49 @@ footer{
   </div>
 </header>
 
+<!-- ==================== 宣传片 ==================== -->
+<section id="film">
+  <div class="wrap">
+    <span class="section-tag">01 / Film</span>
+    <h2 class="reveal">一分钟，看懂 E-Work</h2>
+    <p class="lead reveal">同一件事，两种说法：横版投屏，讲给会议室；竖版转发，讲给手机。两支片子内容一致，按场合挑一个。</p>
+    <div class="film-grid reveal">
+      <figure class="film-card film-landscape">
+        <video controls playsinline preload="none"
+               aria-label="E-Work 横版宣传片，60 秒"
+               poster="Videos/e-work-film-landscape-poster.webp"
+               width="1920" height="1080">
+          <source src="Videos/e-work-film-landscape.mp4" type="video/mp4">
+          你的浏览器不支持 HTML5 视频，<a href="Videos/e-work-film-landscape.mp4">下载横版宣传片（5.6 MB）</a>。
+        </video>
+        <figcaption class="film-cap">
+          <span class="film-tag">横版 · 16:9 · 60s</span>
+          <span>投屏、会议开场、随邮件发送</span>
+        </figcaption>
+      </figure>
+      <figure class="film-card film-portrait">
+        <div class="film-phone">
+          <video controls playsinline preload="none"
+                 aria-label="E-Work 竖版宣传片，60 秒"
+                 poster="Videos/e-work-film-portrait-poster.webp"
+                 width="1080" height="1920">
+            <source src="Videos/e-work-film-portrait.mp4" type="video/mp4">
+            你的浏览器不支持 HTML5 视频，<a href="Videos/e-work-film-portrait.mp4">下载竖版宣传片（5.0 MB）</a>。
+          </video>
+        </div>
+        <figcaption class="film-cap">
+          <span class="film-tag">竖版 · 9:16 · 60s</span>
+          <span>手机、企微转发</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== 是什么 ==================== -->
 <section id="what">
   <div class="wrap">
-    <span class="section-tag">01 / What is E-Work</span>
+    <span class="section-tag">02 / What is E-Work</span>
     <h2 class="reveal">E-Work 是什么</h2>
     <p class="lead reveal">一个部署在集团内网的 AI 智能助手。它不是只会聊天的机器人，而是一个能读文件、写报告、算数据、做幻灯片的"AI 同事"。</p>
     <div class="intro-grid">
@@ -440,7 +497,7 @@ footer{
 <!-- ==================== 三种工作方式 ==================== -->
 <section id="ways" style="background:#efece4;">
   <div class="wrap">
-    <span class="section-tag">02 / Three Ways</span>
+    <span class="section-tag">03 / Three Ways</span>
     <h2 class="reveal">三种工作方式</h2>
     <p class="lead reveal">不用记命令、不用学格式。你只要描述需求，E-Work 自己判断该用哪种方式。</p>
     <div class="ways">
@@ -469,7 +526,7 @@ footer{
 <!-- ==================== 六项技能 ==================== -->
 <section id="skills">
   <div class="wrap">
-    <span class="section-tag">03 / Six Skills</span>
+    <span class="section-tag">04 / Six Skills</span>
     <h2 class="reveal">六项核心技能</h2>
     <p class="lead reveal">遇到重复、格式化的活儿，先想想它有没有对应的技能。</p>
     <div class="skills">
@@ -504,7 +561,7 @@ footer{
 <!-- ==================== 串联实战 ==================== -->
 <section id="chain" style="background:#efece4;">
   <div class="wrap">
-    <span class="section-tag">04 / Workflow</span>
+    <span class="section-tag">05 / Workflow</span>
     <h2 class="reveal">一句话，串起整个流程</h2>
     <p class="lead reveal">E-Work 最强大的能力：你不必手动串联每一步，一句话说清目标，它自动完成全流程。</p>
     <div class="chain reveal">
@@ -524,7 +581,7 @@ footer{
 <!-- ==================== 工作承诺 ==================== -->
 <section id="promise">
   <div class="wrap">
-    <span class="section-tag">05 / Commitment</span>
+    <span class="section-tag">06 / Commitment</span>
     <h2 class="reveal">E-Work 的工作承诺</h2>
     <p class="lead reveal">和它共事，有几件事你可以放心。</p>
     <div class="promise-grid">
@@ -559,7 +616,7 @@ footer{
 <!-- ==================== 出错兜底 addoil ==================== -->
 <section id="addoil" class="addoil-sec">
   <div class="wrap">
-    <span class="section-tag">06 / addoil · 出错兜底</span>
+    <span class="section-tag">07 / addoil · 出错兜底</span>
     <h2 class="reveal">说一句"加油"，剩下交给它</h2>
     <p class="lead reveal">任务总有出错的时候。E-Work 有一套兜底机制，叫 addoil——出错不瞎试、不烂尾、不假装成功。</p>
 
@@ -588,7 +645,7 @@ footer{
 <!-- ==================== 边界与安全 ==================== -->
 <section id="safety" style="background:#efece4;">
   <div class="wrap">
-    <span class="section-tag">07 / Boundary &amp; Safety</span>
+    <span class="section-tag">08 / Boundary &amp; Safety</span>
     <h2 class="reveal">边界与安全</h2>
     <p class="lead reveal">有些事情它不做，这是对你的保护，也是对集团的保护。</p>
     <div class="safety reveal">

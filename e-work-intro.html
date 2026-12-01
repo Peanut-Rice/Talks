@@ -442,15 +442,16 @@ footer{
                aria-label="E-Work 横版宣传片，60 秒"
                poster="Videos/e-work-film-landscape-poster.webp"
                width="1920" height="1080">
+          <source src="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-landscape.mp4" type="video/mp4">
           <source src="Videos/e-work-film-landscape.mp4" type="video/mp4">
-          你的浏览器不支持 HTML5 视频，<a href="Videos/e-work-film-landscape.mp4">下载横版宣传片（5.6 MB）</a>。
+          你的浏览器不支持 HTML5 视频，<a href="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-landscape.mp4">下载横版宣传片（5.6 MB）</a>。
         </video>
         <figcaption class="film-cap">
           <span class="film-tag">横版 · 16:9 · 60s</span>
           <span>投屏、会议开场、随邮件发送</span>
-          <a class="film-dl" href="Videos/e-work-film-landscape.mp4" download>下载</a>
+          <a class="film-dl" href="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-landscape.mp4" download>下载</a>
         </figcaption>
-        <p class="film-fail" hidden>视频没能加载——手机网络或内网代理可能拦住了视频流。<a href="Videos/e-work-film-landscape.mp4" download>下载后本地播放（5.6 MB）</a></p>
+        <p class="film-fail" hidden>视频没能加载——手机网络或内网代理可能拦住了视频流。<a href="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-landscape.mp4" download>下载后本地播放（5.6 MB）</a></p>
       </figure>
       <figure class="film-card film-portrait">
         <div class="film-phone">
@@ -458,16 +459,17 @@ footer{
                  aria-label="E-Work 竖版宣传片，60 秒"
                  poster="Videos/e-work-film-portrait-poster.webp"
                  width="1080" height="1920">
+            <source src="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-portrait.mp4" type="video/mp4">
             <source src="Videos/e-work-film-portrait.mp4" type="video/mp4">
-            你的浏览器不支持 HTML5 视频，<a href="Videos/e-work-film-portrait.mp4">下载竖版宣传片（5.0 MB）</a>。
+            你的浏览器不支持 HTML5 视频，<a href="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-portrait.mp4">下载竖版宣传片（5.0 MB）</a>。
           </video>
         </div>
         <figcaption class="film-cap">
           <span class="film-tag">竖版 · 9:16 · 60s</span>
           <span>手机、企微转发</span>
-          <a class="film-dl" href="Videos/e-work-film-portrait.mp4" download>下载</a>
+          <a class="film-dl" href="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-portrait.mp4" download>下载</a>
         </figcaption>
-        <p class="film-fail" hidden>视频没能加载——手机网络或内网代理可能拦住了视频流。<a href="Videos/e-work-film-portrait.mp4" download>下载后本地播放（5.0 MB）</a></p>
+        <p class="film-fail" hidden>视频没能加载——手机网络或内网代理可能拦住了视频流。<a href="https://talks-dpn9t6hnrssg.edgeone.dev/Videos/e-work-film-portrait.mp4" download>下载后本地播放（5.0 MB）</a></p>
       </figure>
     </div>
   </div>
@@ -725,22 +727,6 @@ footer{
 </footer>
 
 <script>
-// 视频源前缀：留空 = 用仓库内的 Videos/。
-// 若把片子改放到国内对象存储/内网服务器，填到目录为止即可，例如
-// window.FILM_CDN = 'https://ew-media.oss-cn-hangzhou.aliyuncs.com/films/';
-window.FILM_CDN = '';
-(function(){
-  if(!window.FILM_CDN)return;
-  var base=window.FILM_CDN.replace(/\/?$/,'/');
-  [].forEach.call(document.querySelectorAll('#film video'),function(v){
-    var src=v.querySelector('source');
-    if(src){src.src=base+src.getAttribute('src').split('/').pop();v.load();}
-  });
-  [].forEach.call(document.querySelectorAll('#film .film-dl, #film .film-fail a'),function(a){
-    a.href=base+a.getAttribute('href').split('/').pop();
-  });
-})();
-
 // 滚动 reveal：进入视口时淡入上移
 (function(){
   var els=document.querySelectorAll('.reveal');

@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repo contains four kinds of HTML documents:
 
-### 1. Scrolling Documents — `AI-Engineering.html`, `ai_understanding_tool.html`
+### 1. Scrolling Documents — `AI-Engineering.html`, `ai_understanding_tool.html`, `ai-2027-plan.html`
 Standard top-to-bottom reading flow. Sections with grid cards, tables, or flow diagrams. Scroll-triggered animations via IntersectionObserver (must have a no-JS fallback: if `IntersectionObserver` is absent, reveal all elements).
 
 ### 2. Architecture Diagrams — `AI-SE.html`, `AI-Architecture.html`
@@ -24,11 +24,11 @@ Centerpiece is a large hand-crafted inline SVG diagram (1200–1300px wide). Bel
 - **`workflow-to-agent.html`**: Single-page responsive slide, two-column on desktop. Fixed light theme.
 
 ### 4. Index & Fixed-Theme Single Pages — `e-work-intro.html`, `digital-employee.html`, `index.html`
-The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer shell (`e-work-intro.html` = manual, `digital-employee.html` = long-form note). `index.html` is the document index and, exceptionally, uses the 4-theme family Ⅰ.
+The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer shell (`e-work-intro.html` = manual, `digital-employee.html` = long-form note). `ai-2027-plan.html` is type A but **reuses the same 族 Ⅲ shell** — when changing that shell, change all three. `index.html` is the document index and, exceptionally, uses the 4-theme family Ⅰ.
 
 ## Theme System
 
-**Only 3 of 9 documents** use the 4-theme system: `index.html`, `AI-SE.html`, `AI-Architecture.html`. Toggled via `<html data-theme="dark|light|warm|cool">`; the circular color buttons top-right are the standard UI.
+**Only 3 of 10 documents** use the 4-theme system: `index.html`, `AI-SE.html`, `AI-Architecture.html`. Toggled via `<html data-theme="dark|light|warm|cool">`; the circular color buttons top-right are the standard UI.
 
 | Theme | `--bg` |
 |-------|--------|
@@ -56,7 +56,7 @@ Chinese is **never** fetched as a web font — multi-MB cost with no benefit ove
 | Role | Font | Documents |
 |------|------|-----------|
 | 中文正文/标题 | system CJK (`PingFang SC` / `Microsoft YaHei`) | all |
-| 拉丁 + 数字 + 代码标签 | `JetBrains Mono` | index, AI-SE, AI-Architecture, AI-Engineering, ai_understanding_tool, e-work-intro, digital-employee |
+| 拉丁 + 数字 + 代码标签 | `JetBrains Mono` | index, AI-SE, AI-Architecture, AI-Engineering, ai_understanding_tool, e-work-intro, digital-employee, ai-2027-plan |
 | 拉丁标题 | `DM Sans` | AI-Engineering, workflow-to-agent |
 | 印刷级衬线（例外） | `Playfair Display` + `Source Serif 4` + `IBM Plex Mono` + `Noto Serif SC` + `Noto Sans SC` | AI-Audit-PPT only |
 

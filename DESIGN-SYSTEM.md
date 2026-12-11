@@ -56,7 +56,7 @@
 
 | 类型 | 文档 | 关键特征 |
 |---|---|---|
-| **A 滚动文档** | [`AI-Engineering.html`](AI-Engineering.html)、[`ai_understanding_tool.html`](ai_understanding_tool.html) | 自上而下阅读；卡片网格、流程条、表格 |
+| **A 滚动文档** | [`AI-Engineering.html`](AI-Engineering.html)、[`ai_understanding_tool.html`](ai_understanding_tool.html)、[`ai-2027-plan.html`](ai-2027-plan.html) | 自上而下阅读；卡片网格、流程条、表格 |
 | **B 架构图** | [`AI-SE.html`](AI-SE.html)、[`AI-Architecture.html`](AI-Architecture.html) | 核心是 1200–1300px 手写内联 SVG；下方 2–4 列信息卡 |
 | **C 幻灯片** | [`AI-Audit-PPT.html`](AI-Audit-PPT.html)、[`workflow-to-agent.html`](workflow-to-agent.html) | 全屏翻页或单页响应式；键盘/滚动/触摸导航 |
 | **D 索引与固定主题单页** | [`e-work-intro.html`](e-work-intro.html)、[`digital-employee.html`](digital-employee.html)、[`index.html`](index.html) | e-work / digital 固定族 Ⅲ，并共用同一套导航 / 页脚外壳；index 是索引页，使用族 Ⅰ 四主题（D 类中的例外） |
@@ -69,7 +69,7 @@
 |---|---|---|---|---|
 | **Ⅰ 深空青（4 主题）** | [`index.html`](index.html)、[`AI-SE.html`](AI-SE.html)、[`AI-Architecture.html`](AI-Architecture.html) | `#020617` 深空 / `#f8fafc` 亮白 / `#fef7ed` 暖阳 / `#f0f4f8` 冷杉 | `#22d3ee` cyan（Dark） | `#f59e0b` amber |
 | **Ⅱ 浅板岩青绿** | [`workflow-to-agent.html`](workflow-to-agent.html)、[`AI-Engineering.html`](AI-Engineering.html) | `#f4f2ef` 暖灰 | `#2d9d73` teal | `#4a85a8` slate blue |
-| **Ⅲ 暖白墨绿金** | [`e-work-intro.html`](e-work-intro.html)、[`digital-employee.html`](digital-employee.html) | `#f7f5f0` 暖白 | `#1f4438` 深墨绿 | `#b8860b` 琥珀金 |
+| **Ⅲ 暖白墨绿金** | [`e-work-intro.html`](e-work-intro.html)、[`digital-employee.html`](digital-employee.html)、[`ai-2027-plan.html`](ai-2027-plan.html) | `#f7f5f0` 暖白 | `#1f4438` 深墨绿 | `#b8860b` 琥珀金 |
 | **Ⅳ 冷灰蓝（固定主题）** | [`ai_understanding_tool.html`](ai_understanding_tool.html) | `#f5f7fb` 冷灰蓝 | `#3d4ed8` 靛蓝 | `#eef2ff` 淡紫 |
 
 **强调色配额：** 同一文档内主强调色只用于「数据/连接/关键路径」，次强调色只用于「阈值/警示/次级状态」。不要为装饰新增第三种强调色。
@@ -161,10 +161,10 @@ font-variant-numeric: tabular-nums;
 | 入场动效 | `translateY(12–24px)` + `opacity` | 只做位移与淡入，不做扫描线/故障字等装饰效果。索引页按**整块列表**入场（不是逐行）：逐行动画会在筛选回填时重播，导致行半透明闪烁。学习笔记不做入场动画，只保留 0.2s 级交互过渡 |
 
 **减动效：** 有动画的文档必须支持 `prefers-reduced-motion: reduce`。
-现状：9 篇全部支持。AI-SE / AI-Architecture 的无限 pulse 已补齐——**该规则必须写在样式表末尾**，放在 `.pulse-dot` 定义之前会被同优先级覆盖（本轮踩过一次，`getComputedStyle().animationName` 仍是 `pulse`）。
+现状：10 篇全部支持。AI-SE / AI-Architecture 的无限 pulse 已补齐——**该规则必须写在样式表末尾**，放在 `.pulse-dot` 定义之前会被同优先级覆盖（本轮踩过一次，`getComputedStyle().animationName` 仍是 `pulse`）。
 
 **打印：** 有吸顶/固定顶栏或交互 UI 的文档应提供 `@media print` 隐藏交互 UI。
-现状：9 篇全部提供。`index.html` 隐藏吸顶栏 / 筛选器 / 主题切换器；`AI-SE` / `AI-Architecture` 隐藏主题栏与回链；`AI-Audit-PPT` 把 `#deck` 从 `fixed` 改为静态流式、每页 `page-break-after`、隐藏 canvas 背景与翻页 UI；`workflow-to-agent` 强制 `.reveal` 可见（否则打印到动画中途的透明态）并隐藏回链。
+现状：10 篇全部提供。`index.html` 隐藏吸顶栏 / 筛选器 / 主题切换器；`AI-SE` / `AI-Architecture` 隐藏主题栏与回链；`AI-Audit-PPT` 把 `#deck` 从 `fixed` 改为静态流式、每页 `page-break-after`、隐藏 canvas 背景与翻页 UI；`workflow-to-agent` 强制 `.reveal` 可见（否则打印到动画中途的透明态）并隐藏回链。
 
 ---
 
@@ -178,7 +178,7 @@ font-variant-numeric: tabular-nums;
 
 ## 7. 已知不一致（待收敛，按优先级）
 
-1. **配色家族未完全收敛** —— 4 族共存（均已 token 化）。新文档应复用族 Ⅰ 或族 Ⅱ，不要再开新色板。
+1. **配色家族未完全收敛** —— 4 族共存（均已 token 化）。新文档应复用现有四族之一，不要再开新色板；需要 族 Ⅲ 外壳（吸顶栏 + 1000px 内容宽 + 统一页脚）的页面随外壳走族 Ⅲ。
 2. **阴影政策仍不一致** —— [`AI-Engineering.html`](AI-Engineering.html) 仍有 9 处 `box-shadow`；其余文档已收敛为「1px 描边 + 零卡片阴影」（索引仅主题按钮的选中环、学习笔记仅滑杆 thumb 使用 `box-shadow`）。
 3. **无障碍仍不均衡** —— [`index.html`](index.html) 35 处 `aria-*`、[`ai_understanding_tool.html`](ai_understanding_tool.html) 17 处、[`AI-SE.html`](AI-SE.html) 与 [`AI-Architecture.html`](AI-Architecture.html) 各 10 处（主题按钮 `aria-pressed` + 架构图 `role="img"`）、[`e-work-intro.html`](e-work-intro.html) 与 [`digital-employee.html`](digital-employee.html) 各 5 处；[`AI-Audit-PPT.html`](AI-Audit-PPT.html) 4 处（导航组 + 运行时挂 `aria-label` / `aria-current` 的翻页圆点）、[`AI-Engineering.html`](AI-Engineering.html) 1 处（Token 图表 `role="img"`）、[`workflow-to-agent.html`](workflow-to-agent.html) 1 处（页脚 landmark）。剩余缺口：AI-Audit-PPT 的幻灯片本身没有 `aria-hidden`，屏幕阅读器会把 13 页内容一次读完。
 4. **响应式断点未统一** —— 两个架构图文档仍无 `max-width` 断点；AI-Architecture 的卡片网格已从固定 4 列改为 `auto-fit`（窄屏不再溢出，但 1024px 宽度下会出现 3+1 的排布）。架构图在手机上仍需横向拖动。
@@ -195,6 +195,7 @@ font-variant-numeric: tabular-nums;
 | [`ai_understanding_tool.html`](ai_understanding_tool.html) | 380, 420, 520, 760, 820（另容器 1000） |
 | [`AI-Engineering.html`](AI-Engineering.html) | 480, 900（另容器 1100） |
 | [`digital-employee.html`](digital-employee.html) | 480, 600, 640, 768, 820（另容器 1000） |
+| [`ai-2027-plan.html`](ai-2027-plan.html) | 480, 600, 640, 680, 768, 860（另容器 1000） |
 | [`e-work-intro.html`](e-work-intro.html) | 480, 640, 768, 900（另容器 1000） |
 | [`index.html`](index.html) | 480, 700（另容器 900） |
 | [`workflow-to-agent.html`](workflow-to-agent.html) | 480, 560, 860, 1024, 1280 |
@@ -203,7 +204,7 @@ font-variant-numeric: tabular-nums;
 
 ## 8. 新增文档检查清单
 
-- [ ] 复用族 Ⅰ 或族 Ⅱ 配色，**不新开色板**
+- [ ] 复用**现有四族之一**配色，**不新开色板**；复用 族 Ⅲ 外壳的页面一律沿用族 Ⅲ
 - [ ] 中文不请求网页字体；拉丁/数字用 `--mono`
 - [ ] 微标签：拉丁/数字等宽 + 大写 + 字距；**含中文时改用 `--label` / `--sans`**；数字加 `tabular-nums`
 - [ ] 不含 `Noto Sans SC` / `Noto Serif SC` 的网络请求（例外见 §6）

@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2027 · 三项重点工作 — 从能力就位到产出可用</title>
-<meta name="description" content="2026 建成了能力通路，2027 要证明它撑得住：三条主线对应三种失败模式，每条按「今年到哪了 → 缺口 → 明年做什么 → 怎么算到位」展开。含 2026 承接表、缺口与动作的 G/A 对应、边界去重表与防刷指标。">
+<meta name="description" content="2026 解决 AI 能力从无到有，2027 解决从有到用与从单点到规模化：三条主线对应价值链三段——产出形态、核心供给、支撑体系。含 2026 承接表、缺口到动作的 G/A 对应、四类统一供给、口径去重与防刷指标。">
 <meta name="theme-color" content="#f7f5f0">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Talks">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="2027 · 三项重点工作 — 从能力就位到产出可用">
-<meta property="og:description" content="2026 建成了能力通路，2027 要证明它撑得住：三条主线对应三种失败模式，每条按「今年到哪了 → 缺口 → 明年做什么 → 怎么算到位」展开。">
+<meta property="og:description" content="2026 解决从无到有，2027 解决从有到用与从单点到规模化：三条主线是价值链的三段——产出形态、核心供给、支撑体系。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23020617'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%2322d3ee'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -135,6 +135,19 @@ code{
   font-size:12px;color:var(--brand);font-weight:600;
 }
 .ch-note{margin-top:14px;font-size:12.5px;color:var(--ink-soft);max-width:760px;}
+.official{margin:-2px 0 16px;font-size:12.5px;color:#8d968f;line-height:1.6;max-width:760px;}
+.official b{font-family:var(--label);font-size:10px;letter-spacing:.1em;color:var(--gold);margin-right:7px;text-transform:uppercase;font-weight:700;}
+
+/* === 业务价值条 === */
+.outcome{
+  margin-top:14px;background:var(--brand-deep);border-radius:12px;
+  padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.outcome-k{
+  font-family:var(--label);font-size:10.5px;letter-spacing:.12em;color:var(--gold-soft);
+  border:1px solid rgba(212,175,94,.4);border-radius:999px;padding:2px 10px;font-weight:700;
+}
+.outcome-v{font-size:13px;color:#dbe4de;line-height:1.6;}
 .ch-arrow{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   color:var(--gold-soft);font-size:18px;font-weight:700;
@@ -222,6 +235,7 @@ code{
   color:var(--gold);display:block;margin-bottom:6px;font-variant-numeric:tabular-nums;
 }
 .fl b{font-size:15px;font-weight:800;color:var(--brand-deep);display:block;margin-bottom:6px;}
+.fl-t{display:block;margin-top:9px;font-family:var(--label);font-size:11px;color:var(--gold);letter-spacing:.02em;}
 .fl p{font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
 
 /* === 可交付能力卡 === */
@@ -378,11 +392,11 @@ footer{
       <span class="nav-name">2027 · 三项重点工作</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#thesis">01 定调</a></li>
+      <li><a href="#thesis">01 命题</a></li>
       <li><a href="#carry">02 承接</a></li>
-      <li><a href="#line1">03 平台</a></li>
+      <li><a href="#line1">03 劳动力</a></li>
       <li><a href="#line2">04 能力</a></li>
-      <li><a href="#line3">05 底座</a></li>
+      <li><a href="#line3">05 体系</a></li>
       <li><a href="#boundary">06 边界</a></li>
       <li><a href="#rhythm">07 节奏</a></li>
       <li><a href="#metric">08 口径</a></li>
@@ -393,12 +407,12 @@ footer{
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-kicker">2027 · 年度主线 · 内部讨论稿</div>
+    <div class="hero-kicker">2027 · 年度重点工作 · 讨论稿</div>
     <h1>2027 <em>三项重点工作</em></h1>
-    <p class="sub">2026 年这批能力已经就位；2027 年要证明它们<strong>能交付、能复用、撑得住规模</strong>。</p>
+    <p class="sub">2026 解决的是 AI 能力<strong>从无到有</strong>；2027 要解决的是<strong>从有到用</strong>，以及<strong>从单点应用到规模化产出</strong>。</p>
     <p class="sub-2">
-      三条不是三个方向，而是三种已知失败模式的对应物。每条按「今年到哪了 → 缺口是什么 → 明年做什么 → 怎么算到位」四段写；
-      开篇先交代去年成果的承接关系，免得所有工作看上去都像新的。
+      这意味着工作重心有三个转变：工具建设转向数字劳动力、场景应用转向专业能力沉淀、组件建设转向体系化运营。
+      三者是一条价值链——产出形态、核心供给、支撑体系——不是三个平行项目。
     </p>
   </div>
 </header>
@@ -407,64 +421,59 @@ footer{
 <section id="thesis">
   <div class="wrap">
     <div class="reveal">
-      <span class="tag">01 / 定调</span>
-      <h2>2026 把能力建成了，2027 要证明它撑得住</h2>
+      <span class="tag">01 / 命题</span>
+      <h2>2026 解决从无到有，2027 解决从有到用与规模化</h2>
       <p class="lead">
         三个入口、一个平台、三座库、一层网关、两个治理点，2026 年都已经成形。
-        但<strong>建成</strong>和<strong>能用</strong>之间还隔着一段距离：建成是买到了，能用是拿它交付了活。
-        三条重点工作，正对着这段距离上的三种失败。
+        但建成和用起来是两件事：<strong>建成是买到了，用起来是拿它交付了活</strong>；而只要还停留在单点应用，
+        用起来也撑不起规模。2027 年的三条主线，对应这三个转变。
       </p>
     </div>
 
     <div class="chain reveal">
       <div class="ch">
-        <span class="ch-n">③ 底座</span>
-        <b>基础能力</b>
-        <span>数据 · 模型 · 知识 · 治理</span>
+        <span class="ch-n">③ 支撑体系</span>
+        <b>从组件建设到体系化运营</b>
+        <span>统一数据 · 模型 · 身份 · 治理</span>
         <span class="ch-what">否则：场景一多，数据、权限、成本同时失控</span>
+      </div>
+      <div class="ch-arrow" aria-hidden="true">
+        <span class="arr-h">→</span><span class="arr-v">↓</span><em>托住</em>
+      </div>
+      <div class="ch">
+        <span class="ch-n">② 核心供给</span>
+        <b>从场景应用到能力沉淀</b>
+        <span>可表达 · 可执行 · 可验证 · 可复用</span>
+        <span class="ch-what">否则：每个场景从头做一遍，越做越贵</span>
       </div>
       <div class="ch-arrow" aria-hidden="true">
         <span class="arr-h">→</span><span class="arr-v">↓</span><em>支撑</em>
       </div>
       <div class="ch">
-        <span class="ch-n">② 能力</span>
-        <b>专业能力</b>
-        <span>规则 · 工具 · 智能体</span>
-        <span class="ch-what">否则：每个场景都从头做一遍，越做越贵</span>
-      </div>
-      <div class="ch-arrow" aria-hidden="true">
-        <span class="arr-h">→</span><span class="arr-v">↓</span><em>供给</em>
-      </div>
-      <div class="ch">
-        <span class="ch-n">① 劳动力</span>
-        <b>数字劳动力</b>
-        <span>Agent 运行 · 任务执行</span>
+        <span class="ch-n">① 产出形态</span>
+        <b>从工具应用到数字劳动力</b>
+        <span>承接任务 · 执行流程 · 交付结果</span>
         <span class="ch-what">否则：答得挺好，活干不完</span>
       </div>
     </div>
 
+    <div class="outcome reveal">
+      <span class="outcome-k">落到业务价值</span>
+      <span class="outcome-v">任务产出被业务采纳 · 场景增加时单场景成本下降 · 新场景接入不再重复建设</span>
+    </div>
+
     <p class="ch-note reveal">
-      箭头是依赖方向：底座托能力，能力供劳动力。下文按 ①②③ 展开，是从业务侧往底座看——两个顺序都对，只是别混用。
+      箭头是价值链：支撑体系托住核心供给，核心供给支撑产出形态，产出形态才谈得上业务价值。
+      所以三条不能分头立项、各定指标——那等于把一条链拆成三个零件，每个零件都合格，合起来跑不动。
     </p>
 
     <div class="cut reveal">
-      <h3>进清单的标准只有一条</h3>
+      <h3>清单的入口只有一条：能不能推动这三个转变</h3>
       <p>
-        这三条能进 2027 的清单，不是因为它们先进，而是因为它们分别对应一种在这类工作里反复出现的失败。
-        反过来也成立：<b>任何不能降低这三种失败概率的事，都不该进这份清单</b>——
-        这条标准同时也是第 09 节「今年明确不做」那四条的由来。
+        三条主线不是因为技术新、口径响才进来，而是因为它们是这条价值链上不可替代的三段。
+        反过来也成立：<b>不能推动这三个转变的事，不进这份清单</b>——09 节「今年明确不做」那四条，就是这条标准的产出。
       </p>
     </div>
-
-    <div class="qs reveal">
-      <div class="q"><div class="q-n">Q1</div><div class="q-b"><b>平台侧：一个任务从派发到交付，中间有几步是平台自己管的？</b><p>现在是零步。问完就结束，没有任务，也没有尾声。</p></div></div>
-      <div class="q"><div class="q-n">Q2</div><div class="q-b"><b>能力侧：同一个能力，被几个场景调用过？</b><p>现在是一个场景一个技能，做完就躺在那儿，第二个场景还得重写。</p></div></div>
-      <div class="q"><div class="q-n">Q3</div><div class="q-b"><b>底座侧：新增一个场景，还要新建几样东西？</b><p>现在每次都要重接数据、重配权限、重对一次账。</p></div></div>
-    </div>
-
-    <p class="ch-note reveal">
-      这三问不是修辞，是每月都能查的读数——08 节的三条指标，就是这三问的量化形式。
-    </p>
   </div>
 </section>
 
@@ -508,7 +517,7 @@ footer{
         <div class="main-col" data-l="2026 已建">统一技能库：四类分层与注册分发机制<b>已在技术上部署，尚未用起来</b></div>
         <div class="badge-col" data-l="主线">②</div>
         <div data-l="承接方式"><span class="chip">待启用</span></div>
-        <div data-l="2027 怎么用">先把库用起来：接 3 个真实场景、把已有能力迁进去，再谈复用率</div>
+        <div data-l="2027 怎么用">先把库用起来：接 3 个真实场景、把已有能力迁进去，再谈复用</div>
       </div>
 
       <div class="gr">
@@ -522,7 +531,7 @@ footer{
         <div class="main-col" data-l="2026 已建">审计系统 AI 化改造</div>
         <div class="badge-col" data-l="主线">②</div>
         <div data-l="承接方式"><span class="chip">样板</span></div>
-        <div data-l="2027 怎么用">作为第一个纵向沉淀样本：从制度到技能，完整走一遍并留下痕迹</div>
+        <div data-l="2027 怎么用">作为第一个纵向样本：从制度到可复用能力，完整走一遍并留下痕迹</div>
       </div>
 
       <div class="gr">
@@ -536,33 +545,33 @@ footer{
         <div class="main-col" data-l="2026 已建">统一指标库：人力效能 / 财务 / 运营 / 风控，Trino → Hadoop，MCP 发布</div>
         <div class="badge-col" data-l="主线">③</div>
         <div data-l="承接方式"><span class="chip">基础能力</span></div>
-        <div data-l="2027 怎么用">口径唯一化；指标能力对外发布，别的场景直接调</div>
+        <div data-l="2027 怎么用">成为统一数据供给的唯一出口；别的场景按口径取数，不自行抽取</div>
       </div>
 
       <div class="gr">
         <div class="main-col" data-l="2026 已建">模型网关五维：接入 · 调度 · 治理 · 运营 · 审计；多供应商 + 本地推理</div>
         <div class="badge-col" data-l="主线">③</div>
         <div data-l="承接方式"><span class="chip">继续建设</span></div>
-        <div data-l="2027 怎么用">成本账落到业务结算单位，不再只按 token 记总账</div>
+        <div data-l="2027 怎么用">成为统一模型服务的唯一入口；成本账落到业务结算单位</div>
       </div>
 
       <div class="gr">
         <div class="main-col" data-l="2026 已建">身份注入层 + 全量审计日志：who / when / what</div>
         <div class="badge-col" data-l="主线">③</div>
         <div data-l="承接方式"><span class="chip">治理</span></div>
-        <div data-l="2027 怎么用">从「有日志」到「规则由平台强制执行」，不靠人记</div>
+        <div data-l="2027 怎么用">成为统一身份权限的唯一断言点；规则由平台执行，不靠人记</div>
       </div>
     </div>
 
     <div class="cut reveal">
       <h3>九行读完，其实只有四句话</h3>
       <ul>
-        <li><b>入口不再扩</b>——三个入口够了，今年的问题是它们能不能跑完一个任务。<span style="color:#b8860b;">①</span></li>
-        <li><b>平台补任务</b>——从「回答问题」补到「交付任务」，这是①的全部内容。</li>
-        <li><b>库要灌内容</b>——技能库建好了但是空的，知识和指标两座库要统一口径。<span style="color:#b8860b;">②③</span></li>
-        <li><b>底座定规则</b>——治理规则从文档搬进平台，由平台执行，而不是靠人记。<span style="color:#b8860b;">③</span></li>
+        <li><b>入口不再扩</b>——三个入口够了，今年的问题是它们能不能跑完一个任务。<span style="color:#b8860b;">产出形态</span></li>
+        <li><b>平台补任务</b>——从「回答问题」补到「交付结果」，这是①的全部内容。</li>
+        <li><b>库要灌内容</b>——技能库建好了但是空的，知识与指标两座库要成为统一出口。<span style="color:#b8860b;">核心供给</span></li>
+        <li><b>底座定规则</b>——四类供给各自只有一个出口，规则由平台执行，而不是靠人记。<span style="color:#b8860b;">支撑体系</span></li>
       </ul>
-      <p>这四句就是 03–05 节的三条主线；顺序上它们互相咬合，谁也离不开谁。</p>
+      <p>这四句正好落在价值链的三段上，也就是 03–05 节的三条主线。</p>
     </div>
 
     <div class="cut reveal">
@@ -583,11 +592,12 @@ footer{
 <section id="line1">
   <div class="wrap">
     <div class="reveal">
-      <span class="tag">03 / 平台侧 · 主线一</span>
+      <span class="tag">03 / 产出形态 · 主线一</span>
       <h2>从工具应用到数字劳动力</h2>
+      <p class="official"><b>年度表述</b>推动 AI 从工具应用向数字劳动力演进</p>
       <p class="lead">
-        「数字劳动力」很容易变成愿景。拆到可验收的层面，它只剩一个问题：平台能不能把一个任务从头跑到尾，
-        而不是只回答一个问题、然后结束。
+        数字劳动力不是「更聪明的问答」。它要同时做到三件事：<strong>承接任务、执行流程、交付结果</strong>。
+        少一件，就还是个工具——只是答得更快。
       </p>
     </div>
 
@@ -601,12 +611,12 @@ footer{
         </ul>
       </div>
       <div class="panel gap">
-        <h3>缺口：只有一次交互，没有任务</h3>
+        <h3>缺口：三件事只做到半件</h3>
         <ul>
-          <li><b>G-01 没有任务对象</b>：输入、输出、验收标准都没有被定义，一次对话结束就散了</li>
-          <li><b>G-02 没有中间产物</b>：过程不可见，出问题只能整段重跑</li>
-          <li><b>G-03 没有接管点</b>：人什么时候接手、接手后从哪里继续，没有约定</li>
-          <li><b>G-04 产出不留档</b>：这次做出来的东西，下次还得重做</li>
+          <li><b>G-01 承接不了</b>：没有任务对象，输入、输出、验收标准都没有被定义</li>
+          <li><b>G-02 执行不了</b>：过程不可见，出问题只能整段重跑</li>
+          <li><b>G-03 接不住</b>：人什么时候接手、从哪里继续，没有约定</li>
+          <li><b>G-04 交不出</b>：产出不留档、无法验收，也就谈不上交付</li>
         </ul>
       </div>
     </div>
@@ -615,7 +625,7 @@ footer{
       <div class="dl"><span class="dl-n">A-01 ← G-01</span><b>任务定义</b><p>把「一个活」写成有输入、输出、验收标准的任务模板，而不是一段自由对话。</p></div>
       <div class="dl"><span class="dl-n">A-02 ← G-02</span><b>过程可见</b><p>步骤与中间产物落盘，可回看、可续跑、可比对——出错定位到步，而不是整段重来。</p></div>
       <div class="dl"><span class="dl-n">A-03 ← G-03</span><b>可中断可接管</b><p>定义接管点与升级路径；接过来的人不必从头理解，能接着往下做。</p></div>
-      <div class="dl"><span class="dl-n">A-04 ← G-04</span><b>产出归档</b><p>交付物入库，下一次同类任务直接调，而不是从零再生成一遍。</p></div>
+      <div class="dl"><span class="dl-n">A-04 ← G-04</span><b>产出归档</b><p>交付物入库并经业务签收，下一次同类任务直接调，而不是从零再生成一遍。</p></div>
     </div>
 
     <div class="cut reveal">
@@ -634,7 +644,7 @@ footer{
       <h3>边界：这一条今年只考核平台</h3>
       <p>
         岗位化、主体资格、编制与等效人力口径<b>另行研究</b>，不在本条展开。2027 年只考核平台能否端到端跑通任务；
-        「数字劳动力」在本文只作方向表述，不作制度承诺。
+        「数字劳动力」在本文指产出形态，不作人事制度承诺。
       </p>
       <p>这么写看着像退让，实际是保护：一年后复盘，不会因为「劳动力没上岗」被判没完成——那是另一条线的事。</p>
     </div>
@@ -645,11 +655,12 @@ footer{
 <section id="line2">
   <div class="wrap">
     <div class="reveal">
-      <span class="tag">04 / 能力侧 · 主线二</span>
+      <span class="tag">04 / 核心供给 · 主线二</span>
       <h2>从单点应用到专业能力沉淀</h2>
+      <p class="official"><b>年度表述</b>把制度规则、业务流程和专业经验转化为可复用的知识、工具与智能体能力</p>
       <p class="lead">
-        这一条的难点不在「要不要沉」，而在「凭什么说沉成了」。本文只认一种证据：
-        <strong>同一个能力，被第二个场景直接调用了</strong>。
+        关键不在「把制度转成技能」，而在一个更慢的过程：把散落在制度条文、流程节点和员工经验里的<strong>隐性知识</strong>，
+        变成<strong>可表达、可执行、可验证、可复用</strong>的组织能力。四个「可」缺一个，都沉不下来。
       </p>
     </div>
 
@@ -665,26 +676,27 @@ footer{
       <div class="panel gap">
         <h3>缺口：机制有了，内容没有</h3>
         <ul>
-          <li><b>G-01 库是空的</b>：注册分发机制没跑过真实流量，里面还没有技能条目</li>
-          <li><b>G-02 没有转化路径</b>：制度条文、审批口径、模板、老员工的经验，还在文件里和人脑子里</li>
-          <li><b>G-03 没有取舍标准</b>：什么该沉、什么不该沉没人回答；沉进去之后怎么退役，也没人管</li>
+          <li><b>G-01 库是空的</b>：注册分发机制没跑过真实流量，里面还没有能力条目</li>
+          <li><b>G-02 没有转化方法</b>：隐性知识还在文件里和人脑子里，没有变成四个「可」的路径</li>
+          <li><b>G-03 没有取舍与退出</b>：什么该沉、什么不该沉没人回答；沉进去之后怎么退役，也没人管</li>
         </ul>
       </div>
     </div>
 
     <p class="ch-note reveal">
-      对应关系：<b>A-01 首批场景进库 ← G-01</b>；<b>A-02 四步流水线 ← G-02</b>；<b>A-03 判定与退役 ← G-03</b>。
+      对应关系：<b>A-01 首批场景进库 ← G-01</b>；<b>A-02 四步转化 ← G-02</b>；<b>A-03 判定与退役 ← G-03</b>。
     </p>
 
     <div class="flow reveal">
-      <div class="fl"><span class="fl-n">STEP 01</span><b>制度</b><p>选一条制度或一个流程，指明条款与节点。这一步决定能力有没有出处。</p></div>
-      <div class="fl"><span class="fl-n">STEP 02</span><b>规则</b><p>把条款拆成可判定的条件与动作，能写出测试用例。拆不动的，说明还不该沉。</p></div>
-      <div class="fl"><span class="fl-n">STEP 03</span><b>技能</b><p>规则封装成技能，输入输出固定，能被别的场景调用——而不是只能给写它的人用。</p></div>
-      <div class="fl"><span class="fl-n">STEP 04</span><b>智能体</b><p>多个技能组合成岗位级能力。可以晚做，但第 3 步必须为它留好接口。</p></div>
+      <div class="fl"><span class="fl-n">STEP 01</span><b>可表达</b><p>把条款拆成可判定的条件与动作。写不出来，说明制度本身没定义清楚。</p><span class="fl-t">产物：规则条目</span></div>
+      <div class="fl"><span class="fl-n">STEP 02</span><b>可执行</b><p>规则封装成能力，输入输出固定，能被别的场景调用——而不是只能给写它的人用。</p><span class="fl-t">产物：库内能力</span></div>
+      <div class="fl"><span class="fl-n">STEP 03</span><b>可验证</b><p>每条规则配测试用例与验收样本，说得清「什么算对、什么算错」。</p><span class="fl-t">产物：验收样本</span></div>
+      <div class="fl"><span class="fl-n">STEP 04</span><b>可复用</b><p>被第二个场景调用，且产出被业务采纳。这是唯一算数的证据。</p><span class="fl-t">产物：复用记录</span></div>
     </div>
 
     <p class="ch-note reveal">
-      四步里最容易被跳过的是第二步。从制度直接跳到技能，做出来的东西只能回答演示问题——一旦换个人、换个输入，就对不上了。
+      四个「可」是递进的闸门：说不清就写不成规则，写不成规则就封装不了，说不对错就没人敢用，没人复用就等于没沉。
+      至于多个能力组合成智能体，是过了第四道闸门之后的事——可以先不做，但第三、四步的接口要留好。
     </p>
 
     <div class="have-gap reveal">
@@ -711,13 +723,13 @@ footer{
     <div class="cut reveal">
       <h3>拆不动的，退回制度，不要硬做</h3>
       <ul>
-        <li><b>规则本身模糊</b>（「酌情」「原则上」「视情况」）——先改制度，再谈技能</li>
-        <li><b>依赖现场判断</b>——留给人工，技能只做资料准备和一致性检查</li>
+        <li><b>规则本身模糊</b>（「酌情」「原则上」「视情况」）——先改制度，再谈能力</li>
+        <li><b>依赖现场判断</b>——留给人工，能力只做资料准备和一致性检查</li>
         <li><b>数据拿不到</b>——先解决数据可得性，不要用模型去猜</li>
       </ul>
       <p>
-        这三条合起来是一个副产品：<b>能力沉淀会反向暴露制度缺陷</b>。拆不动的地方，往往就是制度里本来就说不清的地方——
-        这比沉淀出几个技能更有价值，也更需要写进年度成果。
+        这三条合起来是个副产品：<b>能力沉淀会反向暴露制度缺陷</b>。拆不动的地方，往往就是制度里本来就说不清的地方——
+        这比沉淀出几个能力更有价值，也更该写进年度成果。
       </p>
     </div>
 
@@ -729,11 +741,11 @@ footer{
       </p>
     </div>
 
-    <div class="accept reveal"><b>验收</b>看复用率（一个能力被几个场景调用）与来源可追溯覆盖率，不看技能总数。2027 年基线为零，第一年只要求出现跨场景样本。<a href="#metric">口径见 08 →</a></div>
+    <div class="accept reveal"><b>验收</b>看「复用有效」的能力数与来源可追溯覆盖率，不看调用次数。2027 年基线为零，第一年只要求出现第一个被采纳的跨场景样本。<a href="#metric">口径见 08 →</a></div>
 
     <div class="cut reveal">
       <h3>不做</h3>
-      <p>不搞技能数量竞赛；<b>不把沉淀指标挂到条线考核上</b>——一挂就变成凑数，而且凑出来的东西没人用。</p>
+      <p>不搞能力数量竞赛；<b>不把沉淀指标挂到条线考核上</b>——一挂就变成凑数，凑出来的东西没人用。</p>
     </div>
   </div>
 </section>
@@ -742,11 +754,12 @@ footer{
 <section id="line3">
   <div class="wrap">
     <div class="reveal">
-      <span class="tag">05 / 底座侧 · 主线三</span>
-      <h2>数据与 AI 基础能力体系化</h2>
+      <span class="tag">05 / 支撑体系 · 主线三</span>
+      <h2>从组件建设到体系化运营</h2>
+      <p class="official"><b>年度表述</b>推动数据与 AI 基础能力体系化建设</p>
       <p class="lead">
-        「体系化」是个无法证伪的词。要判断它有没有发生，只需数一件事：
-        <strong>新增一个业务场景时，有几样东西可以不再新建</strong>。
+        体系化的标志不是建了多少组件。是新增一个场景时，<strong>不需要重新谈数据、重新配权限、重新算一次账</strong>——
+        四类供给各有一个统一出口，业务侧只面对出口，不面对底层。
       </p>
     </div>
 
@@ -761,9 +774,9 @@ footer{
         </ul>
       </div>
       <div class="panel gap">
-        <h3>缺口：组件级就位，不是体系</h3>
+        <h3>缺口：组件都有，出口没有</h3>
         <ul>
-          <li><b>G-01 每次都要重接</b>：新增场景仍要单独接数据、单独配权限、单独对一次账</li>
+          <li><b>G-01 没有统一出口</b>：新增场景仍要单独接数据、单独配权限、单独对一次账</li>
           <li><b>G-02 规则靠人记</b>：治理规则散在文档、会议和人脑里，没有执行点</li>
           <li><b>G-03 成本没有责任人</b>：按 token 记总账，没落到业务结算单位，于是没人对用量负责</li>
         </ul>
@@ -771,20 +784,44 @@ footer{
     </div>
 
     <p class="ch-note reveal">
-      对应关系：<b>A-01 四个「不再」← G-01</b>；<b>A-02 规则执行点 ← G-02</b>；<b>A-03 成本按结算单位归集 ← G-03</b>。
+      对应关系：<b>A-01 四类统一供给 ← G-01</b>；<b>A-02 规则执行点 ← G-02</b>；<b>A-03 成本归集 ← G-03</b>。
     </p>
 
-    <div class="grid4 reveal" style="--c:1fr 1.6fr;">
-      <div class="gh"><div>四个「不再」</div><div>意味着什么</div></div>
-      <div class="gr"><div class="main-col" data-l="不再">不再新建数据管道</div><div data-l="意味着">同源同口径一律走指标库，不在场景侧另起一个抽取</div></div>
-      <div class="gr"><div class="main-col" data-l="不再">不再单独接模型</div><div data-l="意味着">所有调用过网关，路由、限流、故障转移由网关统一承担</div></div>
-      <div class="gr"><div class="main-col" data-l="不再">不再另写一份权限规则</div><div data-l="意味着">身份注入统一断言；场景只声明需要什么，不自己实现校验</div></div>
-      <div class="gr"><div class="main-col" data-l="不再">不再单独对账</div><div data-l="意味着">成本按结算单位归集，业务部门看得到自己的用量与费用</div></div>
+    <div class="grid4 reveal" style="--c:1.05fr 0.95fr 1.15fr 1.15fr;">
+      <div class="gh"><div>统一能力</div><div>唯一出口</div><div>业务侧的感受</div><div>验收判据</div></div>
+      <div class="gr">
+        <div class="main-col" data-l="统一能力">统一数据供给</div>
+        <div data-l="唯一出口">指标库</div>
+        <div data-l="业务侧感受">提一个数不用先问口径，也不用等抽取</div>
+        <div data-l="验收判据">不再新建数据管道</div>
+      </div>
+      <div class="gr">
+        <div class="main-col" data-l="统一能力">统一模型服务</div>
+        <div data-l="唯一出口">模型网关</div>
+        <div data-l="业务侧感受">换模型不用改应用，限流与降级不用自己写</div>
+        <div data-l="验收判据">不再单独接模型</div>
+      </div>
+      <div class="gr">
+        <div class="main-col" data-l="统一能力">统一身份权限</div>
+        <div data-l="唯一出口">身份注入层</div>
+        <div data-l="业务侧感受">按场景授权，不按系统逐个配</div>
+        <div data-l="验收判据">不再另写一份权限规则</div>
+      </div>
+      <div class="gr">
+        <div class="main-col" data-l="统一能力">统一运行治理</div>
+        <div data-l="唯一出口">规则集 + 三处执行点</div>
+        <div data-l="业务侧感受">成本与停用有明确责任人，出事知道找谁</div>
+        <div data-l="验收判据">不再单独对账</div>
+      </div>
     </div>
+
+    <p class="ch-note reveal">
+      右列四个「不再」，是左列四个「统一」是否成立的检验方式——不是并列的四条要求，而是同一件事的两种说法。
+    </p>
 
     <div class="cut reveal">
       <h3>规则没有执行点，就只是建议</h3>
-      <p>治理规则集要覆盖四件事：谁能跑（授权）、跑多贵（成本）、出事怎么停（停用与回滚）、留什么痕（审计）。但真正决定它有没有效的，是它落在哪里：</p>
+      <p>统一运行治理要覆盖四件事：谁能跑（授权）、跑多贵（成本）、出事怎么停（停用与回滚）、留什么痕（审计）。它是否生效，取决于落在哪里：</p>
       <ul>
         <li><b>网关</b>——模型调用一律从这里过，限流、降级、用量记账在这里落</li>
         <li><b>身份注入</b>——权限断言在这里落，场景不自己实现校验</li>
@@ -799,7 +836,7 @@ footer{
       <p>不到线不扩容；到线也先回答「优化还是扩容」——多数情况下先调路由与缓存，比先采购便宜。</p>
     </div>
 
-    <div class="accept reveal"><b>验收</b>看新增场景的「零新建」比例与规则强制拦截数，不报组件数。<a href="#metric">口径见 08 →</a></div>
+    <div class="accept reveal"><b>验收</b>看新增场景的零新建比例与接入周期，不报组件数。<a href="#metric">口径见 08 →</a></div>
   </div>
 </section>
 
@@ -819,7 +856,7 @@ footer{
       <div class="gr">
         <div class="main-col" data-l="容易重复计">Agent 运行平台建设 vs Agent 运行治理</div>
         <div class="badge-col" data-l="归到">建设① / 规则③</div>
-        <div data-l="另一条只报">③ 只报治理规则覆盖，不报平台功能</div>
+        <div data-l="另一条只报">③ 只报四类统一出口与规则覆盖，不报平台功能</div>
         <div data-l="判据">功能清单与规则清单，一分为二</div>
       </div>
       <div class="gr">
@@ -829,10 +866,10 @@ footer{
         <div data-l="判据">条目在谁的库里，就归谁</div>
       </div>
       <div class="gr">
-        <div class="main-col" data-l="容易重复计">技能数量</div>
+        <div class="main-col" data-l="容易重复计">能力数量</div>
         <div class="badge-col" data-l="归到">②</div>
-        <div data-l="另一条只报">③ 报注册分发与权限</div>
-        <div data-l="判据">是否被第二个场景调用过</div>
+        <div data-l="另一条只报">③ 报统一出口的注册分发与权限</div>
+        <div data-l="判据">是否被第二个场景调用并被采纳</div>
       </div>
       <div class="gr">
         <div class="main-col" data-l="容易重复计">算力与 token 用量</div>
@@ -846,7 +883,7 @@ footer{
       <h3>三句扣合</h3>
       <p><b>②的产出必须进③的库，才算沉淀完成。</b>留在个人目录、个人提示词里的，不叫能力，叫经验。</p>
       <p><b>①建功能，③定规则。</b>平台有什么能力归①；谁能用、多贵、怎么停归③。</p>
-      <p><b>③的规则要拦得住①的调用。</b>拦不住，说明规则还停在文档里——这一条比前两条更能检验底座有没有真建起来。</p>
+      <p><b>③的规则要拦得住①的调用。</b>拦不住，说明统一供给还停在文档里——这一条比前两条更能检验底座有没有真建起来。</p>
     </div>
   </div>
 </section>
@@ -856,54 +893,54 @@ footer{
   <div class="wrap">
     <div class="reveal">
       <span class="tag">07 / 节奏</span>
-      <h2>一年四段：Q1 只跑一条纵切，不开第二条</h2>
+      <h2>一年四段：Q1 用一条真实任务把标准试出来</h2>
       <p class="lead">
-        三条同时开工的唯一办法，是 Q1 先用一条最小纵切把标准钉死，而不是先写三份方案。
-        <strong>标准没定就铺开，三条会互相等着</strong>。
+        Q1 不是「先写方案」。是拿一条真实业务任务走完整条链——制度、能力、任务、交付、签收——
+        <strong>用它的卡点反过来定标准</strong>。只定标准不开工，标准一定是纸上的；全面开工再对齐，返工大于工作量。
       </p>
     </div>
 
     <div class="grid4 reveal" style="--c:126px 1fr 1fr 1fr;">
-      <div class="gh"><div>季度</div><div>① 平台侧</div><div>② 能力侧</div><div>③ 底座侧</div></div>
+      <div class="gh"><div>季度</div><div>① 产出形态</div><div>② 核心供给</div><div>③ 支撑体系</div></div>
       <div class="gr">
-        <div class="main-col" data-l="季度">Q1 定标准</div>
-        <div data-l="① 平台侧">任务模板与接管点定稿</div>
-        <div data-l="② 能力侧">选 3 条制度做试点，先跑通 1 条纵切</div>
-        <div data-l="③ 底座侧">治理规则集成文（只写，不开发）</div>
+        <div class="main-col" data-l="季度">Q1 试标准</div>
+        <div data-l="① 产出形态">用一条真实任务改出任务模板与接管点</div>
+        <div data-l="② 核心供给">选 3 条制度，先让 1 条走到可复用</div>
+        <div data-l="③ 支撑体系">四类统一出口的规则成文（只写，不开发）</div>
       </div>
       <div class="gr">
         <div class="main-col" data-l="季度">Q2 跑样本</div>
-        <div data-l="① 平台侧">平台跑通 3 类任务，产出可归档</div>
-        <div data-l="② 能力侧">首批能力进库，并被第二个场景调用</div>
-        <div data-l="③ 底座侧">四个「不再」逐条落地，能验证</div>
+        <div data-l="① 产出形态">平台跑通 3 类任务，产出可归档、经业务签收</div>
+        <div data-l="② 核心供给">首批能力进库，并被第二个场景调用</div>
+        <div data-l="③ 支撑体系">四个「不再」逐条落地，能验证</div>
       </div>
       <div class="gr">
         <div class="main-col" data-l="季度">Q3 扩复用</div>
-        <div data-l="① 平台侧">接管率与归档率稳定，不再靠人盯</div>
-        <div data-l="② 能力侧">复用率出现第一个跨场景样本</div>
-        <div data-l="③ 底座侧">成本按结算单位出账</div>
+        <div data-l="① 产出形态">接管率与归档率稳定，不再靠人盯</div>
+        <div data-l="② 核心供给">出现第一个跨场景且被采纳的复用样本</div>
+        <div data-l="③ 支撑体系">成本按结算单位出账</div>
       </div>
       <div class="gr">
         <div class="main-col" data-l="季度">Q4 交账</div>
-        <div data-l="① 平台侧">端到端任务数与通过率达标</div>
-        <div data-l="② 能力侧">交出能力清单与退役清单</div>
-        <div data-l="③ 底座侧">触发条件实测，出扩容或优化的论证</div>
+        <div data-l="① 产出形态">端到端任务数与通过率达标</div>
+        <div data-l="② 核心供给">交出能力清单与退役清单</div>
+        <div data-l="③ 支撑体系">触发条件实测，出扩容或优化的论证</div>
       </div>
     </div>
 
     <div class="cut reveal">
-      <h3>Q1 交付什么，决定这一年的成色</h3>
+      <h3>Q1 的交付物不是文档</h3>
       <p>
-        <b>交付物是三件能用的东西，不是三份报告</b>：任务模板、治理规则集、首批沉淀清单。
-        并且要求一条纵切在 Q1 末跑通——从一条制度，到一个技能，再到一个任务，端到端一次。
+        <b>三件事</b>：一条真实任务完整走通的记录（含业务签收）、一份被这条任务改过的任务模板、一份已经能执行的治理规则集。
+        三件都不厚，但都能拿起来用。
       </p>
       <p>
-        为什么只要一条：一条纵切足以暴露接口和标准的问题，又不至于在标准未定时把三条线全铺开。
-        反过来，Q1 如果只产出了文档，这一年大概率会变成「大家都动起来了，但什么都没跑通」。
+        形式主义的样子很好认：三份制度、几轮汇报、一条链路没跑通，而且每条线都有自己的进展。
+        Q1 结束先问一句——<b>那条任务，业务签字了吗</b>。签了，标准才算试出来；没签，Q1 就等于没开始。
       </p>
       <p>
         <b>分工原则</b>：业务条线定标准与签收，科技条线建能力与运行，治理条线定规则并抽查。
-        三条主线都按这个分法走，不另设项目组——一设项目组，责任就转移到项目组身上了。
+        三条都按这个分法走，不另设项目组——一设项目组，责任就转移到项目组身上了。
       </p>
     </div>
   </div>
@@ -914,11 +951,17 @@ footer{
   <div class="wrap">
     <div class="reveal">
       <span class="tag">08 / 口径</span>
-      <h2>每条只认一到两个数，并配一个反指标</h2>
+      <h2>三条指标，三个能每月自查的问题</h2>
       <p class="lead">
-        指标选多了等于没选；没有反指标，指标一定会被刷。另外，今年的基线多数为零——
-        第一年要的是「出现第一个非零样本」，不是「达到某个百分比」。
+        指标选多了等于没选，而且容易被刷。三条主线各留一组，每组配一个反指标；
+        今年的基线多数为零，第一年要的是出现第一个非零样本，不是达到某个百分比。
       </p>
+    </div>
+
+    <div class="qs reveal">
+      <div class="q"><div class="q-n">Q1</div><div class="q-b"><b>一个任务从派发到交付，中间有几步是平台自己管的？</b><p>现在是零步。问完就结束，没有任务，也没有尾声。</p></div></div>
+      <div class="q"><div class="q-n">Q2</div><div class="q-b"><b>同一个能力，被几个场景调用、又被采纳过几次？</b><p>现在是一个场景一个技能，做完就躺在那儿，第二个场景还得重写。</p></div></div>
+      <div class="q"><div class="q-n">Q3</div><div class="q-b"><b>新增一个场景，还要新建几样东西、花多少天？</b><p>现在每次都要重接数据、重配权限、重对一次账。</p></div></div>
     </div>
 
     <div class="grid4 reveal" style="--c:68px 1.15fr 1.1fr 1.15fr;">
@@ -931,15 +974,15 @@ footer{
       </div>
       <div class="gr">
         <div class="badge-col" data-l="主线">②</div>
-        <div class="main-col" data-l="主指标">能力复用率 + 来源可追溯覆盖率</div>
-        <div data-l="反指标">技能总数——只做台账，不进考核</div>
-        <div data-l="来源">技能库调用记录与技能元数据</div>
+        <div class="main-col" data-l="主指标">复用有效的能力数 + 来源可追溯覆盖率</div>
+        <div data-l="反指标">调用次数、能力总数——都不等于价值</div>
+        <div data-l="来源">调用记录 + 业务采纳记录</div>
       </div>
       <div class="gr">
         <div class="badge-col" data-l="主线">③</div>
-        <div class="main-col" data-l="主指标">零新建比例 + 规则强制拦截数</div>
+        <div class="main-col" data-l="主指标">零新建比例 + 场景接入周期</div>
         <div data-l="反指标">组件数——证明买过，不证明成体系</div>
-        <div data-l="来源">场景立项清单与网关拦截日志</div>
+        <div data-l="来源">场景立项清单与接入台账</div>
       </div>
     </div>
 
@@ -948,16 +991,28 @@ footer{
       <ul>
         <li><b>端到端任务数</b>——有明确输入、输出与验收标准，并由业务签收的任务；一问一答不计</li>
         <li><b>验收通过率</b>——业务签收通过的任务 ÷ 提交验收的任务</li>
-        <li><b>复用率</b>——被两个及以上业务场景调用的能力数 ÷ 在库能力数</li>
+        <li><b>复用有效的能力数</b>——被两个及以上业务场景调用，且至少一次产出被业务采纳的能力；只被调用、没被采纳的不计</li>
         <li><b>来源可追溯覆盖率</b>——能指到具体条款号或流程节点的能力占比</li>
         <li><b>零新建比例</b>——满足四个「不再」的新增场景数 ÷ 新增场景总数</li>
-        <li><b>规则强制拦截数</b>——由平台按规则自动拒绝或降级的调用次数；人工事后发现的不计</li>
+        <li><b>场景接入周期</b>——从场景立项到首次上线的自然日，中位数计</li>
       </ul>
     </div>
 
     <div class="cut reveal">
+      <h3>两个容易用错的数</h3>
+      <p>
+        <b>规则强制拦截数不是成绩。</b>它上升有两种解释：规则开始生效，或者前置设计不足、只能靠拦截兜底。
+        它只做诊断，不作成果——一旦写进成绩，就会激励「先放行再拦截」。
+      </p>
+      <p>
+        <b>调用次数不是复用。</b>同一批人反复调同一个能力，说明它好用，不说明它被复用了。
+        复用必须跨场景，而且要有采纳记录，否则只是把「使用量」换了名字。
+      </p>
+    </div>
+
+    <div class="cut reveal">
       <h3>必须先说清的一件事：本文没有使用数据</h3>
-      <p>本文盘点的是<b>能力就位</b>情况。使用情况——任务量、采纳率、单件成本、技能被调用的次数——以运营报表为准，本文不做估算。</p>
+      <p>本文盘点的是<b>能力就位</b>情况。使用情况——任务量、采纳率、单件成本、能力被调用的次数——以运营报表为准，本文不做估算。</p>
       <p>不写这句，读者会默认「技能库里有条目」等于「有人在用」，后面所有测算都建在沙子上。</p>
     </div>
   </div>
@@ -977,19 +1032,19 @@ footer{
     <div class="risks reveal">
       <div class="risk">
         <h3>R-01 · 三条并行变成三条等待</h3>
-        <p>平台等治理规则、能力等平台接口、底座等业务说清要沉什么。谁都动不了，但每条都在开会。</p>
-        <p class="fix"><b>对策</b>Q1 用一条纵切先打通「制度 → 规则 → 技能 → 任务」，证明接口可用，再横向铺开。</p>
+        <p>平台等规则、能力等接口、底座等业务说清要沉什么。谁都动不了，但每条都在开会。</p>
+        <p class="fix"><b>对策</b>Q1 用一条真实任务先把「制度 → 能力 → 任务 → 签收」打通，证明接口可用，再横向铺开。</p>
       </div>
       <div class="risk">
         <h3>R-02 · 沉淀变成数量竞赛</h3>
-        <p>指标一挂到条线，全变成凑数：技能拆得越细数量越多，越没人用。</p>
-        <p class="alt"><b>更隐蔽的版本</b>数量不多，但全是没人调用的「样板技能」，汇报时很好看。</p>
-        <p class="fix"><b>对策</b>复用率做考核，技能数只做台账，且明确不进考核。</p>
+        <p>指标一挂到条线，全变成凑数：能力拆得越细数量越多，越没人用。</p>
+        <p class="alt"><b>更隐蔽的版本</b>数量不多，但全是没人调用的「样板能力」，汇报时很好看。</p>
+        <p class="fix"><b>对策</b>复用有效的能力数做考核，能力总数只做台账，且明确不进考核。</p>
       </div>
       <div class="risk">
-        <h3>R-03 · 体系化变回组件堆砌</h3>
+        <h3>R-03 · 体系化退回组件堆砌</h3>
         <p>最省事的做法是再加一个库、再买一个网关，因为「新建」比「打通」容易汇报。</p>
-        <p class="fix"><b>对策</b>四个「不再」是验收判据，不是口号。每新增一个组件，必须回答它替代了哪个「不再」；答不上来，就不批。</p>
+        <p class="fix"><b>对策</b>四类统一出口是验收判据，不是口号。每新增一个组件，必须回答它替代了哪个「不再」；答不上来，就不批。</p>
       </div>
       <div class="risk">
         <h3>R-04 · 口径在年底才对齐</h3>
@@ -999,7 +1054,7 @@ footer{
       <div class="risk">
         <h3>R-05 · 定标准变成写文档</h3>
         <p>Q1 最容易变成三份方案、四次汇报，看上去很扎实，但没有一条链路真正跑通过。</p>
-        <p class="fix"><b>对策</b>Q1 的验收不是「交了文档」，而是「一条纵切跑通了」：从一条制度，到一个技能，再到一个任务。跑不通，说明标准不能用，继续改，不要往下铺。</p>
+        <p class="fix"><b>对策</b>Q1 的验收不是「交了文档」，而是「一条真实任务走通且业务签收」。走不通，说明标准不能用，继续改，不要往下铺。</p>
       </div>
     </div>
 
@@ -1012,7 +1067,7 @@ footer{
         <li><b>不做组织调整</b>——岗位化、编制、问责另文研究，不混进这三条</li>
         <li><b>不扩算力</b>——到阈值再谈，先答「优化还是扩容」</li>
       </ul>
-      <p>判断标准只有一条，回到 01 节：<b>它能不能降低那三种失败的概率</b>。不能，就不进清单；说不清，就明年再说。</p>
+      <p>判断标准只有一条，回到 01 节：<b>它能不能推动那三个转变</b>。不能，就不进清单；说不清，就明年再说。</p>
     </div>
 
     <div class="cut reveal">
@@ -1034,7 +1089,7 @@ footer{
     <div class="foot-main">
       <a class="foot-brand" href="index.html">
         <span class="foot-dot" aria-hidden="true">27</span>
-        <span><b>2027 · 三项重点工作</b> · 内部讨论稿</span>
+        <span><b>2027 · 三项重点工作</b> · 讨论稿</span>
       </a>
       <nav class="foot-nav" aria-label="文档导航">
         <a href="index.html">文档索引</a>
@@ -1043,7 +1098,7 @@ footer{
     </div>
     <p class="foot-fine">
       2026-12-11 · 三条以集团年度工作要点正式文本为准 · 本文补充承接关系、取舍标准、口径与边界<br>
-      建成是买到了，能用是拿它交付了活
+      从无到有靠建设，从有到用靠运营，规模化靠体系
     </p>
   </div>
 </footer>

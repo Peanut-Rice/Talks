@@ -19,16 +19,17 @@ Standard top-to-bottom reading flow. Sections with grid cards, tables, or flow d
 ### 2. Architecture Diagrams — `AI-SE.html`, `AI-Architecture.html`
 Centerpiece is a large hand-crafted inline SVG diagram (1200–1300px wide). Below the SVG: info cards in a 2–4 column grid. SVG uses `data-*` attributes for theme-aware color switching; glow via `feGaussianBlur` (`stdDeviation` 2–3, key paths only). **These two documents have no responsive breakpoints** — the diagram scales via `max-width:100%` on the SVG, and `.diagram-container svg` keeps `min-width:1200px`.
 
-### 3. Slide Decks — `AI-Audit-PPT.html`, `workflow-to-agent.html`
+### 3. Slide Decks — `AI-Audit-PPT.html`, `workflow-to-agent.html`, `digital-labor.html`
 - **`AI-Audit-PPT.html`**: 13 full-screen slides, keyboard/scroll/touch navigation, dual WebGL canvas backgrounds, Motion library, slide dots. Press `B` for low-power mode. Uses a serif stack on purpose — see DESIGN-SYSTEM.md §6.
 - **`workflow-to-agent.html`**: Single-page responsive slide, two-column on desktop. Fixed light theme.
+- **`digital-labor.html`**: 18 full-screen scroll-snap slides, fixed family Ⅲ, keyboard/wheel/touch navigation; cover carries the title only; public-forum version with no Q&A and no speaker script; print/no-JS/short-screen fallbacks included.
 
 ### 4. Index & Fixed-Theme Single Pages — `e-work-intro.html`, `digital-employee.html`, `index.html`
-The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer shell (`e-work-intro.html` = manual, `digital-employee.html` = long-form note). `ai-2027-plan.html` is type A but **reuses the same 族 Ⅲ shell** — when changing that shell, change all three. `index.html` is the document index and, exceptionally, uses the 4-theme family Ⅰ.
+The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer shell (`e-work-intro.html` = manual, `digital-employee.html` = long-form note). `ai-2027-plan.html` is type A but **reuses the same 族 Ⅲ shell** — when changing that shell, change all three. `digital-labor.html` reuses the 族 Ⅲ palette but has its own slide shell. `index.html` is the document index and, exceptionally, uses the 4-theme family Ⅰ.
 
 ## Theme System
 
-**Only 3 of 10 documents** use the 4-theme system: `index.html`, `AI-SE.html`, `AI-Architecture.html`. Toggled via `<html data-theme="dark|light|warm|cool">`; the circular color buttons top-right are the standard UI.
+**Only 3 of 11 documents** use the 4-theme system: `index.html`, `AI-SE.html`, `AI-Architecture.html`. Toggled via `<html data-theme="dark|light|warm|cool">`; the circular color buttons top-right are the standard UI.
 
 | Theme | `--bg` |
 |-------|--------|
@@ -44,7 +45,7 @@ The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer she
 ## Adding a New Document
 
 1. Create `topic-name.html` with all CSS/JS inline. **Only permitted external dependency is Google Fonts, and only for Latin/numeric fonts** — never request a CJK web font (`Noto Sans SC` / `Noto Serif SC`), see DESIGN-SYSTEM.md §1.1.
-2. Reuse palette family Ⅰ (`#020617` nav / cyan) or Ⅱ (warm gray / teal). Don't invent a new palette.
+2. Reuse an existing palette family: Ⅰ deep-space cyan, Ⅱ warm gray / teal, Ⅲ warm white / ink green / gold, Ⅳ cool gray-blue. Don't invent a new palette.
 3. Reference images with relative paths: `Images/filename.png` — **capital `I`**. GitHub Pages is case-sensitive; lowercase `images/` silently works on Windows and 404s in production.
 4. Add an entry to **both** `index.html` (file-card in the list) and `README.md` (文档索引 + 更新日志).
 5. Images go in `Images/` — prefer WebP for diagrams and keep files under ~500KB (`Workflow vs Agent.png` was 1.2MB; it is now `workflow-vs-agent.webp` at 117KB, same 1197×1089). Always set `width`/`height` so the figure cannot shift layout.
@@ -56,7 +57,7 @@ Chinese is **never** fetched as a web font — multi-MB cost with no benefit ove
 | Role | Font | Documents |
 |------|------|-----------|
 | 中文正文/标题 | system CJK (`PingFang SC` / `Microsoft YaHei`) | all |
-| 拉丁 + 数字 + 代码标签 | `JetBrains Mono` | index, AI-SE, AI-Architecture, AI-Engineering, ai_understanding_tool, e-work-intro, digital-employee, ai-2027-plan |
+| 拉丁 + 数字 + 代码标签 | `JetBrains Mono` | index, AI-SE, AI-Architecture, AI-Engineering, ai_understanding_tool, e-work-intro, digital-employee, ai-2027-plan, digital-labor |
 | 拉丁标题 | `DM Sans` | AI-Engineering, workflow-to-agent |
 | 印刷级衬线（例外） | `Playfair Display` + `Source Serif 4` + `IBM Plex Mono` + `Noto Serif SC` + `Noto Sans SC` | AI-Audit-PPT only |
 

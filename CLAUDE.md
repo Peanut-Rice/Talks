@@ -22,7 +22,7 @@ Centerpiece is a large hand-crafted inline SVG diagram (1200–1300px wide). Bel
 ### 3. Slide Decks — `AI-Audit-PPT.html`, `workflow-to-agent.html`, `digital-labor.html`
 - **`AI-Audit-PPT.html`**: 13 full-screen slides, keyboard/scroll/touch navigation, dual WebGL canvas backgrounds, Motion library, slide dots. Press `B` for low-power mode. Uses a serif stack on purpose — see DESIGN-SYSTEM.md §6.
 - **`workflow-to-agent.html`**: Single-page responsive slide, two-column on desktop. Fixed light theme.
-- **`digital-labor.html`**: 18 full-screen scroll-snap slides, fixed family Ⅲ, keyboard/wheel/touch navigation; cover carries the title only; public-forum version with no Q&A and no speaker script; print/no-JS/short-screen fallbacks included.
+- **`digital-labor.html`**: 20 full-screen scroll-snap slides, fixed family Ⅲ, keyboard/wheel/touch navigation; cover carries the title only; public-forum version with no Q&A and no speaker script; print/no-JS/short-screen fallbacks included.
 
 ### 4. Index & Fixed-Theme Single Pages — `e-work-intro.html`, `digital-employee.html`, `index.html`
 The two family-Ⅲ pages have fixed palettes and share one sticky-nav/footer shell (`e-work-intro.html` = manual, `digital-employee.html` = long-form note). `ai-2027-plan.html` is type A but **reuses the same 族 Ⅲ shell** — when changing that shell, change all three. `digital-labor.html` reuses the 族 Ⅲ palette but has its own slide shell. `index.html` is the document index and, exceptionally, uses the 4-theme family Ⅰ.

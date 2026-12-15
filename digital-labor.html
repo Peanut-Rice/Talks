@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>从 AI 应用到数字劳动力 — 企业 AI 建设的范式转变</title>
-<meta name="description" content="2026 是 Agent 元年，2027 探索数字劳动力：从公开研究报告与金融行业实践出发，讲清企业 AI 从应用到任务的范式转变。">
+<meta name="description" content="2026 提质增效，2027 探索数字劳动力：从 AI 应用到任务，讲清企业 AI 建设的范式转变。">
 <meta name="theme-color" content="#f7f5f0">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Talks">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="从 AI 应用到数字劳动力 — 企业 AI 建设的范式转变">
-<meta property="og:description" content="2026 是 Agent 元年，2027 探索数字劳动力：从应用到任务，企业 AI 建设进入新阶段。">
+<meta property="og:description" content="2026 提质增效，2027 探索数字劳动力：从应用到任务，企业 AI 建设进入新阶段。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4438'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23d4af5e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +86,7 @@ a{color:inherit;}
   line-height:1.22;letter-spacing:-.025em;color:var(--brand-deep);
 }
 .slide-title .hl{color:var(--gold);}
-.fin-sub{
+.fin-sub,.slide-sub{
   font-size:clamp(.95rem,1.45vw,1.2rem);font-weight:800;color:var(--gold);
   line-height:1.5;letter-spacing:-.01em;
 }
@@ -317,7 +317,7 @@ p,li{font-size:var(--body);line-height:1.65;color:var(--ink-soft);}
 }
 .nav-dots{
   position:fixed;right:clamp(8px,1.4vw,20px);top:50%;transform:translateY(-50%);
-  display:flex;flex-direction:column;gap:9px;z-index:100;
+  display:flex;flex-direction:column;gap:6px;z-index:100;
 }
 .nav-dots button{
   width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;padding:0;
@@ -391,7 +391,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   .data-grid{gap:.55rem;}
   .nav-dots{
     top:auto;bottom:44px;left:50%;right:auto;transform:translateX(-50%);
-    flex-direction:row;gap:6px;padding:6px 10px;border-radius:999px;
+    flex-direction:row;gap:4px;padding:6px 10px;border-radius:999px;
     background:rgba(247,245,240,.92);border:1px solid var(--line);
   }
   .nav-dots button{width:10px;height:10px;}
@@ -450,7 +450,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
 
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 <nav class="nav-dots" id="navDots" aria-label="幻灯片导航" role="group"></nav>
-<div class="page-indicator" id="pageIndicator" aria-live="polite">01 / 18</div>
+<div class="page-indicator" id="pageIndicator" aria-live="polite">01 / 20</div>
 <a class="back-link" href="index.html" aria-label="返回文档索引">← 文档索引</a>
 
 <main id="deck">
@@ -486,7 +486,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
         </ul>
       </div>
     </div>
-    <div class="keyline reveal">变化不只是模型更强，而是工作被重新组织。</div>
+    <div class="keyline reveal">变化不只是模型更强，而是任务层面的分工被重新组织。</div>
   </div>
 </section>
 
@@ -495,7 +495,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   <div class="slide-content">
     <div class="kicker reveal">观察窗口</div>
     <h2 class="slide-title reveal">2026：<span class="hl">Agent 元年</span></h2>
-    <p class="lead reveal">模型开始从回答问题，走向理解目标、拆解任务、调用工具和交付结果。</p>
+    <p class="lead reveal">模型开始从回答问题，走向理解目标、拆解任务、调用工具和交付结果。<br>2026 年，先用 AI 提质增效；2027 年，探索数字劳动力。</p>
     <div class="grid-4 reveal">
       <div class="data-card">
         <div class="data-num">3130<span class="unit">万亿 Token</span></div>
@@ -507,14 +507,14 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
       </div>
       <div class="data-card">
         <div class="data-num">19% <span class="arrow">→</span> 79%</div>
-        <div class="data-label">Agentic API Key 的 Token 使用占比</div>
+        <div class="data-label">Agentic API Key 的 Token 使用占比（2025.12 → 2026.11）</div>
       </div>
       <div class="data-card">
         <div class="data-num">112 <span class="unit">vs</span> 6</div>
-        <div class="data-label">Agentic 与人类 API Key 平均会话轮次</div>
+        <div class="data-label">Agentic 与人类 API Key 平均会话轮次（2026.10）</div>
       </div>
     </div>
-    <div class="note-box reveal"><b>21%</b> 的调用次数，贡献了 <b>79%</b> 的 Token；<b>80%</b> 的 Agentic 请求调用工具，人类仅 <b>1%</b>。模型调用正在从单轮交互，转向多步骤任务处理。</div>
+    <div class="note-box reveal"><b>21%</b> 的请求次数，贡献了 <b>79%</b> 的 Token；<b>80%</b> 的 Agentic 请求调用工具，人类仅 <b>1%</b>。模型调用正在从单轮交互，转向多步骤任务处理。</div>
     <p class="footnote reveal">数据来源：OpenRouter《State of AI 2026》。平台口径，不代表 Agent 数量或企业采用率。</p>
   </div>
 </section>
@@ -544,7 +544,8 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
         </ul>
       </div>
     </div>
-    <div class="keyline reveal">数字劳动力不是更聪明的助手，也不是裁员工具；它首先是一种分工方式。</div>
+    <div class="keyline reveal">数字劳动力不是更聪明的助手，也不是裁员工具；它首先是一种任务层面的分工方式。</div>
+    <p class="footnote reveal">本材料讨论任务级分工，不涉及组织调整和人事安排。</p>
   </div>
 </section>
 
@@ -553,7 +554,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   <div class="slide-content">
     <div class="kicker reveal">框架</div>
     <h2 class="slide-title reveal">四个转变，回答<span class="hl">三个问题</span></h2>
-    <p class="lead reveal">2027 年，企业 AI 绕不开三个问题；四个转变，是回答这些问题需要补上的四块能力。</p>
+    <p class="lead reveal">2027 年，企业 AI 绕不开三个问题；四个转变，是回答这些问题需要补上的四个条件。</p>
     <div class="question-row reveal">
       <div class="question-card"><span class="q-n">Q1</span><b>哪些工作可以交给 AI？</b><p>识别适合机器承担的任务边界</p></div>
       <div class="question-card"><span class="q-n">Q2</span><b>如何交付？</b><p>目标、权限、规则、流程与验收</p></div>
@@ -561,7 +562,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
     </div>
     <div class="shift-grid reveal">
       <div class="shift-card"><span class="sh-n">01</span><b>从对话到执行</b><p>AI 从回答走向交付结果</p></div>
-      <div class="shift-card"><span class="sh-n">02</span><b>从单一模型到能力组合</b><p>模型 + 知识 + 工具 + 流程</p></div>
+      <div class="shift-card"><span class="sh-n">02</span><b>从单一模型到能力组合</b><p>模型 + 知识 + 工具 + 流程 + 运行环境</p></div>
       <div class="shift-card"><span class="sh-n">03</span><b>从应用堆叠到知识沉淀</b><p>组织经验成为可调用能力</p></div>
       <div class="shift-card"><span class="sh-n">04</span><b>从项目建设到持续运营</b><p>上线之后，持续验证与改进</p></div>
     </div>
@@ -608,7 +609,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
       <div class="five-card"><b>流程</b><p>规定流程执行、异常处理与结果校验</p></div>
       <div class="five-card"><b>运行环境</b><p>管理任务状态、执行过程与异常处理</p></div>
     </div>
-    <div class="keyline reveal">AI 建设 ≠ 模型选型：模型会更新，业务能力不应与单一模型深度绑定；统一工具接口、知识服务和权限机制才能让能力复用。</div>
+    <div class="keyline reveal">AI 建设 ≠ 模型选型。模型会更新，业务能力不应与单一模型深度绑定；统一工具接口、知识服务和权限机制，能力才能复用。</div>
   </div>
 </section>
 
@@ -645,7 +646,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
       </div>
     </div>
     <div class="keyline reveal">企业 AI 建设的核心资产，不是开发了多少个 Agent，而是沉淀了多少可复用的专业能力。</div>
-    <p class="footnote reveal">数据来源：LangChain《2027 State of Agent Engineering》，1106 名从业者。</p>
+    <p class="footnote reveal">数据来源：LangChain《2027 State of Agent Engineering》，1106 名从业者。平台调研，供参考。</p>
   </div>
 </section>
 
@@ -657,9 +658,9 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
     <p class="lead reveal">模型会更新，业务规则会变化，数据和外部环境也在变；Agent 的效果需要在真实业务中持续检验。</p>
     <div class="grid-4 reveal">
       <div class="data-card"><div class="data-num">87%</div><div class="data-label">团队已开展 Agent 评估</div></div>
-      <div class="data-card"><div class="data-num">12%</div><div class="data-label">对及时发现生产环境质量退化非常有信心</div></div>
-      <div class="data-card"><div class="data-num">31% / 23%</div><div class="data-label">用生产数据发现质量回归 / 做在线评估</div></div>
-      <div class="data-card"><div class="data-num">33%</div><div class="data-label">将安全与合规列为 Agent 投产的首要障碍</div></div>
+      <div class="data-card"><div class="data-num">12%</div><div class="data-label">对及时发现生产质量退化非常有信心</div></div>
+      <div class="data-card"><div class="data-num">31% / 23%</div><div class="data-label">用生产数据发现回归 / 做在线评估</div></div>
+      <div class="data-card"><div class="data-num">33%</div><div class="data-label">安全与合规是投产首要障碍</div></div>
     </div>
     <div class="grid-2 reveal">
       <div class="card card--gold">
@@ -707,7 +708,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   <div class="slide-content">
     <div class="kicker reveal">实践 · 能力底座</div>
     <h2 class="slide-title reveal">能力已经就位，但<span class="hl">能力不等于生产力</span></h2>
-    <p class="lead reveal">过去一年，我们在金融行业的实践中，逐步搭起了一套能力底座——它解决的是“能不能做”，还没有完全解决“怎么把一件工作交出去”。</p>
+    <p class="lead reveal">过去一年，我们在金融行业的实践中搭起了一套能力底座。它解决的是“能不能做”，还没有完全解决“怎么把一件工作交出去”。</p>
     <div class="layer-stack reveal">
       <div class="layer-row"><div class="layer-name">入口层</div><div class="layer-items">多种工作入口，让员工可以在日常场景中调用 AI</div></div>
       <div class="layer-row"><div class="layer-name">平台层</div><div class="layer-items">任务、技能、工具、会话、身份与审计</div></div>
@@ -732,13 +733,13 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
         <div class="case-row"><span class="case-label">要求</span><p>查不到就说查不到；引用可追溯</p></div>
       </div>
       <div class="case-card">
-        <h3>审计材料整理</h3>
-        <div class="case-row"><span class="case-label">机器</span><p>从报告与凭证中提取问题清单，按公司和风险等级分类，生成整改跟踪</p></div>
+        <h3>资料整理</h3>
+        <div class="case-row"><span class="case-label">机器</span><p>从报告、凭证和系统数据中提取问题清单，按单位和风险等级分类，生成整改跟踪</p></div>
         <div class="case-row"><span class="case-label">人</span><p>风险定级、问题定性、正式报告</p></div>
         <div class="case-row"><span class="case-label">要求</span><p>每条可回溯到原始页；高风险场景需审批</p></div>
       </div>
       <div class="case-card">
-        <h3>经营指标简报</h3>
+        <h3>指标分析</h3>
         <div class="case-row"><span class="case-label">机器</span><p>按统一口径取数，计算同比环比，提示异动</p></div>
         <div class="case-row"><span class="case-label">人</span><p>异动归因、对外口径、结论性评价</p></div>
         <div class="case-row"><span class="case-label">要求</span><p>口径与统一定义一致；数值与源系统一致</p></div>
@@ -749,12 +750,73 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   </div>
 </section>
 
-<!-- ============ 13 实践：四个缺口 ============ -->
-<section class="slide" id="s13" aria-label="实践：四个缺口">
+<!-- ============ 13 实践：审计条线 2026 ============ -->
+<section class="slide" id="s13" aria-label="实践：审计条线 2026">
+  <div class="slide-content">
+    <div class="kicker reveal">实践 · 审计条线 2026</div>
+    <h2 class="slide-title reveal">审计条线：2026 的几个 <span class="hl">AI 助手</span></h2>
+    <p class="slide-sub reveal">2026 提质增效 · 知识编译</p>
+    <p class="lead reveal">2026 年，审计条线把审计制度、检查规则、历史案例编译成几个 AI 助手——审前调研、集采检查等，先把重复的信息搜集、材料比对和清单生成交给 AI。</p>
+    <div class="grid-2 reveal">
+      <div class="card card--brand">
+        <h3>2026 的助手（例）</h3>
+        <ul>
+          <li>审前调研：梳理被审计单位背景、制度、经营与风险信息，形成调研材料</li>
+          <li>集采检查：对采购项目、供应商、价格和流程合规性做批量比对，提示疑点</li>
+          <li>共同点：信息搜集、材料比对、清单生成</li>
+        </ul>
+      </div>
+      <div class="card card--gold">
+        <h3>人做什么，边界在哪</h3>
+        <ul>
+          <li>人：定审计重点、判断疑点、问题定性、正式报告</li>
+          <li>AI：提取、比对、汇总、起草</li>
+          <li>边界：证据可追溯、AI 不形成审计结论；高风险场景审批</li>
+        </ul>
+      </div>
+    </div>
+    <div class="keyline reveal">2026 解决的是“助手能用起来”；2027 要解决的是“在一个真实项目里做深做细”。</div>
+    <p class="footnote reveal">以上为审计条线的部分助手示例，不代表全部 AI 应用。</p>
+  </div>
+</section>
+
+<!-- ============ 14 实践：审计条线 2027 ============ -->
+<section class="slide" id="s14" aria-label="实践：审计条线 2027">
+  <div class="slide-content">
+    <div class="kicker reveal">实践 · 审计条线 2027</div>
+    <h2 class="slide-title reveal">审计条线：2027 <span class="hl">做深做细</span></h2>
+    <p class="slide-sub reveal">2027 探索数字劳动力 · 任务运行时</p>
+    <p class="lead reveal">2027 年不以新增助手数量为目标。选一个真实审计项目，把审前调研、集采检查等单点串成端到端闭环：从数据准备、疑点识别、底稿整理到整改跟踪。</p>
+    <div class="grid-2 reveal">
+      <div class="card card--brand">
+        <h3>做深：一个真实审计项目</h3>
+        <ul>
+          <li>把审前调研、集采检查等已有助手接入同一个项目</li>
+          <li>数据准备与疑点识别：尽量一条证据链走到底</li>
+          <li>底稿整理与整改跟踪：问题清单可回溯，整改状态可跟踪</li>
+          <li>从“单点助手”走向“项目级闭环”</li>
+        </ul>
+      </div>
+      <div class="card card--gold">
+        <h3>做细：把标准和边界写清楚</h3>
+        <ul>
+          <li>数据标准、证据链、审查要点、验收标准更细</li>
+          <li>AI 不形成审计结论；人做风险定级、问题定性、正式报告、责任表述</li>
+          <li>高风险场景审批；过程可追溯、可复核</li>
+        </ul>
+      </div>
+    </div>
+    <div class="keyline reveal">2027 只交付一个真实项目、一套任务模板和一份评估与证伪清单；2028 再决定是否扩展。</div>
+    <p class="footnote reveal">任务运行时：把助手放进真实任务，补上任务对象、过程、接管、验收与归档；不铺开更多场景，先跑通一个项目。</p>
+  </div>
+</section>
+
+<!-- ============ 15 实践：四个缺口 ============ -->
+<section class="slide" id="s15" aria-label="实践：四个缺口">
   <div class="slide-content">
     <div class="kicker reveal">实践 · 真正的缺口</div>
     <h2 class="slide-title reveal">真正的缺口，<span class="hl">不在模型</span></h2>
-    <p class="lead reveal">能力就位之后，难的不是让模型更聪明，而是让一件工作能够被承接、被看见、被接管、被交付。</p>
+    <p class="lead reveal">审计条线是一个样本。放到更广的范围，真正的难点是四件事：任务能承接、过程能看见、异常能接管、产出能交付。</p>
     <div class="gap-grid reveal">
       <div class="gap-card"><b>任务对象</b><p>没有任务定义，就提不出验收标准；输入、输出、谁签收，都不清楚</p></div>
       <div class="gap-card"><b>过程可见</b><p>步骤与中间产物不落盘，出错只能整段重跑，问题无法定位</p></div>
@@ -765,8 +827,8 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   </div>
 </section>
 
-<!-- ============ 14 金融业与监管 ============ -->
-<section class="slide" id="s14" aria-label="金融业与监管">
+<!-- ============ 16 金融业与监管 ============ -->
+<section class="slide" id="s16" aria-label="金融业与监管">
   <div class="slide-content">
     <div class="kicker reveal">金融业 · 监管视角</div>
     <h2 class="slide-title reveal">金融 AI 的关键，不是更自主</h2>
@@ -791,28 +853,28 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
         </ul>
       </div>
     </div>
-    <div class="keyline reveal">监管用的是“金融智能体”和“人机协同”——它关注的是任务和人机协作，而不是给 AI 一个“人”的身份。</div>
+    <div class="keyline reveal">监管用的是“金融智能体”和“人机协同”——它关注的是任务和人机协作，而不是把 AI 拟人化。</div>
     <p class="footnote reveal">参考：《国家金融监督管理总局关于银行业保险业人工智能安全开发应用的指导意见》（金发〔2026〕8号，2026-06-18）。</p>
   </div>
 </section>
 
-<!-- ============ 15 2027 展望 ============ -->
-<section class="slide" id="s15" aria-label="2027 展望">
+<!-- ============ 17 2027 展望 ============ -->
+<section class="slide" id="s17" aria-label="2027 展望">
   <div class="slide-content">
     <div class="kicker reveal">展望 · 2027</div>
     <h2 class="slide-title reveal">2027：<span class="hl">探索年</span>，不是规模化年</h2>
-    <p class="lead reveal">我们更愿意把 2027 看作把标准试出来的一年：哪些工作可以交给 AI、如何交付、授权到什么程度。</p>
+    <p class="lead reveal">2027 年，探索数字劳动力。我们更愿意把它看作把标准试出来的一年：哪些工作可以交给 AI、如何交付、授权到什么程度。</p>
     <div class="grid-3 reveal">
       <div class="card card--brand"><h3>让任务跑通</h3><p>把一件真实工作写成任务，定义输入、输出、验收和责任。</p></div>
       <div class="card card--brand"><h3>让能力复用</h3><p>把制度、规则和经验变成可调用的能力，而不是停在知识库。</p></div>
       <div class="card card--brand"><h3>让底座成体系</h3><p>让数据、模型、权限和治理围绕任务协同，而不是继续堆组件。</p></div>
     </div>
-    <div class="keyline reveal">要交出的不是更大的规模，而是结论：可交清单、交付机制、授权分级，以及一份证伪清单——哪些工作试过不行、卡在哪。</div>
+    <div class="keyline reveal">要交出的不是更大的规模，而是结论：可交清单（哪些工作能交出去）、交付机制、授权分级，以及一份证伪清单——哪些工作试过不行、卡在哪。</div>
   </div>
 </section>
 
-<!-- ============ 16 三点启示 ============ -->
-<section class="slide" id="s16" aria-label="三点启示">
+<!-- ============ 18 三点启示 ============ -->
+<section class="slide" id="s18" aria-label="三点启示">
   <div class="slide-content">
     <div class="kicker reveal">供讨论</div>
     <h2 class="slide-title reveal">三点启示</h2>
@@ -821,23 +883,23 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
       <div class="card card--brand"><h3>把知识变成可调用的能力</h3><p>不是把文件放进知识库，而是让规则、经验和证据进入任务执行。</p></div>
       <div class="card card--brand"><h3>把授权与接管写进流程</h3><p>不是只靠提示词；明确权限、人工确认和接管点，人始终对结果负责。</p></div>
     </div>
-    <div class="keyline reveal">2027 比的不是谁的 Agent 更多，而是谁把工作交得清楚、接得住、验得了。</div>
+    <div class="keyline reveal">2026 比谁把 AI 用出效率，2027 比谁把任务交得清楚、接得住、验得了。</div>
   </div>
 </section>
 
-<!-- ============ 17 结语 ============ -->
-<section class="slide slide-closing" id="s17" aria-label="结语">
+<!-- ============ 19 结语 ============ -->
+<section class="slide slide-closing" id="s19" aria-label="结语">
   <div class="slide-content">
     <div class="kicker reveal">结语</div>
     <h2 class="slide-title reveal">从 AI 应用到<span class="hl">组织生产力</span></h2>
-    <p class="closing-text reveal">2026 年，AI 第一次真正具备可用的任务执行能力；2027 年，我们要探索的是，如何把这份能力转化为组织生产力。</p>
+    <p class="closing-text reveal">2026 年，用 AI 提质增效；2027 年，探索数字劳动力——把执行能力转化为组织生产力。</p>
     <div class="closing-line reveal">企业 AI 建设的竞争，将从模型和应用的竞争，转向组织能力和生产力体系的竞争。</div>
     <p class="thanks reveal">谢谢</p>
   </div>
 </section>
 
-<!-- ============ 18 参考来源 ============ -->
-<section class="slide" id="s18" aria-label="参考来源">
+<!-- ============ 20 参考来源 ============ -->
+<section class="slide" id="s20" aria-label="参考来源">
   <div class="slide-content">
     <div class="kicker reveal">参考来源</div>
     <h2 class="slide-title reveal">数据与参考</h2>

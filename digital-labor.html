@@ -91,8 +91,9 @@ a{color:inherit;}
   line-height:1.5;letter-spacing:-.01em;
 }
 .lead{
-  font-size:var(--body);line-height:1.65;color:var(--ink-soft);max-width:74ch;
+  font-size:var(--body);line-height:1.65;color:var(--ink-soft);max-width:none;text-wrap:balance;
 }
+.nowrap{white-space:nowrap;}
 .lead strong{color:var(--brand-deep);}
 .footnote{
   font-size:var(--small);line-height:1.55;color:var(--muted);
@@ -495,7 +496,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
   <div class="slide-content">
     <div class="kicker reveal">观察窗口</div>
     <h2 class="slide-title reveal">2026：<span class="hl">Agent 元年</span></h2>
-    <p class="lead reveal">模型开始从回答问题，走向理解目标、拆解任务、调用工具和交付结果。<br>2026 年，先用 AI 提质增效；2027 年，探索数字劳动力。</p>
+    <p class="lead reveal">模型开始从回答问题，走向理解目标、拆解任务、调用工具和交付结果。2026 年，先用 AI 提质增效；2027 年，探索数字劳动力。</p>
     <div class="grid-4 reveal">
       <div class="data-card">
         <div class="data-num">3130<span class="unit">万亿 Token</span></div>
@@ -786,7 +787,7 @@ body.on-cover .back-link{opacity:0;pointer-events:none;}
     <div class="kicker reveal">实践 · 审计条线 2027</div>
     <h2 class="slide-title reveal">审计条线：2027 <span class="hl">做深做细</span></h2>
     <p class="slide-sub reveal">2027 探索数字劳动力 · 任务运行时</p>
-    <p class="lead reveal">2027 年不以新增助手数量为目标。选一个真实审计项目，把审前调研、集采检查等单点串成端到端闭环：从数据准备、疑点识别、底稿整理到整改跟踪。</p>
+    <p class="lead reveal">2027 年不以新增助手数量为目标。选一个真实审计项目，把审前调研、<span class="nowrap">集采检查等</span>单点串成端到端闭环：从数据准备、疑点识别、底稿整理到整改跟踪。</p>
     <div class="grid-2 reveal">
       <div class="card card--brand">
         <h3>做深：一个真实审计项目</h3>

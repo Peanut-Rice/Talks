@@ -194,7 +194,7 @@ font-variant-numeric: tabular-nums;
 | [`AI-Audit-PPT.html`](AI-Audit-PPT.html) | 900 |
 | [`ai_understanding_tool.html`](ai_understanding_tool.html) | 380, 420, 520, 760, 820（另容器 1000） |
 | [`AI-Engineering.html`](AI-Engineering.html) | 480, 900（另容器 1100） |
-| [`digital-labor.html`](digital-labor.html) | 700, 760, 1000（另高度断点 800 / 660） |
+| [`digital-labor.html`](digital-labor.html) | 760, 1000（另高度断点 800 / 660） |
 | [`digital-employee.html`](digital-employee.html) | 480, 600, 640, 768, 820（另容器 1000） |
 | [`ai-2027-plan.html`](ai-2027-plan.html) | 480, 600, 640, 680, 768, 860（另容器 1000） |
 | [`e-work-intro.html`](e-work-intro.html) | 480, 640, 768, 900（另容器 1000） |

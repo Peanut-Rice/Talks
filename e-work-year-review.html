@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>与 E-Work 的一年 — 使用盘点与经验分享</title>
-<meta name="description" content="E-Work 2026 年度使用盘点：从问答助手到数字同事的四级演进，定时任务、Skill 沉淀、六类记忆与能力文件，以及夜间长任务和工作区治理的实践。">
+<title>与 E-Work 的一年：从问答助手到长期工作伙伴</title>
+<meta name="description" content="E-Work 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，定时任务、Skill 沉淀、六类记忆与能力文件，以及夜间长任务和工作区治理的实践。">
 <meta name="theme-color" content="#f7f5f0">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Talks">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="与 E-Work 的一年 — 使用盘点与经验分享">
-<meta property="og:description" content="E-Work 2026 年度使用盘点：从问答助手到数字同事的四级演进，定时任务、Skill 沉淀、六类记忆与能力文件，以及夜间长任务和工作区治理的实践。">
+<meta property="og:title" content="与 E-Work 的一年：从问答助手到长期工作伙伴">
+<meta property="og:description" content="E-Work 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，定时任务、Skill 沉淀、六类记忆与能力文件，以及夜间长任务和工作区治理的实践。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4438'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23d4af5e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   与 E-Work 的一年 · 使用盘点与经验分享（16 页幻灯）
+   与 E-Work 的一年：从问答助手到长期工作伙伴（16 页幻灯）
    单文件 / 中文走系统字体 / 配色复用族 Ⅲ（暖白墨绿金）
    拉丁与数字走 JetBrains Mono；含中文的微标签走 --label
    ============================================================ */
@@ -267,6 +267,7 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
   .pageno{bottom:20px}
 }
 @media (max-width:640px){
+  #s1 h1{font-size:clamp(22px,7.4vw,30px)}
   .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
   .tbl thead{display:none}
   .tbl tr{
@@ -321,175 +322,175 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
 <section class="slide" id="s1" aria-label="封面">
   <div class="slide-content">
     <div class="kicker reveal">2026 年度使用盘点 · 经验分享</div>
-    <h1 class="reveal">与 E-Work 的一年</h1>
+    <h1 class="reveal">与 E-Work 的一年：<br>从问答助手到长期工作伙伴</h1>
     <div class="rule reveal"></div>
-    <p class="lead reveal">从问答助手到数字同事——定时任务、Skill 沉淀、记忆体系与工作区治理的实践</p>
-    <p class="reveal" style="margin-top:clamp(14px,2.4vh,22px);font-size:clamp(13px,1.5vw,16px);font-weight:600;color:var(--brand)">把任务交给它执行，把经验沉淀为 Skill，让记忆延续工作，让规范持续生效。</p>
+    <p class="lead reveal">定时任务、Skill 沉淀、记忆体系与工作区治理的实践</p>
+    <p class="reveal" style="margin-top:clamp(14px,2.4vh,22px);font-size:clamp(13px,1.5vw,16px);font-weight:600;color:var(--brand)">把任务交给它执行，把方法沉淀为 Skill，让记忆接续工作，让规范持续生效。</p>
     <p class="reveal" style="margin-top:clamp(16px,3vh,28px);font-size:12px;color:var(--muted);letter-spacing:.05em">← → 方向键 · 滚轮 · 滑动翻页</p>
   </div>
 </section>
 
 <!-- S2 E-Work 是什么 -->
-<section class="slide" id="s2" aria-label="E-Work 是什么">
+<section class="slide" id="s2" aria-label="E-Work：内网里的长期助手">
   <div class="slide-content">
     <div class="kicker reveal">第一部分 · 认识 E-Work</div>
-    <h2 class="reveal">E-Work 是什么</h2>
+    <h2 class="reveal">E-Work：内网里的长期助手</h2>
     <div class="grid c3">
-      <div class="card reveal"><div class="tag">定位</div><h3>内网 AI 同事</h3><p>部署在集团内网的智能助手：阅读、理解、分析、写作和计算都在内网完成，数据不出内网。</p></div>
-      <div class="card reveal"><div class="tag">能力</div><h3>不止问答</h3><p>文档处理（PDF、Excel、PPT）、调研报告、幻灯片生成、指标查询、知识库问答、定时任务和多任务并行。</p></div>
-      <div class="card reveal"><div class="tag">积累</div><h3>长期工作伙伴</h3><p>有记忆体系、可沉淀 Skill、可设置定时任务，能在持续使用中积累偏好、经验和工作方法，逐步成为长期工作伙伴。</p></div>
+      <div class="card reveal"><div class="tag">定位</div><h3>内网 AI 同事</h3><p>部署于集团内网，阅读、理解、分析、写作与计算均在内网完成，数据不出内网。</p></div>
+      <div class="card reveal"><div class="tag">能力</div><h3>不止问答</h3><p>文档处理（PDF、Excel、PPT）、调研报告、幻灯片生成、指标查询、知识库问答、定时任务与多任务并行。</p></div>
+      <div class="card reveal"><div class="tag">积累</div><h3>长期工作伙伴</h3><p>记忆体系、Skill 与定时任务让偏好、经验和工作方法得以积累，协作由此可以延续。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S3 年度时间线 -->
-<section class="slide" id="s3" aria-label="2026 使用轨迹">
+<section class="slide" id="s3" aria-label="使用轨迹：从单点任务到工作区治理">
   <div class="slide-content">
     <div class="kicker reveal">第二部分 · 一年使用实践</div>
-    <h2 class="reveal">2026 使用轨迹</h2>
+    <h2 class="reveal">使用轨迹：从单点任务到工作区治理</h2>
     <div class="tl plain">
-      <div class="tl-row reveal"><div class="t"><b>起步</b>：从快速上手开始——PDF 阅读、Excel 分析、审计整改函、知识库问答和第一份 HTML 幻灯片</div></div>
-      <div class="tl-row reveal"><div class="t"><b>磨合</b>：在使用中处理中文字体、工具报错等问题，逐步摸清环境限制；开展指标库实测与业务口径核验</div></div>
-      <div class="tl-row reveal"><div class="t"><b>沉淀</b>：自建 knowledge-compiler Skill；完成 AI 审计模块规划；上线每日定时任务</div></div>
-      <div class="tl-row reveal"><div class="t"><b>扩展</b>：数据治理调研、276 张技能卡片的夜间批量研究、指标库评估和培训 PPT；月末启动<b>工作区治理</b>（4000+ 文件重构与长效机制）——多线并行，完成 6 份以上交付成果</div></div>
+      <div class="tl-row reveal"><div class="t"><b>起步</b>：快速上手，完成 PDF 阅读、Excel 分析、审计整改函、知识库问答与首份 HTML 幻灯片</div></div>
+      <div class="tl-row reveal"><div class="t"><b>磨合</b>：解决中文字体、工具报错等问题，逐步明确运行约束；完成指标库实测与业务口径核验</div></div>
+      <div class="tl-row reveal"><div class="t"><b>沉淀</b>：自建 knowledge-compiler Skill，完成 AI 审计模块规划，上线每日定时任务</div></div>
+      <div class="tl-row reveal"><div class="t"><b>扩展</b>：并行推进数据治理调研、276 张技能卡片夜间批量研究、指标库评估与培训 PPT；月末启动<b>工作区治理</b>，重构 4000+ 文件并建立长效机制，累计完成 6 份以上交付成果</div></div>
     </div>
   </div>
 </section>
 
 <!-- S4 使用模式演进 -->
-<section class="slide" id="s4" aria-label="使用模式的四级演进">
+<section class="slide" id="s4" aria-label="四级演进：从回答问题到治理工作区">
   <div class="slide-content">
     <div class="kicker reveal">第二部分 · 一年使用实践</div>
-    <h2 class="reveal">使用模式的四级演进</h2>
-    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(14px,2.4vh,22px)">很多人最初只把它当作问答工具，但使用方式会随着实践逐步延伸。</p>
+    <h2 class="reveal">四级演进：从回答问题到治理工作区</h2>
+    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(14px,2.4vh,22px)">最初只是问答工具；随着实践深入，使用方式逐层展开。</p>
     <div class="grid c2">
       <div class="card reveal"><div class="num">01</div><h3>问答助手</h3><p>单轮提问、单文件处理，解决即时问题。</p></div>
-      <div class="card reveal"><div class="num">02</div><h3>任务执行者</h3><p>完成多步骤文档处理、数据核验和报告生成。</p></div>
-      <div class="card reveal"><div class="num">03</div><h3>长期项目伙伴</h3><p>通过 Skill、定时任务和记忆机制，实现经验积累与跨会话协作。</p></div>
-      <div class="card reveal" style="border-color:var(--gold)"><div class="num">04</div><h3>工作区治理伙伴</h3><p>将工作规范、巡检任务和维护机制融入工作环境，实现持续优化。</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>任务执行者</h3><p>完成多步骤文档处理、数据核验与报告生成。</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>长期项目伙伴</h3><p>通过 Skill、定时任务与记忆机制积累经验，使工作跨会话延续。</p></div>
+      <div class="card reveal" style="border-color:var(--gold)"><div class="num">04</div><h3>工作区治理伙伴</h3><p>把工作规范、巡检任务与维护机制融入工作环境，让优化持续发生。</p></div>
     </div>
-    <p class="lead reveal">E-Work 的使用价值不只在于完成具体任务，更在于将经验、流程和规范沉淀下来，让每一次使用都为下一次工作创造条件。</p>
+    <p class="lead reveal">四级的差别，不在提问技巧，而在工作成果能否留存、下一次能否直接接续。</p>
   </div>
 </section>
 
 <!-- S5 定时任务：三种用法 -->
-<section class="slide" id="s5" aria-label="定时任务：三种用法">
+<section class="slide" id="s5" aria-label="定时任务：把执行排进时间表">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验一 · 定时任务</div>
-    <h2 class="reveal">定时任务：三种用法</h2>
+    <h2 class="reveal">定时任务：把执行排进时间表</h2>
     <div class="grid c3">
-      <div class="card reveal"><div class="tag">夜间任务执行</div><h3>让长任务在夜间完成</h3><p>晚上由定时任务触发研究，多个子任务在夜间批量处理，早上交付结果。把非工作时间变成可用的生产力窗口。</p></div>
-      <div class="card reveal"><div class="tag">每日轻任务</div><h3>低成本的日常提醒</h3><p>例如每天 5:00 推送的“历史上的今天”，成本低、节奏稳定，有助于培养使用习惯。</p></div>
-      <div class="card reveal"><div class="tag">周期维护</div><h3>建立持续维护机制</h3><p>每周日 21:00 自动整理记忆，每月 1 日自动巡检工作区，让维护成为固定节奏。</p></div>
+      <div class="card reveal"><div class="tag">夜间任务执行</div><h3>让长任务在夜间完成</h3><p>夜间由定时任务触发研究，多个子任务批量处理，次日早上交付结果。</p></div>
+      <div class="card reveal"><div class="tag">每日轻任务</div><h3>低成本的日常提醒</h3><p>每天 5:00 推送“历史上的今天”，成本低、节奏稳定，有助于养成使用习惯。</p></div>
+      <div class="card reveal"><div class="tag">周期维护</div><h3>把维护变成固定节奏</h3><p>每周日 21:00 整理记忆，每月 1 日巡检工作区，维护由此进入固定周期。</p></div>
     </div>
     <p class="lead reveal">原则：有明确时间点的任务交给定时任务；时机不固定的后台检查交给心跳机制，只在需要时提醒。</p>
   </div>
 </section>
 
 <!-- S6 定时任务：注意事项 -->
-<section class="slide" id="s6" aria-label="定时任务：三个注意事项">
+<section class="slide" id="s6" aria-label="定时任务：先写清楚，再交给时间">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验一 · 定时任务</div>
-    <h2 class="reveal">定时任务：三个注意事项</h2>
+    <h2 class="reveal">定时任务：先写清楚，再交给时间</h2>
     <div class="grid c3">
-      <div class="card reveal"><div class="num">1</div><h3>任务说明写清楚</h3><p>定时触发时没有上下文，“做什么、输出到哪里、怎么验收”必须写在任务指令里。</p></div>
-      <div class="card reveal"><div class="num">2</div><h3>不要依赖自动续跑</h3><p>实测中，夜间任务的完成通知不会触发后续轮次。关键任务需写明输出位置，次日人工检查并补跑。</p></div>
-      <div class="card reveal"><div class="num">3</div><h3>静默检查交给心跳</h3><p>不需要每次汇报的后台检查写入心跳文件 HEARTBEAT.md，只在出现需要处理的变化时提醒。</p></div>
+      <div class="card reveal"><div class="num">1</div><h3>说明必须可独立执行</h3><p>定时触发时没有对话上下文，“做什么、输出到哪里、如何验收”必须写入任务指令。</p></div>
+      <div class="card reveal"><div class="num">2</div><h3>不要假设会自动续跑</h3><p>实测中，夜间任务的完成通知不会触发后续轮次。关键任务需写明输出位置，次日人工检查，必要时补跑。</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>静默检查交给心跳</h3><p>不需要逐次汇报的后台检查写入 HEARTBEAT.md，仅在出现需要处理的变化时提醒。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S7 做好 Skill -->
-<section class="slide" id="s7" aria-label="如何沉淀自己的 Skill">
+<section class="slide" id="s7" aria-label="Skill：把一次做对，变成次次可复用">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验二 · Skill</div>
-    <h2 class="reveal">如何沉淀自己的 Skill</h2>
-    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(14px,2.5vh,24px)">Skill 不只是提示词，而是经过实践验证、可以重复调用的工作方法。</p>
+    <h2 class="reveal">Skill：把一次做对，变成次次可复用</h2>
+    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(14px,2.5vh,24px)">Skill 不只是提示词，而是经过实践验证、可被重复调用的工作方法。</p>
     <div class="grid c3">
-      <div class="card reveal"><div class="num">01</div><h3>从实践中提炼</h3><p>同一类任务反复执行，流程也逐渐稳定，就值得沉淀为 Skill。中文字体处理、幻灯片制作、文档知识编译，都是这样提炼出来的。</p></div>
-      <div class="card reveal"><div class="num">02</div><h3>把经验写成规范</h3><p>明确适用场景、触发条件、操作步骤和环境约束，写成 SKILL.md。目标是让没做过的人也能照着执行。</p></div>
-      <div class="card reveal"><div class="num">03</div><h3>配套脚本与持续迭代</h3><p>脚本是可复用能力的重要载体。将可复用脚本、工具调用方式和异常处理规则一并沉淀，并在实际使用中不断完善。</p></div>
+      <div class="card reveal"><div class="num">01</div><h3>从实践中提炼</h3><p>当同类任务反复执行、流程趋于稳定，就值得沉淀为 Skill。中文字体处理、幻灯片制作、文档知识编译，均由此提炼而来。</p></div>
+      <div class="card reveal"><div class="num">02</div><h3>把经验写成规范</h3><p>明确适用场景、触发条件、操作步骤与环境约束，落成 SKILL.md。让不熟悉该任务的人也能照文档执行。</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>脚本配套与持续迭代</h3><p>脚本是可复用能力的重要载体。可复用脚本、工具调用方式与异常处理规则应一并沉淀，并在实际使用中持续完善。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S8 解决问题四原则 -->
-<section class="slide" id="s8" aria-label="解决问题的四条原则">
+<section class="slide" id="s8" aria-label="四条原则：把一次修复变成长期规则">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验三 · 问题处理</div>
-    <h2 class="reveal">解决问题的四条原则</h2>
+    <h2 class="reveal">四条原则：把一次修复变成长期规则</h2>
     <div class="grid c2">
-      <div class="card reveal"><div class="num">1</div><h3>先读错误，再动手</h3><p>先看清错误来源：参数不对就改参数，能力不足就换工具。同一工具、同一参数失败两次，就换思路，不做无谓的第三次重试。</p></div>
-      <div class="card reveal"><div class="num">2</div><h3>环境约束要记录</h3><p>没有中文字体时，改用 HTML 渲染；命令受限时，改用内置工具。把这些约束写进规范，同样的问题就不必再犯一次。</p></div>
-      <div class="card reveal"><div class="num">3</div><h3>长内容分块写</h3><p>按当前环境的使用经验，单次写入建议控制在 4000 字符以内；大报告可先建文件、再分段追加，写完后抽查首尾验证。</p></div>
-      <div class="card reveal"><div class="num">4</div><h3>关键数据人工复核</h3><p>金额、比例、日期、编号一律标注“需人工复核”。它是助手，不是最终决策者。</p></div>
+      <div class="card reveal"><div class="num">1</div><h3>先读错误，再动手</h3><p>先判断错误来源：参数不对就改参数，能力不足就换工具。同一工具、同一参数失败两次，就换思路，不做无谓的第三次重试。</p></div>
+      <div class="card reveal"><div class="num">2</div><h3>环境约束要记录</h3><p>没有中文字体时，改用 HTML 渲染；命令受限时，改用内置工具。把这些约束写进规范，同类问题便不必再次排查。</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>长内容分块写</h3><p>按当前环境的经验，单次写入建议控制在 4000 字符以内；大报告可先建文件、再分段追加，完成后抽查首尾验证。</p></div>
+      <div class="card reveal"><div class="num">4</div><h3>关键数据人工复核</h3><p>金额、比例、日期、编号一律标注“需人工复核”。它负责执行，不负责最终判断。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S9 记忆体系：是什么 -->
-<section class="slide" id="s9" aria-label="记忆体系：六类记忆与能力文件">
+<section class="slide" id="s9" aria-label="记忆体系：六类文件接续工作上下文">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验四 · 记忆体系</div>
-    <h2 class="reveal">记忆体系：六类记忆与能力文件</h2>
-    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(12px,2vh,20px)">记忆体系不是简单保存历史对话，而是将用户偏好、工作规范、项目进展和经验教训分类沉淀，使 E-Work 能够在不同会话之间延续工作上下文。</p>
+    <h2 class="reveal">记忆体系：六类文件接续工作上下文</h2>
+    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(12px,2vh,20px)">记忆体系并不止于保存历史对话。它把用户偏好、工作规范、项目进展与经验教训分类沉淀，让 E-Work 能在不同会话之间延续工作上下文。</p>
     <table class="tbl reveal">
       <thead>
         <tr><th scope="col">文件</th><th scope="col">角色</th><th scope="col">类比</th><th scope="col">更新频率</th></tr>
       </thead>
       <tbody>
         <tr><td data-label="文件">SOUL.md</td><td data-label="角色">人格与做事原则</td><td data-label="类比">性格</td><td data-label="更新频率">极低</td></tr>
-        <tr><td data-label="文件">USER.md</td><td data-label="角色">用户画像与偏好</td><td data-label="类比">对你的了解</td><td data-label="更新频率">低</td></tr>
+        <tr><td data-label="文件">USER.md</td><td data-label="角色">用户画像与偏好</td><td data-label="类比">用户档案</td><td data-label="更新频率">低</td></tr>
         <tr><td data-label="文件">AGENTS.md</td><td data-label="角色">工作区规范与问题复盘</td><td data-label="类比">员工手册</td><td data-label="更新频率">复盘后</td></tr>
         <tr><td data-label="文件">MEMORY.md</td><td data-label="角色">长期记忆索引（约 1.5KB）</td><td data-label="类比">笔记首页</td><td data-label="更新频率">每周整理</td></tr>
         <tr><td data-label="文件">history.jsonl</td><td data-label="角色">逐日会话日志，7 天后归档</td><td data-label="类比">工作日记</td><td data-label="更新频率">每轮追加</td></tr>
         <tr><td data-label="文件">skills/</td><td data-label="角色">固化的能力与脚本</td><td data-label="类比">肌肉记忆</td><td data-label="更新频率">按需</td></tr>
       </tbody>
     </table>
-    <p class="note reveal">大模型不会自动保留完整的跨会话工作上下文。上述文件用于分类沉淀，并在后续会话中调用相应内容；具体加载范围与方式以实际运行环境为准。</p>
+    <p class="note reveal">大模型不会自动保留完整的跨会话工作上下文。上述文件用于分类沉淀；后续会话按实际运行环境加载或检索其中的内容。</p>
   </div>
 </section>
 
 <!-- S10 记忆体系：如何用好 -->
-<section class="slide" id="s10" aria-label="用好记忆体系的四个习惯">
+<section class="slide" id="s10" aria-label="四个习惯：让记下来的内容真正可用">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验四 · 记忆体系</div>
-    <h2 class="reveal">用好记忆体系的四个习惯</h2>
+    <h2 class="reveal">四个习惯：让记下来的内容真正可用</h2>
     <div class="grid c2">
-      <div class="card reveal"><div class="num">1</div><h3>说一次就记下</h3><p>偏好（输出格式、沟通风格、中文优先）说一次，写进 USER.md，后续会话直接沿用。</p></div>
-      <div class="card reveal"><div class="num">2</div><h3>让它主动记</h3><p>任务收尾时提醒它“把关键结论记下来”。它会把任务进度和长期有效的事实分开记录——比如指标库中“增长率不是百分比”的业务口径，记一次就可以持续复用。</p></div>
-      <div class="card reveal"><div class="num">3</div><h3>跨会话继续</h3><p>长任务每完成一个阶段，就把“已完成、剩余、文件位置”写入日志。数据治理报告分三天完成，新会话可以直接恢复上下文继续。</p></div>
-      <div class="card reveal"><div class="num">4</div><h3>将经验固化为规范</h3><p>同一个错误不犯第二次：复盘结论写进 AGENTS.md，从个人经验升级为工作区规范。</p></div>
+      <div class="card reveal"><div class="num">1</div><h3>偏好只说明一次</h3><p>输出格式、沟通风格、中文优先等偏好，说明一次并写入 USER.md，后续会话直接沿用。</p></div>
+      <div class="card reveal"><div class="num">2</div><h3>在收尾时归档结论</h3><p>任务收尾时要求记录关键结论，它会将任务进度与长期有效的事实分开：例如指标库中“增长率不是百分比”的口径，记录一次即可持续复用。</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>让长任务跨会话接续</h3><p>长任务每完成一个阶段，将“已完成、剩余事项、文件位置”写入日志。数据治理报告分三天完成，新会话可据此恢复上下文。</p></div>
+      <div class="card reveal"><div class="num">4</div><h3>把复盘写回规范</h3><p>同一个错误不犯第二次：复盘结论写入 AGENTS.md，使个人经验成为工作区规范。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S11 记忆体系：如何优化 -->
-<section class="slide" id="s11" aria-label="如何优化记忆体系：五条实践">
+<section class="slide" id="s11" aria-label="记忆维护：整理比添加更重要">
   <div class="slide-content">
     <div class="kicker reveal">第三部分 · 核心经验四 · 记忆体系</div>
-    <h2 class="reveal">如何优化记忆体系：五条实践</h2>
+    <h2 class="reveal">记忆维护：整理比添加更重要</h2>
     <div class="grid c3">
-      <div class="card reveal"><h3>建立定期维护机制</h3><p>每周由定时任务自动整理：压缩索引、归档日志、更新进度记录。维护形成节奏，索引才不会不断膨胀、最终失效。</p></div>
-      <div class="card reveal"><h3>区分进度与事实</h3><p>进度会过期，事实长期有效。前者压缩成一行，后者沉淀进 MEMORY.md 或 AGENTS.md。</p></div>
-      <div class="card reveal"><h3>已完成项只留 8 条</h3><p>更早的条目压缩成一行摘要，避免历史记录挤占活跃项目的位置。</p></div>
-      <div class="card reveal"><h3>结论写进规范</h3><p>判断标准：下次还会用到吗？会，就写进规范；不会，就留在日志里。对话可能结束，沉淀下来的规范可以持续复用。</p></div>
-      <div class="card reveal"><h3>定期清理</h3><p>失效的问题记录和一次性备注及时清理。记忆的价值在于准确，而不在于数量。</p></div>
+      <div class="card reveal"><h3>建立定期维护机制</h3><p>每周由定时任务整理记忆：压缩索引、归档日志、更新进度记录。维护形成节奏，索引才不会持续膨胀直至失效。</p></div>
+      <div class="card reveal"><h3>区分进度与事实</h3><p>进度会过期，事实长期有效。前者压缩为一行，后者沉淀进 MEMORY.md 或 AGENTS.md。</p></div>
+      <div class="card reveal"><h3>已完成项只留 8 条</h3><p>更早的条目压缩为一行摘要，避免历史记录挤占活跃项目的位置。</p></div>
+      <div class="card reveal"><h3>结论写进规范</h3><p>判断标准是：下次是否还会用到。会，则写入规范；不会，则留在日志。对话可能结束，规范可以持续复用。</p></div>
+      <div class="card reveal"><h3>定期清理</h3><p>失效的问题记录与一次性备注应及时清理。记忆的价值在于准确，而不在于数量。</p></div>
       <div class="card reveal" style="background:var(--brand-deep);border-color:var(--brand-deep)"><h3 style="color:#fbf8ef">记忆生命周期</h3><p style="color:rgba(243,239,229,.82)">对话日志 → 7 天归档 → 每周整理压缩 → 重要结论沉淀为规范与 Skill。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S12 典型案例 -->
-<section class="slide" id="s12" aria-label="一次夜间长任务的完整闭环">
+<section class="slide" id="s12" aria-label="夜间长任务：执行可以跨越会话">
   <div class="slide-content">
     <div class="kicker reveal">第四部分 · 实践案例一 · 夜间长任务</div>
-    <h2 class="reveal">一次夜间长任务的完整闭环</h2>
+    <h2 class="reveal">夜间长任务：执行可以跨越会话</h2>
     <div class="tl">
-      <div class="tl-row reveal"><div class="m">前一晚</div><div class="t"><b>21:00 定时任务触发</b>：任务指令写明目标、输出目录和验收标准——触发时没有上下文，信息都要在指令里交代清楚</div></div>
-      <div class="tl-row reveal"><div class="m">夜间</div><div class="t"><b>多个子任务批量处理</b>：276 张技能卡片和 116 篇深读分析，结果全部保存成文件，进度写入日志</div></div>
-      <div class="tl-row reveal"><div class="m">次日早上</div><div class="t"><b>新会话继续</b>：从记忆中恢复上下文（已完成、待做、关键数据），直接撰写报告，不用重新解释背景</div></div>
-      <div class="tl-row reveal"><div class="m">经验</div><div class="t"><b>一切留痕</b>：文件、进度、结论都保存到磁盘和记忆——会话可以中断，任务仍能继续</div></div>
+      <div class="tl-row reveal"><div class="m">前一晚</div><div class="t"><b>21:00 定时任务触发</b>：任务指令写明目标、输出目录和验收标准；触发时没有对话上下文，所需信息必须完整写入指令</div></div>
+      <div class="tl-row reveal"><div class="m">夜间</div><div class="t"><b>多个子任务批量处理</b>：批量处理 276 张技能卡片与 116 篇深读分析，结果保存为文件，进度写入日志</div></div>
+      <div class="tl-row reveal"><div class="m">次日早上</div><div class="t"><b>新会话继续</b>：从记忆中恢复上下文（已完成、待办、关键数据），直接撰写报告，无需重新交代背景</div></div>
+      <div class="tl-row reveal"><div class="m">经验</div><div class="t"><b>全程留痕</b>：文件、进度与结论均保存到磁盘和记忆，会话中断后任务仍可接续</div></div>
     </div>
   </div>
 </section>
@@ -500,42 +501,42 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
     <div class="kicker reveal">第四部分 · 实践案例二 · 工作区治理</div>
     <h2 class="reveal">从“做事”到“建系统”：工作区治理</h2>
     <div class="tl">
-      <div class="tl-row reveal"><div class="m">起点</div><div class="t"><b>4000+ 个文件</b>：交付物分散在各处、命名不统一。与其手工整理，不如让 E-Work 做一次系统性治理</div></div>
-      <div class="tl-row reveal"><div class="m">方案</div><div class="t"><b>先方案后执行</b>：盘点现状、识别 7 个结构性问题、产出完整迁移方案，确认后再动手</div></div>
-      <div class="tl-row reveal"><div class="m">执行</div><div class="t"><b>分步迁移、确保零丢失</b>：先完成 P0 骨架清理，再做 P1 项目归并，最后完成 P2 索引收尾；13 个项目统一命名，文件数量与基线完全一致</div></div>
-      <div class="tl-row reveal"><div class="m">固化</div><div class="t"><b>经验固化为规范</b>：目录规范写进 AGENTS.md，月度巡检交给定时任务——工作区从一次整理走向持续维护</div></div>
+      <div class="tl-row reveal"><div class="m">起点</div><div class="t"><b>4000+ 个文件</b>：交付物分散、命名不统一。与其手工整理，不如交给 E-Work 做一次系统性治理</div></div>
+      <div class="tl-row reveal"><div class="m">方案</div><div class="t"><b>先方案，再执行</b>：盘点现状、识别 7 个结构性问题并形成完整迁移方案，确认后才动手</div></div>
+      <div class="tl-row reveal"><div class="m">执行</div><div class="t"><b>分步迁移，确保零丢失</b>：先完成 P0 骨架清理，再推进 P1 项目归并，最后以 P2 索引收尾；13 个项目统一命名，文件数量与基线完全一致</div></div>
+      <div class="tl-row reveal"><div class="m">固化</div><div class="t"><b>规范固化</b>：目录规范写入 AGENTS.md，月度巡检交给定时任务，工作区从一次整理走向持续维护</div></div>
     </div>
-    <p class="lead reveal">这次实践的价值，不只是完成了 4000 多个文件的整理，更重要的是建立了统一的工作区规范、项目组织方式和持续维护机制，让一次性整理转变为长期有效的工作环境治理。</p>
+    <p class="lead reveal">这次实践不止于整理 4000 多个文件，更在于建立统一规范、项目组织方式与持续维护机制，使一次性整理转为长期治理。</p>
   </div>
 </section>
 
 <!-- S13 常见误区 -->
-<section class="slide" id="s13" aria-label="五个常见误区">
+<section class="slide" id="s13" aria-label="五个误区：把长期伙伴用成一次性工具">
   <div class="slide-content">
     <div class="kicker reveal">第五部分 · 如何开始使用</div>
-    <h2 class="reveal">五个常见误区</h2>
+    <h2 class="reveal">五个误区：把长期伙伴用成一次性工具</h2>
     <div class="grid c3">
-      <div class="card reveal"><h3>当搜索引擎用</h3><p>只用它单轮提问，会浪费多步骤处理能力——它可以读完 4 份 PDF、形成报告，再制作幻灯片。</p></div>
-      <div class="card reveal"><h3>每次从零解释</h3><p>不写记忆、不留结论，下次还得从头解释。</p></div>
-      <div class="card reveal"><h3>指望全自动</h3><p>长任务的完成通知不会自动触发后续步骤，关键节点仍需人工检查输出结果。</p></div>
-      <div class="card reveal"><h3>不复核关键数据</h3><p>金额、比例、日期直接采信，风险只能自己承担。凡是标注“需人工复核”的内容，务必逐项检查。</p></div>
-      <div class="card reveal"><h3>只使用不沉淀</h3><p>同样的流程做十次，仍是十次重复劳动。沉淀为 Skill 后，下一次只需交代一句。</p></div>
+      <div class="card reveal"><h3>只当搜索引擎</h3><p>只做单轮提问，就浪费了多步骤处理能力：它可以读完 4 份 PDF、形成报告并制作幻灯片。</p></div>
+      <div class="card reveal"><h3>每次从零交代</h3><p>不写记忆、不留结论，下一次仍要重新说明背景。</p></div>
+      <div class="card reveal"><h3>把全自动当前提</h3><p>长任务的完成通知不会自动触发后续步骤，关键环节仍需人工检查输出。</p></div>
+      <div class="card reveal"><h3>不复核关键数据</h3><p>金额、比例、日期直接采信，风险将由自己承担。对标注“需人工复核”的内容，应逐项检查。</p></div>
+      <div class="card reveal"><h3>只使用不沉淀</h3><p>同类流程重复多次，仍要逐次重来；沉淀为 Skill 后，流程本身不必再反复说明。</p></div>
     </div>
   </div>
 </section>
 
 <!-- S14 六条建议 -->
-<section class="slide" id="s14" aria-label="开始使用 E-Work 的六条建议">
+<section class="slide" id="s14" aria-label="六条建议：从真实任务开始，把协作变成积累">
   <div class="slide-content">
     <div class="kicker reveal">第五部分 · 如何开始使用</div>
-    <h2 class="reveal">开始使用 E-Work 的六条建议</h2>
+    <h2 class="reveal">六条建议：从真实任务开始，把协作变成积累</h2>
     <div class="grid c3">
-      <div class="card reveal"><div class="num">1</div><h3>从真实任务开始</h3><p>一份 PDF、一个 Excel 或一个调研需求，直接交给它，用起来最快。</p></div>
-      <div class="card reveal"><div class="num">2</div><h3>重复的事交给 Skill</h3><p>同类任务做到第三次时，可以说“把这次流程沉淀成 Skill”。</p></div>
-      <div class="card reveal"><div class="num">3</div><h3>善用夜间和周末</h3><p>用定时任务和多个子任务，让长任务在你休息时完成。</p></div>
-      <div class="card reveal"><div class="num">4</div><h3>信任但要复核</h3><p>它适合承担提取、汇总、排版等工作，关键数字仍需自己复核。</p></div>
-      <div class="card reveal"><div class="num">5</div><h3>告诉它你的偏好</h3><p>说一次就写进 USER.md，后续会话直接沿用。</p></div>
-      <div class="card reveal"><div class="num">6</div><h3>当作长期伙伴</h3><p>它也会出错，但每次复盘后沉淀的规则，都会让下一次协作更顺畅。</p></div>
+      <div class="card reveal"><div class="num">1</div><h3>从真实任务开始</h3><p>从一份 PDF、一个 Excel 或一个调研需求入手，不必先学一套用法。</p></div>
+      <div class="card reveal"><div class="num">2</div><h3>重复的事交给 Skill</h3><p>同类任务重复到第三次，就可以让 E-Work 把流程沉淀为 Skill。</p></div>
+      <div class="card reveal"><div class="num">3</div><h3>善用夜间和周末</h3><p>用定时任务和多个子任务，把长任务安排在休息时间完成。</p></div>
+      <div class="card reveal"><div class="num">4</div><h3>信任但要复核</h3><p>它适合承担提取、汇总、排版等工作，关键数字仍应由人复核。</p></div>
+      <div class="card reveal"><div class="num">5</div><h3>告诉它你的偏好</h3><p>偏好说明一次，写入 USER.md，后续会话直接沿用。</p></div>
+      <div class="card reveal"><div class="num">6</div><h3>当作长期伙伴</h3><p>接受它会出错，也将每次复盘沉淀为规则；下一次协作会因此更顺畅。</p></div>
     </div>
   </div>
 </section>
@@ -546,8 +547,8 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
     <div class="kicker reveal">结语</div>
     <h1 class="reveal" style="font-size:clamp(26px,4.4vw,48px)">从使用工具到积累能力</h1>
     <div class="rule reveal" style="margin-left:auto;margin-right:auto"></div>
-    <p class="lead reveal">每一次任务执行，都可以成为经验积累的起点。<br>每一项成熟的方法，都可以沉淀为可复用的 Skill。<br>每一条重要的规则，都可以转化为持续生效的工作规范。</p>
-    <p class="lead reveal" style="margin-top:clamp(18px,3.2vh,30px);color:var(--brand);font-weight:600">真正用好 E-Work，不只是让它帮助我们完成更多工作，更是让它在持续使用中积累经验、延续工作、不断提升效率。</p>
+    <p class="lead reveal">任务会结束，经验可以留下；<br>方法会成熟，Skill 可以复用；<br>规则会沉淀，规范可以持续生效。</p>
+    <p class="lead reveal" style="margin-top:clamp(18px,3.2vh,30px);color:var(--brand);font-weight:600">真正用好 E-Work，衡量标准不在完成了多少任务，而在每次使用后，能否留下可复用的经验、方法与规范。</p>
     <p class="reveal" style="margin-top:clamp(20px,4vh,40px);font-size:13px;color:var(--muted)">2026-12 · 依据 128 条真实使用记录整理 · 关键数据需人工复核</p>
   </div>
 </section>

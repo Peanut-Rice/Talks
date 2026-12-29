@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>与 E-Work 的一年：从问答助手到长期工作伙伴</title>
-<meta name="description" content="E-Work 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，定时任务、Skill 沉淀、六类记忆与能力文件，以及夜间长任务和工作区治理的实践。">
+<meta name="description" content="E-Work 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，从 Workflow 到 Agent Harness 的 2026 应用范式，以及定时任务、Skill 沉淀、记忆体系与工作区治理的实践。">
 <meta name="theme-color" content="#f7f5f0">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Talks">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="与 E-Work 的一年：从问答助手到长期工作伙伴">
-<meta property="og:description" content="E-Work 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，定时任务、Skill 沉淀、六类记忆与能力文件，以及夜间长任务和工作区治理的实践。">
+<meta property="og:description" content="E-Work 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，从 Workflow 到 Agent Harness 的 2026 应用范式，以及定时任务、Skill 沉淀、记忆体系与工作区治理的实践。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4438'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23d4af5e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   与 E-Work 的一年：从问答助手到长期工作伙伴（16 页幻灯）
+   与 E-Work 的一年：从问答助手到长期工作伙伴（17 页幻灯）
    单文件 / 中文走系统字体 / 配色复用族 Ⅲ（暖白墨绿金）
    拉丁与数字走 JetBrains Mono；含中文的微标签走 --label
    ============================================================ */
@@ -171,6 +171,47 @@ body.deck .card:hover{border-color:rgba(184,134,11,.42)}
 .tl.plain .tl-row{grid-template-columns:1fr}
 .tl.plain .tl-row .t{padding-left:14px;border-left:2px solid rgba(184,134,11,.35)}
 
+/* 范式页：Workflow → Agent Harness */
+.agent-loop{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(8px,1.2vw,12px);
+  align-items:stretch;
+  margin-top:clamp(10px,1.6vh,16px);
+}
+.agent-loop .step{
+  min-width:0;padding:clamp(10px,1.2vw,13px) clamp(12px,1.4vw,15px);
+  border:1px solid var(--line);border-radius:12px;
+  background:rgba(31,68,56,.035);
+}
+.agent-loop .step .k{
+  display:block;margin-bottom:3px;
+  font-family:var(--label);font-size:11px;font-weight:700;letter-spacing:.1em;
+  color:var(--gold);font-variant-numeric:tabular-nums;
+}
+.agent-loop .step p{
+  font-size:clamp(12px,1.3vw,14px);line-height:1.5;color:var(--ink-soft);text-wrap:pretty;
+}
+.agent-loop .arrow{
+  display:grid;place-items:center;
+  color:var(--gold);font-family:var(--mono);font-size:18px;line-height:1;
+}
+.harness-strip{
+  display:flex;align-items:baseline;gap:14px;
+  margin-top:clamp(12px,1.8vh,18px);
+  padding:clamp(11px,1.4vh,14px) clamp(14px,1.8vw,18px);
+  border-radius:14px;background:var(--brand-deep);
+}
+.harness-strip .k{
+  flex:none;font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.12em;color:var(--gold-bright);
+}
+.harness-strip p{
+  font-size:clamp(12px,1.35vw,14px);line-height:1.55;
+  color:rgba(243,239,229,.86);text-wrap:pretty;
+}
+.harness-strip b{color:#fbf8ef}
+
 /* ============================================================
    固定界面：进度 / 导航点 / 页码 / 返回索引
    ============================================================ */
@@ -261,6 +302,9 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
     top:auto;bottom:66px;left:50%;right:auto;transform:translateX(-50%);
     flex-direction:row;gap:0;padding:3px 8px;
   }
+  .agent-loop{grid-template-columns:1fr}
+  .agent-loop .arrow{display:none}
+  .harness-strip{flex-direction:column;gap:4px}
   .dots button{width:14px;height:14px}
   .dots button::before{width:6px;height:6px}
   .navbtn{width:40px;height:40px}
@@ -370,6 +414,48 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
       <div class="card reveal" style="border-color:var(--gold)"><div class="num">04</div><h3>工作区治理伙伴</h3><p>把工作规范、巡检任务与维护机制融入工作环境，让优化持续发生。</p></div>
     </div>
     <p class="lead reveal">四级的差别，不在提问技巧，而在工作成果能否留存、下一次能否直接接续。</p>
+  </div>
+</section>
+
+<!-- S4b 2026 AI 应用范式 -->
+<section class="slide" id="s4b" aria-label="2026 AI 应用范式：从 Workflow 到 Agent Harness">
+  <div class="slide-content">
+    <div class="kicker reveal">第二部分 · 范式变化</div>
+    <h2 class="reveal">2026 AI 应用范式：从 Workflow 到 Agent Harness</h2>
+    <p class="lead reveal" style="margin-top:0;margin-bottom:clamp(12px,1.8vh,16px)">四级演进的背后，是任务主导权的转移：确定性仍由 Workflow 承担，未预设的路径交给 Agent <span style="white-space:nowrap">在 Harness 中规划、调用和修正</span>。</p>
+    <div class="grid c2">
+      <div class="card reveal">
+        <div class="tag">Workflow · 流程先行</div>
+        <h3>人先把路径定好</h3>
+        <p>步骤、分支与工具调用预先编排，模型在固定节点被调用。结果可复现，但只覆盖预设路径。</p>
+      </div>
+      <div class="card reveal" style="border-color:var(--gold)">
+        <div class="tag">Agent Harness · 目标先行</div>
+        <h3>Agent 决定下一步</h3>
+        <p>人给出目标、权限与验收标准；Agent 根据结果选择工具、修正路径，直到交付可验收的结果。</p>
+      </div>
+    </div>
+    <div class="agent-loop reveal">
+      <div class="step">
+        <span class="k">01 · 规划任务</span>
+        <p>拆解目标，决定先做什么、何时停止。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step">
+        <span class="k">02 · 调用工具</span>
+        <p>检索、文件、数据接口、脚本与 Skill 按需取用。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step">
+        <span class="k">03 · 解决问题</span>
+        <p>观察结果，修正路径，直到满足验收标准。</p>
+      </div>
+    </div>
+    <div class="harness-strip reveal">
+      <span class="k">AGENT HARNESS</span>
+      <p><b>模型之外的执行框架</b>：上下文、工具、记忆、权限、循环控制与验收。</p>
+    </div>
+    <p class="note reveal">后面的四项经验，是让 Harness 稳定运转的四个支点：定时任务负责触发，Skill 提供能力，问题处理持续纠错，记忆接续上下文。</p>
   </div>
 </section>
 
@@ -557,7 +643,7 @@ body.deck .slide.active .reveal:nth-child(8){transition-delay:.7s}
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <nav class="dots" id="dots" aria-label="幻灯片导航" role="group"></nav>
-<div class="pageno" id="pageno" aria-live="polite">01 / 16</div>
+<div class="pageno" id="pageno" aria-live="polite">01 / 17</div>
 <a class="back-link" href="index.html" aria-label="返回文档索引">← 文档索引</a>
 <button class="navbtn" id="prev" type="button" aria-label="上一页">‹</button>
 <button class="navbtn" id="next" type="button" aria-label="下一页">›</button>

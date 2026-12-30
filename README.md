@@ -4,7 +4,6 @@
 
 ## 主文档
 
-- [AI 时代的 20 个基本概念：一图读懂](ai-concepts/index.html) — 20 张原生 SVG 知识图：从 Token 到 Agent，从上下文到安全治理，逐图讲清原理、机制、边界与应用
 - [与 E-Work 的一年：从问答助手到长期工作伙伴](e-work-year-review.html) — 2026 年度使用盘点：从问答助手到长期工作伙伴的四级演进，含 Workflow → Agent Harness 的 2026 AI 应用范式、四项核心经验与两个实践案例
 - [从 AI 应用到数字劳动力](digital-labor.html) — 自己整理的一些观点：2026 提质增效，2027 探索数字劳动力；四个转变、一个任务的六步、三个任务样本、审计条线 2026/2027 样本与四个缺口
 - [AI 的下一步 · 从生成答案到生成理解工具](ai_understanding_tool.html) — 学习笔记：AI 产出正从“答案”变成“认知工具”，理解成为新瓶颈——ASD-STE100 改写对照、“应用 vs 能力”图示、应用数量 × 复用程度交互实验
@@ -14,6 +13,7 @@
 - [从 Workflow 到 Agent · 企业 AI 应用的范式转移](workflow-to-agent.html) — 企业 AI 从流程编排到自主决策的能力跃迁：Agent Runtime 承载业务知识、工具与领域 Skill
 - [AI Engineering · Prompt → Context → Harness → Loop](AI-Engineering.html) — 大模型应用的四次能力升维：Prompt → Context → Harness → Loop，智能增益的演进路径
 - [AI 驱动软件研发机制 · 四区架构](AI-SE.html) — 四区协作模型：创造、审查、适配、部署——各司其职的研发能力分区
+- [AI 时代的 20 个基本概念：一图读懂](ai-concepts/index.html) — 20 张原生 SVG 知识图：从 Token 到 Agent，从上下文到安全治理，逐图讲清原理、机制、边界与应用
 
 ## 维护入口
 

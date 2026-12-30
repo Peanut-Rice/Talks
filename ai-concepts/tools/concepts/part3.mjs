@@ -59,8 +59,8 @@ export const concepts = [
     cn: "Agent 编排",
     definition: "由编排器在规划、执行、观察与校验之间循环，动态决定下一步的 Agent 运行方式。",
     mechanism: [
-      { stage: "输入", text: "目标、约束、工具与记忆" },
-      { stage: "处理", text: "规划步骤 → 执行动作\n观察结果 → 校验并更新计划" },
+      { stage: "输入", text: "目标、约束、工具、记忆与 Skills" },
+      { stage: "处理", text: "规划步骤 → 匹配并加载 Skills\n执行动作 → 观察结果 → 校验" },
       { stage: "输出", text: "结果与过程记录；或触发人工 / 停止条件" }
     ],
     application: {
@@ -68,7 +68,7 @@ export const concepts = [
       chips: ["复杂任务", "跨系统"]
     },
     insights: [
-      { lead: "≠ 固定工作流", text: "工作流按预设路径执行；编排器根据观察动态改下一步。" },
+      { lead: "≠ 固定工作流", text: "工作流按预设路径；编排器按观察改下一步，并按需加载 Skills。" },
       { lead: "循环必须能停", text: "设置步数、时间、成本、置信度与人工审批等终止条件。" },
       { lead: "验证不可省", text: "执行结果要检查；否则错误会在循环中被放大。" }
     ],
@@ -288,7 +288,7 @@ function drawAgentOrchestration(S) {
 
   return S.diagramGroup(
     "diagram-agent-orchestration",
-    "Agent 编排在目标、规划、执行、观察与校验之间循环，并带有工具、状态与停止条件",
+    "Agent 编排在目标、规划、执行、观察与校验之间循环，并带有工具、Skills、状态与停止条件",
     [
       // Loop from verification back to planning
       S.arrow(0, 0, 0, 0, {
@@ -327,8 +327,8 @@ function drawAgentOrchestration(S) {
       S.txt(329, 484, "状态与记忆", "node-title-sm", { anchor: "middle", fill: "#334155", size: 11.8 }),
       S.multiline(329, 505, "进度 / 事实\n失败记录", "node-sub", { anchor: "middle", lineHeight: 15, size: 9.8 }),
       S.rect(424, 456, 170, 90, { rx: 13, fill: "#ecfeff", stroke: "#a5f3fc" }),
-      S.txt(509, 484, "工具 / 子 Agent", "node-title-sm", { anchor: "middle", fill: "#155e75", size: 11.8 }),
-      S.multiline(509, 505, "检索 / 代码 / 工单\n其他 Agent", "node-sub", { anchor: "middle", lineHeight: 15, size: 9.8 }),
+      S.txt(509, 482, "工具 / 子 Agent / Skills", "node-title-sm", { anchor: "middle", fill: "#155e75", size: 10.9 }),
+      S.multiline(509, 501, "检索 / 代码 / 工单 / 子 Agent\nSkills：指令 + 脚本 + 资源", "node-sub", { anchor: "middle", lineHeight: 14.5, size: 9.2 }),
       S.rect(814, 456, 200, 90, { rx: 13, fill: "#fffbeb", stroke: "#fde68a" }),
       S.txt(914, 484, "停止条件", "node-title-sm", { anchor: "middle", fill: "#92400e", size: 11.8 }),
       S.multiline(914, 505, "目标达成 / 步数\n成本 / 人工审批", "node-sub", { anchor: "middle", lineHeight: 15, size: 9.8 }),
@@ -355,7 +355,7 @@ function drawAgentMemory(S) {
   const rows = [
     { y: 298, title: "语义记忆", sub: "用户偏好、事实、规则", tag: "知识", color: "#3d4ed8", fill: "#eef2ff", stroke: "#c7d2fe" },
     { y: 370, title: "情景记忆", sub: "任务经过、结果、教训", tag: "经历", color: "#0e7490", fill: "#ecfeff", stroke: "#a5f3fc" },
-    { y: 442, title: "程序记忆", sub: "技能、SOP、工具用法", tag: "能力", color: "#15803d", fill: "#f0fdf4", stroke: "#bbf7d0" }
+    { y: 442, title: "程序记忆", sub: "Skills、SOP、工具用法", tag: "能力", color: "#15803d", fill: "#f0fdf4", stroke: "#bbf7d0" }
   ];
   const rowXml = rows
     .map(

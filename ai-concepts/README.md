@@ -40,6 +40,8 @@
 | 19 | AI Observability | AI 可观测性 | 工程与安全治理 |
 | 20 | AI Security | AI 安全 | 工程与安全治理 |
 
+> Agent Skills 不单列为第 21 个概念：主归属为 **15 Agent Orchestration**；**09 Context Engineering** 解释其渐进加载，**16 Agent Memory** 只在“程序记忆”中保留分类；**14 MCP** 的 Skills over MCP 仅作为可选分发扩展。
+
 ## 单张图怎么读
 
 每张图采用一致的信息架构，但核心原理的图形会根据概念调整：

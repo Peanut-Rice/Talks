@@ -27,6 +27,7 @@
 
 - **RAG vs Context Engineering**：RAG 是获取知识的一条流水线；上下文工程还要决定这些知识在何时、以何种形式、占多少预算进入上下文。
 - **Quantization vs Distillation / Pruning**：量化降低数值表示的比特数，不改变网络结构与参数量；蒸馏通常训练一个小模型去模仿大模型；剪枝直接移除参数或结构。
+- **Agent Skills vs Agent Memory / Skills over MCP**：Agent Skills 是由指令、脚本和资源组成的可复用能力包，运行时会发现、选择并渐进加载；它是编排层的能力单元。程序记忆是“技能 / SOP”作为长期知识的分类，不是 Skill 的加载机制；MCP 是集成协议，`Skills over MCP` 只是让 Skill 通过 MCP 分发 / 发现的可选扩展，不是 MCP 核心，也不等于通用 Agent Skills。
 
 ## 3. 逐图技术主线与校对点
 
@@ -84,7 +85,7 @@
 **09 Context Engineering｜上下文工程**
 
 - 主线：多源候选信息 → Context Builder 的选择、排序、压缩、预算分配与每轮更新 → 有限的上下文窗口。
-- 校对点：窗口是有限 Token 预算；图中用示意排列展示指令、任务、工具、检索证据、对话历史、任务状态与剩余预算。顺序与占比随系统而变，不是固定标准。Prompt 是上下文的一部分，Prompt Engineering 与 Context Engineering 不是替代关系；无关内容会稀释关键信号。
+- 校对点：窗口是有限 Token 预算；图中用示意排列展示指令、任务、工具 / Skills、检索证据、对话历史、任务状态与剩余预算。顺序与占比随系统而变，不是固定标准。Prompt 是上下文的一部分，Prompt Engineering 与 Context Engineering 不是替代关系；无关内容会稀释关键信号。Skills 也遵循渐进披露：description 元数据先进入上下文，正文与资源按需加载。
 
 **10 Structured Outputs｜结构化输出**
 
@@ -112,17 +113,18 @@
 
 - 主线：Host（AI 应用）管理一个或多个 MCP Client；每个 Client 与对应 Server 建立 1:1 的连接；Server 提供 `tools`、`resources`、`prompts`；Host 控制连接、授权与用户同意。
 - 核对依据：MCP 官方规范 2026-07-28 版的 Architecture / Specification。该版本的要点包括 JSON-RPC 2.0 消息、无状态且自包含的请求、按请求协商能力；传输包括本地 `stdio` 与远程 `Streamable HTTP`。旧版规范中的会话初始化、HTTP+SSE 等细节不作为本图的架构基础。
-- 校对点：图中明确 1 Client ↔ 1 Server 与 Host 被包含关系，把“Client 是 Host 内的连接器”“Server 是提供上下文的程序”区分开；JSON-RPC 2.0 与两类传输写在图上。MCP 不是模型能力，也不规定模型如何使用 Server 提供的内容；它聚焦上下文与能力交换。扩展功能（如长期任务、Skills、Apps）超出本图范围。
+- 校对点：图中明确 1 Client ↔ 1 Server 与 Host 被包含关系，把“Client 是 Host 内的连接器”“Server 是提供上下文的程序”区分开；JSON-RPC 2.0 与两类传输写在图上。MCP 不是模型能力，也不规定模型如何使用 Server 提供的内容；它聚焦上下文与能力交换。扩展功能（如长期任务、Skills over MCP、Apps）超出本图范围；`Skills over MCP` 是 Skill 的传输 / 发现扩展，不代表通用 Agent Skills 的主概念。
 
 **15 Agent Orchestration｜Agent 编排**
 
-- 主线：目标与约束 → 规划 → 执行（工具 / 子 Agent）→ 观察与校验 → 通过则输出，否则带着新信息回到规划；状态、记忆与停止条件贯穿其中。
-- 校对点：与固定工作流不同，编排器根据观察动态改变下一步；同时需要可验证的循环、步数 / 成本 / 时间 / 置信度等停止条件与人工兜底。图内“结果 / 下一步”与“通过”是示意，不承诺所有 Agent 都采用完全相同的节点名称。
+- 主线：目标与约束 → 规划 → 执行（工具 / 子 Agent / Skills）→ 观察与校验 → 通过则输出，否则带着新信息回到规划；状态、记忆与停止条件贯穿其中。
+- 校对点：Agent Skills 是“指令 + 脚本 + 资源”的可复用能力包，通常以 `SKILL.md` 为核心，由运行时发现、匹配后按需加载；它主挂在 Agent 编排（15），上下文加载策略交叉引用 09，程序性知识分类交叉引用 16，脚本执行可由 13 的工具调用完成，分发可使用 14 的 Skills over MCP 扩展。它不是一个独立模型能力，也不是一次 `tool_call` 本身。
+- 与固定工作流不同，编排器根据观察动态改变下一步；同时需要可验证的循环、步数 / 成本 / 时间 / 置信度等停止条件与人工兜底。图内“结果 / 下一步”与“通过”是示意，不承诺所有 Agent 都采用完全相同的节点名称。
 
 **16 Agent Memory｜Agent 记忆**
 
 - 主线：交互 / 任务结果 → 提取、合并 → 写入语义记忆、情景记忆、程序记忆 → 按任务检索 / 重排 → 注入当前上下文 → 下一次决策；新交互继续反馈。
-- 校对点：语义记忆（事实、偏好、规则）、情景记忆（经历、结果）、程序记忆（技能、SOP）是概念性分类，不代表唯一实现。每条记忆需带来源、时间、置信度、权限，并支持合并、纠正、过期与删除。上下文窗口是当前工作区，记忆库是外部持久化存储。
+- 校对点：语义记忆（事实、偏好、规则）、情景记忆（经历、结果）、程序记忆（Skills、SOP、工具用法）是概念性分类，不代表唯一实现。Agent Skills 可作为程序性知识的一种载体，但典型 Skill 是作者或组织事先打包、运行时加载的能力包，不是从交互中自动提取的记忆；它的主要运行时归属是 15，加载策略是 09。每条记忆需带来源、时间、置信度、权限，并支持合并、纠正、过期与删除。上下文窗口是当前工作区，记忆库是外部持久化存储。
 
 **17 Model Routing｜模型路由**
 
@@ -173,6 +175,7 @@
 ## 5. 核对来源与版本
 
 - Transformer 原始架构：Vaswani et al., *Attention Is All You Need*, 2017，[arXiv:1706.03762](https://arxiv.org/abs/1706.03762)。
+- Agent Skills：[Anthropic — Skills explained](https://claude.com/resources/articles/skills-explained)、[Building agents with Agent Skills](https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work)。本图按其共同定义描述：指令、脚本与资源的可移植能力包，采用渐进披露。
 - MCP 官方规范（作图时参考 2026-07-28 版）：
   - [Specification](https://modelcontextprotocol.io/specification/2026-07-28)
   - [Architecture overview](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)

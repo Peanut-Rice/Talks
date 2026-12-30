@@ -45,7 +45,7 @@ Validation passed.
 
 UTF-8 XML 解析：20 / 20 通过，文档根元素均为 `svg`，`viewBox` 均为 `0 0 1600 900`。
 
-20 个 SVG 合计 412,684 bytes（约 403 KB，平均约 20 KB / 张）。
+20 个 SVG 合计 412,785 bytes（约 403 KB，平均约 20 KB / 张）。
 
 ## 3. 展示页交互验收
 
@@ -85,8 +85,9 @@ UTF-8 XML 解析：20 / 20 通过，文档根元素均为 `svg`，`viewBox` 均�
 - [x] 所有定义与边界说明经人工复核；概念范围未被替换或扩张。
 - [x] Token 与 Token ID、Transformer 与 Self-attention、Embedding 与 RAG、Fine-tuning 与 RAG、Context Engineering 与 Prompt Engineering、Tool Calling 与 MCP、Agent Orchestration 与工作流、Agent Memory 与上下文窗口、Evaluation 与 Observability 均在图中明确区分。
 - [x] 示意数据已明确标注；未把示意 Token ID、权重、向量、显存、延迟、成本或评测数值写成真实参数。
-- [x] MCP 图采用 Host / Client / Server、1 Client ↔ 1 Server、工具 / 资源 / 提示词、JSON-RPC 2.0、`stdio` / `Streamable HTTP`；未使用过时的 HTTP+SSE 描述；技术核对的规范版本为 2026-07-28。
-- [x] Agent 编排图包含规划 / 执行 / 观察 / 校验循环、工具与状态、停止条件与工作流对照。
+- [x] MCP 图采用 Host / Client / Server、1 Client ↔ 1 Server、工具 / 资源 / 提示词、JSON-RPC 2.0、`stdio` / `Streamable HTTP`；未使用过时的 HTTP+SSE 描述；技术核对的规范版本为 2026-07-28；Skills over MCP 只作为可选扩展说明。
+- [x] Agent 编排图包含规划 / 执行 / 观察 / 校验循环、工具 / Skills / 状态、停止条件与工作流对照。
+- [x] Agent Skills 已按“主归属 15、渐进加载交叉引用 09、程序记忆分类交叉引用 16”纳入；未新增第 21 个概念；没有把 Skill 等同于 tool_call 或 MCP。
 - [x] RAG 图包含离线建库、在线检索、上下文组装、生成与引用。
 - [x] 量化图包含 FP32 / FP16 / BF16 / INT8 / INT4 位宽与 7B 仅权重显存对比、反量化示例与 zero-point 说明。
 - [x] 视觉一致性通过共享外壳与组件库实现；逐张 PNG 复核通过。

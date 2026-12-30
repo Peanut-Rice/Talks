@@ -11,7 +11,7 @@ export const concepts = [
     cn: "上下文工程",
     definition: "为模型每一步推理动态设计其可见信息：指令、知识、历史、工具与任务状态，以及它们的组织方式。",
     mechanism: [
-      { stage: "输入", text: "系统指令、任务、检索结果、历史与工具状态" },
+      { stage: "输入", text: "系统指令、任务、检索结果、历史、工具与 Skills" },
       { stage: "处理", text: "选择、排序、压缩；在 Token 预算内组装" },
       { stage: "输出", text: "送给模型的上下文；随步骤更新" }
     ],
@@ -22,7 +22,7 @@ export const concepts = [
     insights: [
       { lead: "包含 Prompt，但更广", text: "Prompt 是指令与措辞；上下文工程管理整个信息状态。" },
       { lead: "有限预算", text: "上下文窗口有限；选择、摘要、压缩与清理同样重要。" },
-      { lead: "动态管理", text: "每轮根据任务进展重排信息；无关内容会稀释关键信号。" }
+      { lead: "动态管理", text: "每轮重排；Skills 先放元数据，正文按需进入。" }
     ],
     summary: "上下文工程为每一步推理挑选、压缩并排列正确的信息，让有限的上下文窗口承载任务真正需要的内容。",
     draw: drawContextEngineering
@@ -110,7 +110,7 @@ function drawContextEngineering(S) {
     { title: "用户任务", sub: "目标、约束、验收标准", color: "#0e7490" },
     { title: "检索证据", sub: "文档片段与来源", color: "#3d4ed8" },
     { title: "对话历史", sub: "近期轮次与摘要", color: "#64748b" },
-    { title: "工具定义 / 结果", sub: "可用能力与调用输出", color: "#b45309" },
+    { title: "工具 / Skills 定义与结果", sub: "可用能力、Skill 包与调用输出", color: "#b45309" },
     { title: "任务状态 / 记忆", sub: "进度、待办、失败记录", color: "#15803d" }
   ];
   const sourceXml = sources
@@ -146,7 +146,7 @@ function drawContextEngineering(S) {
   const segments = [
     { y: 318, h: 34, title: "系统指令与安全边界", tag: "固定", fill: "#0f172a", stroke: "#0f172a", color: "#ffffff", tagColor: "#93c5fd" },
     { y: 357, h: 28, title: "当前任务目标", tag: "固定", fill: "#eef2ff", stroke: "#c7d2fe", color: "#1e3a8a" },
-    { y: 390, h: 38, title: "工具定义 / 调用结果", tag: "按需", fill: "#fffbeb", stroke: "#fde68a", color: "#92400e" },
+    { y: 390, h: 38, title: "工具 / Skills 定义与结果", tag: "按需", fill: "#fffbeb", stroke: "#fde68a", color: "#92400e" },
     { y: 433, h: 50, title: "检索证据", sub: "片段 · 来源 · 时间", tag: "可替换", fill: "#eef2ff", stroke: "#c7d2fe", color: "#1e3a8a" },
     { y: 488, h: 44, title: "近期对话", sub: "早期轮次可摘要", tag: "可压缩", fill: "#f8fafc", stroke: "#dbe3ef", color: "#334155" },
     { y: 537, h: 36, title: "任务状态 / 长期记忆", tag: "可更新", fill: "#f0fdf4", stroke: "#bbf7d0", color: "#166534" }

@@ -14,7 +14,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 .lb{font-size:13px;fill:#64748b}
 .kp{font-size:15.5px;fill:#243447}
 .sm{font-size:17px;font-weight:600;fill:#ffffff}
-.tree{font-size:15px;fill:#243447;font-family:'Courier New',monospace}
+.tree{font-size:15px;font-family:'Courier New',monospace}
 </style>
 </defs>
 <rect width="1600" height="900" fill="#f7f9fc"/>
@@ -30,11 +30,11 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <text x="50" y="170" class="sec">Skill 的典型目录结构（示意，以实际框架规范为准）</text>
 <rect x="50" y="186" width="470" height="240" rx="12" fill="#16324f"/>
 <text x="74" y="222" class="tree" fill="#aee7df">my-skill/</text>
-<text x="74" y="250" class="tree" fill="#ffffff">├── SKILL.md        # 用途/触发条件/使用方法</text>
-<text x="74" y="278" class="tree" fill="#ffffff">├── scripts/        # 可执行脚本</text>
-<text x="74" y="306" class="tree" fill="#ffffff">├── references/     # 专业知识与参考资料</text>
-<text x="74" y="334" class="tree" fill="#ffffff">└── assets/         # 模板及其他资源</text>
-<text x="74" y="374" class="tree" fill="#8fa3bd">Progressive Disclosure：按需逐层加载，避免上下文膨胀</text>
+<text x="74" y="250" class="tree" fill="#ffffff" xml:space="preserve">├── SKILL.md        # 用途/触发条件/使用方法</text>
+<text x="74" y="278" class="tree" fill="#ffffff" xml:space="preserve">├── scripts/        # 可执行脚本</text>
+<text x="74" y="306" class="tree" fill="#ffffff" xml:space="preserve">├── references/     # 专业知识与参考资料</text>
+<text x="74" y="334" class="tree" fill="#ffffff" xml:space="preserve">└── assets/         # 模板及其他资源</text>
+<text x="74" y="374" class="tree" fill="#cbd5e1">Progressive Disclosure：按需逐层加载，避免上下文膨胀</text>
 <text x="560" y="170" class="sec">Skill 生命周期</text>
 <rect x="560" y="186" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
 <text x="680" y="218" text-anchor="middle" class="nt">1. 发现技能 Skill Discovery</text>

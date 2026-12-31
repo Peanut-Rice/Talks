@@ -1,0 +1,107 @@
+<svg role="img" aria-labelledby="title-19 desc-19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-19">19 身份、权限与沙箱 — Agent Identity, Permissions &amp; Sandbox</title>
+<desc id="desc-19">Agent 时代的 20 个基本概念，第 19 张：身份、权限与沙箱。Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#7a5bb5}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#7a5bb5"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">19</text>
+<text x="132" y="66" class="h1">Agent Identity, Permissions &amp; Sandbox</text>
+<text x="132" y="98"><tspan class="hcn">身份、权限与沙箱</tspan><tspan class="dfn" dx="14">Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">身份与执行权限链路</text>
+<rect x="50" y="186" width="170" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="135" y="212" text-anchor="middle" class="nt">用户身份</text>
+<text x="135" y="234" text-anchor="middle" class="ns">User Identity</text>
+<line x1="220" y1="216" x2="256" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="260" y="186" width="190" height="60" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="355" y="212" text-anchor="middle" class="nt">Agent 身份</text>
+<text x="355" y="234" text-anchor="middle" class="ns">独立身份 / Service Account</text>
+<line x1="450" y1="216" x2="486" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="490" y="186" width="220" height="60" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2.5"/>
+<text x="600" y="212" text-anchor="middle" class="nt">权限校验</text>
+<text x="600" y="234" text-anchor="middle" class="ns">Authentication + Authorization</text>
+<line x1="710" y1="216" x2="746" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="750" y="186" width="160" height="60" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="830" y="220" text-anchor="middle" class="nt">工具 / API</text>
+<line x1="910" y1="216" x2="946" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="950" y="186" width="150" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1025" y="220" text-anchor="middle" class="nt">业务资源</text>
+<text x="50" y="296" class="sec">权限模型要点</text>
+<rect x="50" y="312" width="340" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
+<text x="70" y="338" class="nt">RBAC / ABAC</text>
+<text x="70" y="362" class="ns">基于角色 / 基于属性的授权模型</text>
+<rect x="410" y="312" width="340" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
+<text x="430" y="338" class="nt">Least Privilege 最小权限</text>
+<text x="430" y="362" class="ns">只授予完成任务所需的最小范围</text>
+<rect x="770" y="312" width="330" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
+<text x="790" y="338" class="nt">Credential Management</text>
+<text x="790" y="362" class="ns">凭证隔离、轮换与审计</text>
+<text x="50" y="428" class="sec">沙箱：受限执行环境</text>
+<rect x="50" y="444" width="620" height="180" rx="12" fill="#ffffff" stroke="#7a5bb5" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="74" y="476" class="nt" fill="#4a3670">Sandbox 边界（执行隔离）</text>
+<rect x="80" y="492" width="170" height="52" rx="8" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="1.5"/>
+<text x="165" y="524" text-anchor="middle" class="nt">Agent Runtime</text>
+<rect x="280" y="492" width="150" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="355" y="524" text-anchor="middle" class="nt">文件系统</text>
+<rect x="460" y="492" width="120" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="520" y="524" text-anchor="middle" class="nt">脚本</text>
+<rect x="280" y="556" width="150" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="355" y="588" text-anchor="middle" class="nt">网络访问</text>
+<rect x="460" y="556" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="550" y="588" text-anchor="middle" class="nt">外部工具（受限）</text>
+<rect x="700" y="444" width="400" height="180" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="724" y="476" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="724" y="504" class="kp">• Agent 不能天然继承用户的全部权限；</text>
+<text x="724" y="532" class="kp">应区分用户授权、Agent 身份、服务账号</text>
+<text x="724" y="560" class="kp">和工具自身权限四层。</text>
+<text x="724" y="588" class="kp">• 沙箱不是权限体系的替代品：</text>
+<text x="724" y="614" class="kp">身份授权与执行隔离应共同发挥作用。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. Agent 使用独立身份认证</text>
+<text x="1174" y="236" class="kp">2. 按最小权限原则授权</text>
+<text x="1174" y="264" class="kp">3. 权限范围按任务收敛</text>
+<text x="1174" y="292" class="kp">4. 凭证集中管理、定期轮换</text>
+<text x="1174" y="320" class="kp">5. 执行放入沙箱隔离</text>
+<text x="1174" y="348" class="kp">6. 访问全程留痕可审计</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 企业 Agent 权限体系设计</text>
+<text x="1174" y="508" class="kp">• 代码执行类功能的隔离</text>
+<text x="1174" y="536" class="kp">• 跨系统操作的身份映射</text>
+<text x="1174" y="564" class="kp">• 与图18协同：威胁防护 + 授权隔离</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• Agent 应有自己的身份，而不是借用用户的身份或权限"代办"——责任清晰、审计可溯是设计底线。</text>
+<text x="64" y="746" class="kp">• 最小权限原则：能读不写、能单条不批量、能只读不执行，权限范围随任务动态收敛。</text>
+<text x="64" y="776" class="kp">• 沙箱管"执行在哪、能碰什么"，权限管"以谁的身份、能做什么"——两者互补，不可替代。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
+<text x="800" y="855" text-anchor="middle" class="sm">身份与权限决定 Agent"能做什么"，沙箱决定"在哪里做"——生产级 Agent 的两道闸门</text>
+</g>
+</svg>

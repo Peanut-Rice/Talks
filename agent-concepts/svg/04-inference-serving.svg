@@ -1,0 +1,111 @@
+<svg role="img" aria-labelledby="title-04 desc-04" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-04">04 模型推理与部署 — Inference &amp; Serving</title>
+<desc id="desc-04">Agent 时代的 20 个基本概念，第 04 张：模型推理与部署。模型如何从输入生成输出，并作为服务稳定运行。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#2f6fb2}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#2f6fb2"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">04</text>
+<text x="132" y="66" class="h1">Inference &amp; Serving</text>
+<text x="132" y="98"><tspan class="hcn">模型推理与部署</tspan><tspan class="dfn" dx="14">模型如何从输入生成输出，并作为服务稳定运行</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">区域一：模型推理过程</text>
+<rect x="50" y="186" width="150" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="125" y="212" text-anchor="middle" class="nt">输入 Prompt</text>
+<text x="125" y="234" text-anchor="middle" class="ns">Token ID 序列</text>
+<line x1="200" y1="216" x2="246" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="250" y="186" width="150" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="325" y="212" text-anchor="middle" class="nt">Prefill</text>
+<text x="325" y="234" text-anchor="middle" class="ns">并行处理全部输入</text>
+<line x1="400" y1="216" x2="446" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="450" y="186" width="150" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="525" y="212" text-anchor="middle" class="nt">KV Cache</text>
+<text x="525" y="234" text-anchor="middle" class="ns">缓存历史键值对</text>
+<line x1="600" y1="216" x2="646" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="650" y="186" width="170" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="735" y="212" text-anchor="middle" class="nt">Decode 循环</text>
+<text x="735" y="234" text-anchor="middle" class="ns">逐 Token 自回归生成</text>
+<path d="M 735 246 L 735 272 L 525 272 L 525 250" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="630" y="290" text-anchor="middle" class="lb">每生成一个 Token，更新 KV Cache</text>
+<line x1="820" y1="216" x2="866" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="870" y="186" width="230" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="985" y="212" text-anchor="middle" class="nt">输出 Token（逐个返回）</text>
+<text x="985" y="234" text-anchor="middle" class="ns">直至生成结束符</text>
+<text x="50" y="346" class="sec">区域二：模型服务架构</text>
+<rect x="50" y="362" width="160" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="130" y="396" text-anchor="middle" class="nt">客户端请求</text>
+<line x1="210" y1="390" x2="252" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="256" y="362" width="160" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="336" y="396" text-anchor="middle" class="nt">API 服务</text>
+<line x1="416" y1="390" x2="458" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="462" y="362" width="190" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="557" y="388" text-anchor="middle" class="nt">推理引擎</text>
+<text x="557" y="408" text-anchor="middle" class="ns">并发调度 / 批处理</text>
+<line x1="652" y1="390" x2="694" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="698" y="362" width="140" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="768" y="396" text-anchor="middle" class="nt">GPU 集群</text>
+<line x1="838" y1="390" x2="880" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="884" y="362" width="216" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="992" y="388" text-anchor="middle" class="nt">返回结果</text>
+<text x="992" y="408" text-anchor="middle" class="ns">流式 / 非流式响应</text>
+<text x="50" y="476" class="sec">区域三：模型量化对比（权重存储示意）</text>
+<rect x="50" y="496" width="420" height="34" rx="6" fill="#2f6fb2"/>
+<text x="60" y="519" class="sm" font-size="15">FP16 全精度 —— 基准</text>
+<rect x="50" y="540" width="210" height="34" rx="6" fill="#5b9bd5"/>
+<text x="60" y="563" class="sm" font-size="15">INT8 —— 约 1/2 显存</text>
+<rect x="50" y="584" width="105" height="34" rx="6" fill="#9dc3e6"/>
+<text x="165" y="606" class="ns" fill="#243447">INT4 —— 约 1/4</text>
+<rect x="500" y="496" width="600" height="122" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="524" y="528" class="nt" fill="#8a6d1a">量化的权衡</text>
+<text x="524" y="556" class="kp">• 量化降低权重精度，减少显存占用与推理成本，使更大模型跑在更小硬件上。</text>
+<text x="524" y="584" class="kp">• 代价是可能的精度损失；需评估任务效果是否可接受。</text>
+<text x="524" y="610" class="lb">Inference 是计算过程，Serving 是工程体系——两者相关，但不等同。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. Prefill 并行处理输入 Prompt</text>
+<text x="1174" y="236" class="kp">2. KV Cache 缓存中间计算结果</text>
+<text x="1174" y="264" class="kp">3. Decode 逐 Token 自回归生成</text>
+<text x="1174" y="292" class="kp">4. Serving 层负责并发、调度、</text>
+<text x="1190" y="316" class="kp">批处理与资源管理</text>
+<text x="1174" y="344" class="kp">5. 量化等手段优化资源占用</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 企业私有化模型部署选型</text>
+<text x="1174" y="508" class="kp">• GPU 资源与成本规划</text>
+<text x="1174" y="536" class="kp">• 推理延迟与吞吐优化</text>
+<text x="1174" y="564" class="kp">• 扩展：Model Routing 按任务</text>
+<text x="1190" y="588" class="kp">选择模型，兼顾能力/延迟/成本</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 推理分两阶段：Prefill 并行消化输入，Decode 逐 Token 生成；KV Cache 是加速的关键，也是显存的大头。</text>
+<text x="64" y="746" class="kp">• Inference 指模型的计算过程，Serving 指把推理能力提供为服务的工程体系（并发、调度、监控、扩缩容）。</text>
+<text x="64" y="776" class="kp">• 量化用精度换资源：FP16 → INT8 → INT4 逐级压缩显存占用，需结合任务效果评估取舍。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
+<text x="800" y="855" text-anchor="middle" class="sm">推理决定模型"怎么算"，部署决定模型"怎么服务"——两者共同决定 AI 能力的可用性与成本</text>
+</g>
+</svg>

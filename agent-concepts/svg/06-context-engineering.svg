@@ -1,0 +1,94 @@
+<svg role="img" aria-labelledby="title-06 desc-06" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-06">06 上下文工程 — Context Engineering</title>
+<desc id="desc-06">Agent 时代的 20 个基本概念，第 06 张：上下文工程。如何系统性组织模型需要的信息，让模型在正确的上下文中完成任务。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#17968a}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#17968a"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#17968a"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">06</text>
+<text x="132" y="66" class="h1">Context Engineering</text>
+<text x="132" y="98"><tspan class="hcn">上下文工程</tspan><tspan class="dfn" dx="14">如何系统性组织模型需要的信息，让模型在正确的上下文中完成任务</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">分层结构：信息来源 → 上下文构建 → 模型输入</text>
+<rect x="50" y="186" width="250" height="330" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="175" y="216" text-anchor="middle" class="nt">信息来源</text>
+<rect x="70" y="232" width="210" height="38" rx="8" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="175" y="256" text-anchor="middle" class="ns" font-size="14">System Instructions 系统指令</text>
+<rect x="70" y="278" width="210" height="38" rx="8" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="175" y="302" text-anchor="middle" class="ns" font-size="14">User Input 用户输入</text>
+<rect x="70" y="324" width="210" height="38" rx="8" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="175" y="348" text-anchor="middle" class="ns" font-size="14">Conversation History 历史</text>
+<rect x="70" y="370" width="210" height="38" rx="8" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="175" y="394" text-anchor="middle" class="ns" font-size="14">Retrieved Knowledge 外部知识</text>
+<rect x="70" y="416" width="210" height="38" rx="8" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="175" y="440" text-anchor="middle" class="ns" font-size="14">Tool Definitions 工具描述</text>
+<rect x="70" y="462" width="210" height="38" rx="8" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="175" y="486" text-anchor="middle" class="ns" font-size="14">Task State 当前状态</text>
+<line x1="300" y1="350" x2="366" y2="350" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="370" y="230" width="250" height="240" rx="12" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="495" y="262" text-anchor="middle" class="nt">上下文构建</text>
+<line x1="400" y1="278" x2="590" y2="278" stroke="#b7ddd6" stroke-width="1.5"/>
+<text x="495" y="308" text-anchor="middle" class="kp">Context Selection 筛选</text>
+<text x="495" y="336" class="lb" text-anchor="middle">哪些信息本轮需要？</text>
+<text x="495" y="372" text-anchor="middle" class="kp">组织与排序</text>
+<text x="495" y="400" class="lb" text-anchor="middle">结构、优先级、位置安排</text>
+<text x="495" y="436" text-anchor="middle" class="kp">Context Compression 压缩</text>
+<text x="495" y="462" class="lb" text-anchor="middle">摘要、截断、去冗余</text>
+<line x1="620" y1="350" x2="686" y2="350" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="690" y="250" width="240" height="200" rx="12" fill="#ffffff" stroke="#16324f" stroke-width="2.5"/>
+<text x="810" y="284" text-anchor="middle" class="nt">模型输入</text>
+<rect x="712" y="302" width="196" height="120" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="810" y="336" text-anchor="middle" class="ns" font-size="14">Context Window</text>
+<text x="810" y="362" text-anchor="middle" class="lb">本轮推理的实际输入</text>
+<text x="810" y="392" text-anchor="middle" class="lb">有限容量，需精打细算</text>
+<rect x="50" y="546" width="1050" height="84" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="578" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="606" class="kp">Context Engineering 不只是优化 Prompt 措辞，而是对模型输入信息进行系统性的选择、组织和管理。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 汇集多源信息候选</text>
+<text x="1174" y="236" class="kp">2. 按任务筛选相关内容</text>
+<text x="1174" y="264" class="kp">3. 组织结构与优先级</text>
+<text x="1174" y="292" class="kp">4. 压缩超出窗口的部分</text>
+<text x="1174" y="320" class="kp">5. 形成本轮推理输入</text>
+<text x="1174" y="348" class="kp">6. 多轮间持续维护与更新</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• Agent 长任务的上下文管理</text>
+<text x="1174" y="508" class="kp">• RAG 检索结果的注入策略</text>
+<text x="1174" y="536" class="kp">• 多工具场景的工具描述编排</text>
+<text x="1174" y="564" class="kp">• 历史对话的摘要与裁剪</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 上下文 = 系统指令 + 用户任务 + 历史信息 + 外部知识 + 工具描述 + 当前状态，是一个系统工程对象。</text>
+<text x="64" y="746" class="kp">• 上下文窗口是稀缺资源：筛选、组织、压缩三件事决定了模型"看到什么、看到多少"。</text>
+<text x="64" y="776" class="kp">• Context Engineering ≠ Prompt Engineering：前者管信息的取舍与管理，后者管表达的措辞。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#17968a"/>
+<text x="800" y="855" text-anchor="middle" class="sm">模型的能力上限由参数决定，但单次表现的下限由上下文质量决定</text>
+</g>
+</svg>

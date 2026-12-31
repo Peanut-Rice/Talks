@@ -1,0 +1,94 @@
+<svg role="img" aria-labelledby="title-07 desc-07" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-07">07 结构化输出 — Structured Outputs</title>
+<desc id="desc-07">Agent 时代的 20 个基本概念，第 07 张：结构化输出。如何让模型输出能够被程序可靠使用的数据。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#17968a}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+.code{font-size:14px;fill:#243447;font-family:'Courier New',monospace}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#17968a"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#17968a"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">07</text>
+<text x="132" y="66" class="h1">Structured Outputs</text>
+<text x="132" y="98"><tspan class="hcn">结构化输出</tspan><tspan class="dfn" dx="14">如何让模型输出能够被程序可靠使用的数据</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">同一个任务，两种输出（示例）</text>
+<rect x="50" y="186" width="330" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="215" y="218" text-anchor="middle" class="nt">任务：提取贷款申请关键信息</text>
+<line x1="215" y1="238" x2="215" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="50" y="266" width="500" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="74" y="296" class="nt">自然语言输出 —— 人读得懂，程序难处理</text>
+<text x="74" y="326" class="kp" font-size="15">"客户张先生的贷款申请金额为50万元，</text>
+<text x="74" y="352" class="kp" font-size="15">风险等级为中等。"</text>
+<text x="74" y="376" class="lb">字段位置不固定，解析依赖正则或再次调用模型</text>
+<rect x="580" y="266" width="520" height="120" rx="12" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="604" y="296" class="nt" fill="#0f6b62">结构化输出 —— 程序可直接使用</text>
+<text x="604" y="322" class="code">{ "customer": "张先生",</text>
+<text x="604" y="344" class="code">  "amount": 500000,</text>
+<text x="604" y="366" class="code">  "risk_level": "medium" }</text>
+<text x="74" y="436" class="sec">处理过程</text>
+<rect x="50" y="452" width="180" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="140" y="486" text-anchor="middle" class="nt">任务要求</text>
+<line x1="230" y1="480" x2="272" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="276" y="452" width="180" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="366" y="478" text-anchor="middle" class="nt">Schema 定义</text>
+<text x="366" y="498" text-anchor="middle" class="ns">JSON Schema 类型/字段约束</text>
+<line x1="456" y1="480" x2="498" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="502" y="452" width="180" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="592" y="486" text-anchor="middle" class="nt">模型生成</text>
+<line x1="682" y1="480" x2="724" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="728" y="452" width="180" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="818" y="478" text-anchor="middle" class="nt">格式验证</text>
+<text x="818" y="498" text-anchor="middle" class="ns">不合法则重试/纠错</text>
+<line x1="908" y1="480" x2="950" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="954" y="452" width="146" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1027" y="486" text-anchor="middle" class="nt">程序使用</text>
+<rect x="50" y="536" width="1050" height="84" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="568" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="596" class="kp">结构合法 ≠ 内容正确：Schema 校验保证格式，不能代替业务规则校验（如金额上限、等级枚举的业务含义）。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 用 JSON Schema 描述期望结构</text>
+<text x="1174" y="236" class="kp">2. 约束模型按结构生成</text>
+<text x="1174" y="264" class="kp">（Structured Generation）</text>
+<text x="1174" y="292" class="kp">3. 输出后做格式验证</text>
+<text x="1174" y="320" class="kp">4. 解析失败进入错误处理</text>
+<text x="1174" y="348" class="kp">5. 验证通过后交给下游程序</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• Agent 工具调用参数的生成</text>
+<text x="1174" y="508" class="kp">• 文档信息抽取入库</text>
+<text x="1174" y="536" class="kp">• 模型输出对接业务系统 API</text>
+<text x="1174" y="564" class="kp">• 批量数据清洗与标注</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 结构化输出把模型从"生成文本"变成"生成数据"，是 AI 接入业务流程的关键一环。</text>
+<text x="64" y="746" class="kp">• Schema 定义类型与字段约束，格式验证保证可解析；两者共同构成程序可靠使用的底线。</text>
+<text x="64" y="776" class="kp">• 结构合法不等于内容正确——业务规则校验必须单独建设，不能依赖 Schema。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#17968a"/>
+<text x="800" y="855" text-anchor="middle" class="sm">结构化输出是模型与程序之间的契约：让 AI 的产出第一次变得"可直接执行"</text>
+</g>
+</svg>

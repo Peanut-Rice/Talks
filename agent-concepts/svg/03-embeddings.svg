@@ -1,0 +1,92 @@
+<svg role="img" aria-labelledby="title-03 desc-03" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-03">03 向量嵌入 — Embeddings</title>
+<desc id="desc-03">Agent 时代的 20 个基本概念，第 03 张：向量嵌入。信息如何转换为向量表示：语义相近的内容在向量空间中彼此接近。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#2f6fb2}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#2f6fb2"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">03</text>
+<text x="132" y="66" class="h1">Embeddings</text>
+<text x="132" y="98"><tspan class="hcn">向量嵌入</tspan><tspan class="dfn" dx="14">模型如何将文本和其他信息表示为向量：语义相近的内容在向量空间中彼此接近</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<rect x="50" y="170" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="165" y="198" text-anchor="middle" class="ns" font-size="14">如何申请信用卡</text>
+<rect x="50" y="228" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="165" y="256" text-anchor="middle" class="ns" font-size="14">信用卡办理流程</text>
+<rect x="50" y="286" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="165" y="314" text-anchor="middle" class="ns" font-size="14">如何查询信用卡账单</text>
+<line x1="280" y1="250" x2="336" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="340" y="200" width="180" height="100" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="430" y="242" text-anchor="middle" class="nt">Embedding</text>
+<text x="430" y="264" text-anchor="middle" class="nt">Model</text>
+<text x="430" y="286" text-anchor="middle" class="ns">专用向量化模型</text>
+<line x1="520" y1="250" x2="576" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="580" y="200" width="240" height="100" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="700" y="234" text-anchor="middle" class="nt">数值向量（示意）</text>
+<text x="700" y="262" text-anchor="middle" class="ns">[0.92, −0.31, 0.05, …]</text>
+<text x="700" y="284" text-anchor="middle" class="lb">真实维度通常为数百至数千维</text>
+<line x1="820" y1="250" x2="876" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="880" y="150" width="220" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="990" y="180" text-anchor="middle" class="lb">二维语义空间（仅示意）</text>
+<circle cx="950" cy="240" r="9" fill="#2f6fb2"/>
+<circle cx="985" cy="265" r="9" fill="#2f6fb2"/>
+<circle cx="940" cy="290" r="9" fill="#2f6fb2"/>
+<text x="965" y="325" text-anchor="middle" class="ns" fill="#2f6fb2">信用卡相关表达聚集</text>
+<circle cx="1050" cy="200" r="9" fill="#94a3b8"/>
+<circle cx="1060" cy="330" r="9" fill="#94a3b8"/>
+<text x="1035" y="355" text-anchor="middle" class="ns">无关主题远离</text>
+<rect x="50" y="400" width="1050" height="86" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
+<text x="74" y="432" class="nt" fill="#1d4f80">相似度度量：Cosine Similarity</text>
+<text x="74" y="462" class="kp">cos(θ) = A·B / (‖A‖‖B‖)，衡量方向一致性而非长度；值越接近 1，语义越相近，是向量检索的基础。</text>
+<rect x="50" y="510" width="1050" height="110" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="544" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="572" class="kp">• 二维空间仅为示意，真实 Embedding 是高维向量，"距离近"不代表唯一的语义关系。</text>
+<text x="74" y="600" class="kp">• Embedding 是信息的表示方式，不等于 RAG，也不等于完整的语义理解过程。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 文本输入 Embedding 模型</text>
+<text x="1174" y="236" class="kp">2. 输出固定维度的数值向量</text>
+<text x="1174" y="264" class="kp">3. 语义相近 → 向量方向相近</text>
+<text x="1174" y="292" class="kp">4. 用余弦相似度度量相关性</text>
+<text x="1174" y="320" class="kp">5. 支撑向量检索、聚类、</text>
+<text x="1190" y="344" class="kp">推荐与语义去重</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• RAG 知识库的向量化与检索</text>
+<text x="1174" y="508" class="kp">• 语义搜索与相似问推荐</text>
+<text x="1174" y="536" class="kp">• 文档聚类与主题发现</text>
+<text x="1174" y="564" class="kp">• 客户意图的语义匹配</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• Embedding 把文本映射为高维向量，使"语义相近"可以被计算为"向量相近"，这是机器理解语义的入口。</text>
+<text x="64" y="746" class="kp">• 余弦相似度是常用的相关性度量；向量检索的本质是在高维空间中找方向最近的候选。</text>
+<text x="64" y="776" class="kp">• Embedding 只是表示层能力：它不等于 RAG 架构，也不等于模型对内容的完整理解。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
+<text x="800" y="855" text-anchor="middle" class="sm">Embedding 让语义变成可计算的向量，是检索增强与语义匹配的地基</text>
+</g>
+</svg>

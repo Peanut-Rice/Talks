@@ -1,0 +1,105 @@
+<svg role="img" aria-labelledby="title-05 desc-05" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-05">05 预训练与微调 — Pretraining &amp; Fine-tuning</title>
+<desc id="desc-05">Agent 时代的 20 个基本概念，第 05 张：预训练与微调。模型能力如何形成，又如何适配特定任务。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#2f6fb2}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#2f6fb2"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">05</text>
+<text x="132" y="66" class="h1">Pretraining &amp; Fine-tuning</text>
+<text x="132" y="98"><tspan class="hcn">预训练与微调</tspan><tspan class="dfn" dx="14">模型能力如何形成，又如何适配特定任务</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">模型能力形成的阶段</text>
+<rect x="50" y="186" width="170" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="135" y="214" text-anchor="middle" class="nt">大规模数据</text>
+<text x="135" y="238" text-anchor="middle" class="ns">网页 / 书籍 / 代码</text>
+<line x1="220" y1="221" x2="262" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="266" y="186" width="200" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="366" y="214" text-anchor="middle" class="nt">预训练</text>
+<text x="366" y="238" text-anchor="middle" class="ns">自监督 · Next Token Prediction</text>
+<line x1="466" y1="221" x2="508" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="512" y="186" width="170" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="597" y="214" text-anchor="middle" class="nt">基础模型</text>
+<text x="597" y="238" text-anchor="middle" class="ns">通用语言能力</text>
+<line x1="682" y1="221" x2="724" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="728" y="186" width="200" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="828" y="214" text-anchor="middle" class="nt">微调与对齐</text>
+<text x="828" y="238" text-anchor="middle" class="ns">SFT / 指令微调 / 偏好对齐</text>
+<line x1="928" y1="221" x2="970" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="974" y="186" width="126" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1037" y="214" text-anchor="middle" class="nt">专用模型</text>
+<text x="1037" y="238" text-anchor="middle" class="ns">适配目标任务</text>
+<text x="50" y="306" class="sec">三种能力增强方式的对比</text>
+<rect x="50" y="322" width="340" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="220" y="354" text-anchor="middle" class="nt">Fine-tuning 微调</text>
+<line x1="80" y1="370" x2="360" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
+<text x="74" y="398" class="kp">• 改变模型参数</text>
+<text x="74" y="426" class="kp">• 把行为与格式"内化"</text>
+<text x="74" y="454" class="kp">• 适合：稳定风格、固定任务</text>
+<text x="74" y="482" class="kp">• 成本：训练资源 + 迭代周期</text>
+<rect x="410" y="322" width="340" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="580" y="354" text-anchor="middle" class="nt">RAG 检索增强</text>
+<line x1="440" y1="370" x2="720" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
+<text x="434" y="398" class="kp">• 不改参数，提供外部知识</text>
+<text x="434" y="426" class="kp">• 知识可随时更新、可溯源</text>
+<text x="434" y="454" class="kp">• 适合：知识密集、时效敏感</text>
+<text x="434" y="482" class="kp">• 成本：知识库建设与维护</text>
+<rect x="770" y="322" width="330" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="935" y="354" text-anchor="middle" class="nt">Prompt / Context</text>
+<line x1="800" y1="370" x2="1070" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
+<text x="794" y="398" class="kp">• 不改参数，组织模型输入</text>
+<text x="794" y="426" class="kp">• 最轻量、迭代最快</text>
+<text x="794" y="454" class="kp">• 适合：行为引导、任务说明</text>
+<text x="794" y="482" class="kp">• 边界：受上下文窗口约束</text>
+<rect x="50" y="530" width="1050" height="90" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="562" class="nt" fill="#8a6d1a">要点</text>
+<text x="74" y="590" class="kp">预训练形成通用能力，微调改变参数以适配特定任务；三者解决不同问题，实践中常组合使用。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 预训练：自监督学习预测下一词</text>
+<text x="1174" y="236" class="kp">2. 能力沉淀在模型参数中</text>
+<text x="1174" y="264" class="kp">3. SFT：用示范数据学任务格式</text>
+<text x="1174" y="292" class="kp">4. 偏好对齐：让输出更符合</text>
+<text x="1190" y="316" class="kp">人类期望</text>
+<text x="1174" y="344" class="kp">5. 不展开分布式训练与</text>
+<text x="1190" y="368" class="kp">反向传播等算法细节</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 判断"该微调还是该上 RAG"</text>
+<text x="1174" y="508" class="kp">• 行业模型 / 企业专属模型建设</text>
+<text x="1174" y="536" class="kp">• 输出风格与格式的统一治理</text>
+<text x="1174" y="564" class="kp">• 训练 vs 检索 vs 提示的成本决策</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 预训练靠"预测下一个 Token"的自监督目标，从海量数据中获得通用能力，成本极高、一次成型。</text>
+<text x="64" y="746" class="kp">• 微调通过改变参数适配特定任务与行为；知识时效性强的场景优先考虑 RAG 而非微调。</text>
+<text x="64" y="776" class="kp">• Fine-tuning 改参数、RAG 给知识、Prompt 组输入——三种方式正交，可叠加使用。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
+<text x="800" y="855" text-anchor="middle" class="sm">预训练造就通用智能底座，微调与对齐让能力适配场景——理解分工才能选对增强路径</text>
+</g>
+</svg>

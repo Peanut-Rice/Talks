@@ -1,0 +1,104 @@
+<svg role="img" aria-labelledby="title-08 desc-08" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-08">08 检索增强生成 — RAG</title>
+<desc id="desc-08">Agent 时代的 20 个基本概念，第 08 张：检索增强生成。如何通过外部知识增强生成，让模型"带着资料回答问题"。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#17968a}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#17968a"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#17968a"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">08</text>
+<text x="132" y="66" class="h1">RAG (Retrieval-Augmented Generation)</text>
+<text x="132" y="98"><tspan class="hcn">检索增强生成</tspan><tspan class="dfn" dx="14">如何让模型利用外部知识回答问题</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">阶段一：知识准备（离线）</text>
+<rect x="50" y="186" width="130" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="115" y="220" text-anchor="middle" class="nt">文档</text>
+<line x1="180" y1="214" x2="216" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="220" y="186" width="130" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="285" y="220" text-anchor="middle" class="nt">解析</text>
+<line x1="350" y1="214" x2="386" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="390" y="186" width="130" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="455" y="220" text-anchor="middle" class="nt">切分 Chunking</text>
+<line x1="520" y1="214" x2="556" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="560" y="186" width="130" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="625" y="220" text-anchor="middle" class="nt">向量化</text>
+<line x1="690" y1="214" x2="726" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="730" y="186" width="150" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2.5"/>
+<text x="805" y="212" text-anchor="middle" class="nt">索引 Indexing</text>
+<text x="805" y="232" text-anchor="middle" class="ns">向量库 + 关键词索引</text>
+<line x1="805" y1="242" x2="805" y2="330" stroke="#64748b" stroke-width="2" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+<text x="820" y="296" class="lb">供检索使用</text>
+<text x="50" y="356" class="sec">阶段二：问答（在线）</text>
+<rect x="50" y="372" width="140" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="120" y="406" text-anchor="middle" class="nt">用户问题</text>
+<line x1="190" y1="400" x2="226" y2="400" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="230" y="372" width="140" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="300" y="406" text-anchor="middle" class="nt">查询处理</text>
+<line x1="370" y1="400" x2="406" y2="400" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="410" y="372" width="140" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2.5"/>
+<text x="480" y="398" text-anchor="middle" class="nt">检索</text>
+<text x="480" y="418" text-anchor="middle" class="ns">Retrieval</text>
+<line x1="550" y1="400" x2="586" y2="400" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="590" y="372" width="150" height="56" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="665" y="398" text-anchor="middle" class="nt">上下文构建</text>
+<text x="665" y="418" text-anchor="middle" class="ns">相关知识注入</text>
+<line x1="740" y1="400" x2="776" y2="400" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="780" y="372" width="150" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="855" y="398" text-anchor="middle" class="nt">LLM 生成</text>
+<text x="855" y="418" text-anchor="middle" class="ns">基于给定知识回答</text>
+<line x1="930" y1="400" x2="966" y2="400" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="970" y="372" width="130" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1035" y="398" text-anchor="middle" class="nt">答案</text>
+<text x="1035" y="418" text-anchor="middle" class="ns">附引用 Citation</text>
+<rect x="50" y="466" width="1050" height="84" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="498" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="526" class="kp">RAG 是"外部知识检索 + 模型生成"相结合的架构模式，不是单纯的向量数据库；知识库与模型各司其职。</text>
+<rect x="50" y="566" width="1050" height="56" rx="12" fill="#e6f5f2" stroke="#17968a" stroke-width="1.5"/>
+<text x="74" y="600" class="kp">价值：知识可更新、答案可溯源、减少幻觉；成本：切分与检索质量决定效果上限。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 文档解析并切分为块</text>
+<text x="1174" y="236" class="kp">2. 块向量化后建立索引</text>
+<text x="1174" y="264" class="kp">3. 问题向量化并检索候选</text>
+<text x="1174" y="292" class="kp">4. 相关知识组装进上下文</text>
+<text x="1174" y="320" class="kp">5. 模型基于知识生成答案</text>
+<text x="1174" y="348" class="kp">6. 引用来源支持人工核验</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 企业制度 / 规范问答</text>
+<text x="1174" y="508" class="kp">• 客服知识库助手</text>
+<text x="1174" y="536" class="kp">• 审计与合规依据检索</text>
+<text x="1174" y="564" class="kp">• 内部技术文档智能问答</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• RAG 分两个阶段：离线把知识加工成可检索的索引，在线把检索结果注入上下文供模型生成。</text>
+<text x="64" y="746" class="kp">• 模型参数不变也能"换知识"：更新文档即更新答案依据，这是 RAG 相对微调的核心优势。</text>
+<text x="64" y="776" class="kp">• 检索质量决定 RAG 上限：切分策略、检索方式（见 09）与上下文组织（见 06）共同决定效果。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#17968a"/>
+<text x="800" y="855" text-anchor="middle" class="sm">RAG 让模型"带着资料回答问题"，是企业落地知识密集型 AI 应用的主流架构</text>
+</g>
+</svg>

@@ -1,0 +1,94 @@
+<svg role="img" aria-labelledby="title-09 desc-09" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-09">09 混合检索与重排序 — Hybrid Search &amp; Reranking</title>
+<desc id="desc-09">Agent 时代的 20 个基本概念，第 09 张：混合检索与重排序。如何从大量知识中找到真正相关的内容。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#17968a}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#17968a"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#17968a"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">09</text>
+<text x="132" y="66" class="h1">Hybrid Search &amp; Reranking</text>
+<text x="132" y="98"><tspan class="hcn">混合检索与重排序</tspan><tspan class="dfn" dx="14">如何从大量知识中找到真正相关的内容</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<rect x="50" y="200" width="150" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="125" y="230" text-anchor="middle" class="nt">用户问题</text>
+<text x="125" y="252" text-anchor="middle" class="ns">查询意图</text>
+<line x1="200" y1="222" x2="252" y2="196" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="200" y1="248" x2="252" y2="278" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="256" y="160" width="220" height="66" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="366" y="188" text-anchor="middle" class="nt">路径一：关键词检索</text>
+<text x="366" y="210" text-anchor="middle" class="ns">BM25 · 字面匹配</text>
+<rect x="256" y="252" width="220" height="66" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="366" y="280" text-anchor="middle" class="nt">路径二：向量检索</text>
+<text x="366" y="302" text-anchor="middle" class="ns">语义相似度匹配</text>
+<line x1="476" y1="193" x2="540" y2="228" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="476" y1="285" x2="540" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="544" y="200" width="170" height="70" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="629" y="230" text-anchor="middle" class="nt">候选集合</text>
+<text x="629" y="252" text-anchor="middle" class="ns">两路结果合并</text>
+<line x1="714" y1="235" x2="756" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="760" y="200" width="160" height="70" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="840" y="230" text-anchor="middle" class="nt">结果融合</text>
+<text x="840" y="252" text-anchor="middle" class="ns">Score Fusion</text>
+<line x1="920" y1="235" x2="962" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="966" y="200" width="150" height="70" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2.5"/>
+<text x="1041" y="222" text-anchor="middle" class="nt">Reranker</text>
+<text x="1041" y="244" text-anchor="middle" class="ns">精排模型重排序</text>
+<text x="1041" y="262" text-anchor="middle" class="ns">→ Top-K</text>
+<line x1="1041" y1="270" x2="1041" y2="310" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="946" y="314" width="150" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1021" y="346" text-anchor="middle" class="nt">最终上下文</text>
+<rect x="50" y="400" width="1050" height="130" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="74" y="432" class="sec">示例：两类匹配的差异</text>
+<text x="74" y="462" class="kp">查询"信用卡分期利率"——关键词检索命中含相同字面的文档；向量检索还能命中"账单分期付款的年化成本"这类</text>
+<text x="74" y="490" class="kp">字面不同但语义相近的内容。两路互补：关键词保精确，向量保语义召回。</text>
+<rect x="50" y="550" width="1050" height="76" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="580" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="608" class="kp">Hybrid Search 是组合不同检索方式；Reranking 是对初步结果再次排序。二者相互补充，但不是同一个过程。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 关键词与向量两路并行检索</text>
+<text x="1174" y="236" class="kp">2. 各自返回候选结果</text>
+<text x="1174" y="264" class="kp">3. 分数融合成统一候选集</text>
+<text x="1174" y="292" class="kp">4. Reranker 逐对精排</text>
+<text x="1174" y="320" class="kp">5. 取 Top-K 注入上下文</text>
+<text x="1174" y="348" class="kp">（精排成本高，只排少量候选）</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 企业知识库的高质量召回</text>
+<text x="1174" y="508" class="kp">• RAG 检索环节的效果优化</text>
+<text x="1174" y="536" class="kp">• 专业术语与口语化查询并存</text>
+<text x="1190" y="560" class="kp">的搜索场景</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 单一检索都有盲区：关键词怕同义改写，向量怕精确术语与编号；混合检索用互补覆盖盲区。</text>
+<text x="64" y="746" class="kp">• Reranker 用更重的模型对候选逐一打分，精度高于召回阶段，因此只对融合后的少量候选使用。</text>
+<text x="64" y="776" class="kp">• 召回求"全"，精排求"准"：两阶段设计是检索系统性价比最高的架构共识。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#17968a"/>
+<text x="800" y="855" text-anchor="middle" class="sm">混合检索保证找得全，重排序保证排得准——检索质量是 RAG 效果的生命线</text>
+</g>
+</svg>

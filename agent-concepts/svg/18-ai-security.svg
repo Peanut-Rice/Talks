@@ -1,0 +1,102 @@
+<svg role="img" aria-labelledby="title-18 desc-18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-18">18 AI 安全 — AI Security</title>
+<desc id="desc-18">Agent 时代的 20 个基本概念，第 18 张：AI 安全。如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#c0504d"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#7a5bb5}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#7a5bb5"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">18</text>
+<text x="132" y="66" class="h1">AI Security</text>
+<text x="132" y="98"><tspan class="hcn">AI 安全</tspan><tspan class="dfn" dx="14">如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec" fill="#a03c39">攻击路径（以 Agent 接收外部内容并调用工具为例）</text>
+<rect x="50" y="186" width="200" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="150" y="212" text-anchor="middle" class="nt">不可信内容</text>
+<text x="150" y="234" text-anchor="middle" class="ns">文档 / 网页 / 用户输入</text>
+<line x1="250" y1="216" x2="292" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="296" y="186" width="210" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="401" y="212" text-anchor="middle" class="nt">Prompt Injection</text>
+<text x="401" y="234" text-anchor="middle" class="ns">含直接注入与间接注入</text>
+<line x1="506" y1="216" x2="548" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="552" y="186" width="210" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="657" y="212" text-anchor="middle" class="nt">Agent 判断受干扰</text>
+<text x="657" y="234" text-anchor="middle" class="ns">把恶意内容当指令执行</text>
+<line x1="762" y1="216" x2="804" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="808" y="186" width="292" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2.5"/>
+<text x="954" y="212" text-anchor="middle" class="nt">不当工具调用 / 敏感数据泄露</text>
+<text x="954" y="234" text-anchor="middle" class="ns">越权操作、信息外传</text>
+<text x="50" y="296" class="sec">防护机制（多层防御）</text>
+<rect x="50" y="312" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="220" y="338" text-anchor="middle" class="nt">输入与外部内容隔离</text>
+<text x="220" y="360" text-anchor="middle" class="ns">数据是指令之外的内容，不是命令</text>
+<rect x="410" y="312" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="580" y="338" text-anchor="middle" class="nt">不可信内容标记</text>
+<text x="580" y="360" text-anchor="middle" class="ns">明确标注来源与可信级别</text>
+<rect x="770" y="312" width="330" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="935" y="338" text-anchor="middle" class="nt">指令优先级管理</text>
+<text x="935" y="360" text-anchor="middle" class="ns">系统指令 &gt; 用户指令 &gt; 外部内容</text>
+<rect x="50" y="386" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="220" y="412" text-anchor="middle" class="nt">敏感信息过滤</text>
+<text x="220" y="434" text-anchor="middle" class="ns">出入双向的内容检查</text>
+<rect x="410" y="386" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="580" y="412" text-anchor="middle" class="nt">工具调用检查</text>
+<text x="580" y="434" text-anchor="middle" class="ns">高危操作拦截与确认</text>
+<rect x="770" y="386" width="330" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="935" y="412" text-anchor="middle" class="nt">输出安全校验</text>
+<text x="935" y="434" text-anchor="middle" class="ns">泄露检测与格式约束</text>
+<rect x="50" y="456" width="1050" height="98" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="486" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="514" class="kp">Prompt Injection 不能仅靠提示词声明"禁止执行恶意指令"来彻底解决，</text>
+<text x="74" y="542" class="kp">必须结合权限隔离、工具限制和执行环境控制（见图19）共同防御。</text>
+<rect x="50" y="566" width="1050" height="74" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="74" y="598" class="sec">其他威胁类型</text>
+<text x="74" y="626" class="kp">Jailbreak 越狱诱导 · Data Leakage 数据泄露 · Sensitive Information Exposure 敏感信息暴露 · Supply Chain Risks 供应链风险（模型/依赖/插件）</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 识别威胁面：输入/内容/输出/供应链</text>
+<text x="1174" y="236" class="kp">2. 隔离不可信内容与指令</text>
+<text x="1174" y="264" class="kp">3. 建立指令优先级体系</text>
+<text x="1174" y="292" class="kp">4. 工具调用与输出双重检查</text>
+<text x="1174" y="320" class="kp">5. 与权限、沙箱机制协同</text>
+<text x="1174" y="348" class="kp">（纵深防御，不单点依赖）</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 处理外部文档的 Agent 防护</text>
+<text x="1174" y="508" class="kp">• 客服机器人的诱导防御</text>
+<text x="1174" y="536" class="kp">• 企业数据防泄露设计</text>
+<text x="1174" y="564" class="kp">• AI 应用安全评审与红队测试</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 间接注入最危险：恶意指令藏在 Agent 读取的文档/网页里，借 Agent 之手执行——防御靠隔离与权限，不靠"自觉"。</text>
+<text x="64" y="746" class="kp">• 安全是纵深体系：隔离、标记、优先级、过滤、检查、校验多层叠加，任何单层都可被绕过。</text>
+<text x="64" y="776" class="kp">• AI Security 聚焦内容与数据威胁；身份授权与沙箱隔离由图19单独承担，两者协同构成完整防线。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
+<text x="800" y="855" text-anchor="middle" class="sm">AI 安全的本质是"不信任任何输入"：用体系化防御替代对模型自觉的假设</text>
+</g>
+</svg>

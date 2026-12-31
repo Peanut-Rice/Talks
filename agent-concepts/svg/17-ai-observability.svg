@@ -1,0 +1,97 @@
+<svg role="img" aria-labelledby="title-17 desc-17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-17">17 AI 可观测性 — AI Observability</title>
+<desc id="desc-17">Agent 时代的 20 个基本概念，第 17 张：AI 可观测性。如何观察和分析 Agent 的实际运行过程。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#7a5bb5}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#7a5bb5"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">17</text>
+<text x="132" y="66" class="h1">AI Observability</text>
+<text x="132" y="98"><tspan class="hcn">AI 可观测性</tspan><tspan class="dfn" dx="14">如何观察和分析 Agent 的实际运行过程</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">一次 Agent 任务的执行链路（Trace 与 Span）</text>
+<rect x="50" y="186" width="1050" height="150" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<rect x="70" y="200" width="1010" height="26" rx="6" fill="#7a5bb5" opacity="0.25"/>
+<text x="78" y="218" class="ns" fill="#4a3670">Trace：用户请求 → 最终输出（完整链路）</text>
+<rect x="70" y="234" width="990" height="24" rx="6" fill="#7a5bb5" opacity="0.45"/>
+<text x="78" y="251" class="ns" fill="#ffffff">Span：Agent 主循环</text>
+<rect x="90" y="266" width="180" height="24" rx="6" fill="#2f6fb2" opacity="0.6"/>
+<text x="98" y="283" class="ns" fill="#fff">LLM Call 1</text>
+<rect x="290" y="266" width="220" height="24" rx="6" fill="#d97a2e" opacity="0.6"/>
+<text x="298" y="283" class="ns" fill="#fff">Tool Call → MCP Server</text>
+<rect x="530" y="266" width="180" height="24" rx="6" fill="#2f6fb2" opacity="0.6"/>
+<text x="538" y="283" class="ns" fill="#fff">LLM Call 2</text>
+<rect x="730" y="266" width="150" height="24" rx="6" fill="#94a3b8" opacity="0.5"/>
+<text x="738" y="283" class="ns" fill="#fff">Final Output</text>
+<text x="50" y="352" class="sec">三个主要观察维度</text>
+<rect x="50" y="368" width="340" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="220" y="400" text-anchor="middle" class="nt">Traces 链路</text>
+<line x1="80" y1="416" x2="360" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
+<text x="74" y="444" class="kp">完整执行链路与调用关系</text>
+<text x="74" y="472" class="kp">每一步的输入输出与耗时</text>
+<text x="74" y="500" class="kp">定位"卡在哪一步"</text>
+<rect x="410" y="368" width="340" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="580" y="400" text-anchor="middle" class="nt">Logs 日志</text>
+<line x1="440" y1="416" x2="720" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
+<text x="434" y="444" class="kp">具体事件和错误信息</text>
+<text x="434" y="472" class="kp">工具报错、模型异常</text>
+<text x="434" y="500" class="kp">还原现场细节</text>
+<rect x="770" y="368" width="330" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="935" y="400" text-anchor="middle" class="nt">Metrics 指标</text>
+<line x1="800" y1="416" x2="1070" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
+<text x="794" y="444" class="kp">延迟 / 吞吐 / 成功率</text>
+<text x="794" y="472" class="kp">Token Usage 与 Cost</text>
+<text x="794" y="500" class="kp">趋势与异常波动</text>
+<rect x="50" y="522" width="1050" height="124" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="554" class="nt" fill="#8a6d1a">要点</text>
+<text x="74" y="582" class="kp">Observability 的目的是理解运行过程、定位故障和持续改进，而不是简单展示一个监控大屏。</text>
+<text x="74" y="610" class="kp">Agent 链路长、不确定性高：没有 Trace 级观测，"它为什么这么做"将永远无法回答。</text>
+<text x="74" y="636" class="lb">与评估（图16）的区别：Observability 看线上真实运行，Evaluations 看测试集上的任务表现。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 为每次任务生成 Trace</text>
+<text x="1174" y="236" class="kp">2. 每个环节记录为 Span</text>
+<text x="1174" y="264" class="kp">3. 事件与错误写入 Logs</text>
+<text x="1174" y="292" class="kp">4. 延迟/Token/成本聚合成</text>
+<text x="1190" y="316" class="kp">Metrics</text>
+<text x="1174" y="344" class="kp">5. 三者关联下钻定位问题</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 生产故障排查与根因分析</text>
+<text x="1174" y="508" class="kp">• Token 成本与用量核算</text>
+<text x="1174" y="536" class="kp">• 慢请求与失败率优化</text>
+<text x="1174" y="564" class="kp">• 行为审计与合规追溯</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• Trace 是完整链路，Span 是链路中的环节；嵌套的 Span 结构还原"谁调用了谁、各花了多久"。</text>
+<text x="64" y="746" class="kp">• Traces / Logs / Metrics 三支柱互补：链路看结构，日志看细节，指标看趋势。</text>
+<text x="64" y="776" class="kp">• 观测数据同时是评估与优化的原料：线上轨迹可回流为测试集与改进依据。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
+<text x="800" y="855" text-anchor="middle" class="sm">可观测性让 Agent 从黑盒变成可解释、可诊断、可优化的运行系统</text>
+</g>
+</svg>

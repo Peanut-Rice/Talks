@@ -13,7 +13,7 @@
 - [从 Workflow 到 Agent · 企业 AI 应用的范式转移](workflow-to-agent.html) — 企业 AI 从流程编排到自主决策的能力跃迁：Agent Runtime 承载业务知识、工具与领域 Skill
 - [AI Engineering · Prompt → Context → Harness → Loop](AI-Engineering.html) — 大模型应用的四次能力升维：Prompt → Context → Harness → Loop，智能增益的演进路径
 - [AI 驱动软件研发机制 · 四区架构](AI-SE.html) — 四区协作模型：创造、审查、适配、部署——各司其职的研发能力分区
-- [AI 时代的 20 个基本概念：一图读懂](ai-concepts/index.html) — 20 张原生 SVG 知识图：从 Token 到 Agent，从上下文到安全治理，逐图讲清原理、机制、边界与应用
+- [Agent 时代的 20 个基本概念：一图读懂](agent-concepts/index.html) — 20 张原生 SVG 知识图：从 Transformer 到 MCP，从 Agent 编排、技能到持久化执行、身份权限与人工审批，逐图讲清原理、机制、边界与应用
 
 ## 维护入口
 

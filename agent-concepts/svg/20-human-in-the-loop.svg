@@ -1,0 +1,111 @@
+<svg role="img" aria-labelledby="title-20 desc-20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-20">20 人在回路与人工审批 — Human-in-the-Loop &amp; Approval</title>
+<desc id="desc-20">Agent 时代的 20 个基本概念，第 20 张：人在回路与人工审批。哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#7a5bb5}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#7a5bb5"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">20</text>
+<text x="132" y="66" class="h1">Human-in-the-Loop &amp; Approval</text>
+<text x="132" y="98"><tspan class="hcn">人在回路与人工审批</tspan><tspan class="dfn" dx="14">哪些任务可以由 Agent 自主执行，哪些必须经过人工确认</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">按风险等级分流（示例）</text>
+<rect x="50" y="186" width="180" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="140" y="220" text-anchor="middle" class="nt">Agent 任务到达</text>
+<line x1="230" y1="200" x2="272" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="230" y1="232" x2="272" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="276" y="152" width="150" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="351" y="184" text-anchor="middle" class="nt">低风险操作</text>
+<line x1="426" y1="178" x2="462" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="466" y="152" width="150" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="541" y="184" text-anchor="middle" class="nt">自动执行</text>
+<line x1="616" y1="178" x2="652" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="656" y="152" width="150" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="731" y="184" text-anchor="middle" class="nt">结果检查</text>
+<text x="830" y="184" class="lb">Agent 判断 → 执行 → 检查，全程留痕</text>
+<rect x="276" y="228" width="150" height="52" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="351" y="260" text-anchor="middle" class="nt">高风险操作</text>
+<line x1="426" y1="254" x2="462" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="466" y="228" width="180" height="52" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="556" y="252" text-anchor="middle" class="nt">生成操作方案</text>
+<text x="556" y="272" text-anchor="middle" class="ns">提交审批（任务暂停）</text>
+<line x1="646" y1="254" x2="682" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="686" y="228" width="180" height="52" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2.5"/>
+<text x="776" y="252" text-anchor="middle" class="nt">人工决策</text>
+<text x="776" y="272" text-anchor="middle" class="ns">等待中…</text>
+<line x1="866" y1="254" x2="902" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="906" y="228" width="194" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1003" y="252" text-anchor="middle" class="nt">执行 → 审计记录</text>
+<text x="1003" y="272" text-anchor="middle" class="ns">Audit Trail 留存</text>
+<text x="50" y="336" class="sec">审批分支（Approval Policy）</text>
+<rect x="50" y="352" width="200" height="66" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="150" y="380" text-anchor="middle" class="nt">Approve</text>
+<text x="150" y="404" text-anchor="middle" class="ns">批准执行</text>
+<rect x="270" y="352" width="200" height="66" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="370" y="380" text-anchor="middle" class="nt">Reject</text>
+<text x="370" y="404" text-anchor="middle" class="ns">拒绝执行</text>
+<rect x="490" y="352" width="200" height="66" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="590" y="380" text-anchor="middle" class="nt">Modify</text>
+<text x="590" y="404" text-anchor="middle" class="ns">修改后执行</text>
+<rect x="710" y="352" width="200" height="66" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="810" y="380" text-anchor="middle" class="nt">Escalate</text>
+<text x="810" y="404" text-anchor="middle" class="ns">升级处理</text>
+<rect x="930" y="352" width="170" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="1015" y="380" text-anchor="middle" class="nt">Timeout</text>
+<text x="1015" y="404" text-anchor="middle" class="ns">超时按策略处理</text>
+<rect x="50" y="426" width="1050" height="80" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="74" y="456" class="nt">审批暂停与恢复</text>
+<text x="74" y="484" class="ns">审批前暂停任务 → 等待人工决策 → 恢复任务执行（与图15 Durable Execution 的状态保存机制衔接）</text>
+<rect x="50" y="516" width="1050" height="126" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="548" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="578" class="kp">• HITL（Human-in-the-Loop）是更广义的人机协同机制，还有 Human-on-the-Loop（事后监督）等形态；</text>
+<text x="74" y="606" class="kp">Approval（审批）是其中一种正式控制方式。</text>
+<text x="74" y="634" class="kp">• 人工审批不能替代身份权限、安全校验和执行审计——人是最后一道闸，不是唯一的闸。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 按风险等级定义审批策略</text>
+<text x="1174" y="236" class="kp">2. 高风险操作触发审批暂停</text>
+<text x="1174" y="264" class="kp">3. 人工决策：批准/拒绝/修改/升级</text>
+<text x="1174" y="292" class="kp">4. 超时按预设策略处理</text>
+<text x="1174" y="320" class="kp">5. 执行结果留存审计记录</text>
+<text x="1174" y="348" class="kp">6. 审批策略随风险认知迭代</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 资金、权限变更类操作管控</text>
+<text x="1174" y="508" class="kp">• 对外发送内容的发布审核</text>
+<text x="1174" y="536" class="kp">• 异常升级与人工接管</text>
+<text x="1174" y="564" class="kp">• 合规审计与责任追溯</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• 自主与管控的平衡点由风险决定：低风险自动执行保效率，高风险人工审批保安全。</text>
+<text x="64" y="746" class="kp">• 审批不是单点按钮，而是策略体系：分支处理、超时策略、审计留存共同构成闭环。</text>
+<text x="64" y="776" class="kp">• HITL 是广义协同框架，Approval 是其中一种控制方式；人工判断嵌入流程的位置需要设计，而非临时想起。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
+<text x="800" y="855" text-anchor="middle" class="sm">人在回路是 Agent 落地的安全阀：让关键决策留在人手中，让重复执行交给机器</text>
+</g>
+</svg>

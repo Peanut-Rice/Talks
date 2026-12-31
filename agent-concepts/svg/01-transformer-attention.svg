@@ -1,0 +1,105 @@
+<svg role="img" aria-labelledby="title-01 desc-01" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-01">01 Transformer 与自注意力 — Transformer &amp; Self-Attention</title>
+<desc id="desc-01">Agent 时代的 20 个基本概念，第 01 张：Transformer 与自注意力。大语言模型的基本架构：通过自注意力机制理解上下文中的信息。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#2f6fb2}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#2f6fb2"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">01</text>
+<text x="132" y="66" class="h1">Transformer &amp; Self-Attention</text>
+<text x="132" y="98"><tspan class="hcn">Transformer 与自注意力</tspan><tspan class="dfn" dx="14">大语言模型的基本架构：通过自注意力机制理解上下文中的信息</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<rect x="50" y="170" width="150" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="125" y="197" text-anchor="middle" class="nt">输入 Token</text>
+<text x="125" y="219" text-anchor="middle" class="ns">文本 → Token 序列</text>
+<line x1="200" y1="202" x2="248" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="250" y="170" width="210" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="355" y="197" text-anchor="middle" class="nt">Embedding + 位置编码</text>
+<text x="355" y="219" text-anchor="middle" class="ns">Token 向量化 + 顺序信息</text>
+<line x1="460" y1="202" x2="508" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="510" y="146" width="360" height="112" rx="12" fill="#ffffff" stroke="#16324f" stroke-width="2.5"/>
+<text x="690" y="170" text-anchor="middle" class="nt">Transformer Block × N 层</text>
+<rect x="528" y="182" width="158" height="42" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
+<text x="607" y="200" text-anchor="middle" class="ns" font-weight="600" fill="#243447">Multi-Head</text>
+<text x="607" y="216" text-anchor="middle" class="ns" fill="#243447">Self-Attention</text>
+<rect x="694" y="182" width="158" height="42" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
+<text x="773" y="200" text-anchor="middle" class="ns" font-weight="600" fill="#243447">Feed Forward</text>
+<text x="773" y="216" text-anchor="middle" class="ns" fill="#243447">Network</text>
+<text x="690" y="246" text-anchor="middle" class="lb">残差连接 + Layer Normalization</text>
+<line x1="870" y1="202" x2="918" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="920" y="170" width="180" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="1010" y="197" text-anchor="middle" class="nt">输出层</text>
+<text x="1010" y="219" text-anchor="middle" class="ns">下一个 Token 的概率分布</text>
+<text x="50" y="316" class="sec">局部放大：Self-Attention 如何工作</text>
+<rect x="50" y="340" width="130" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="115" y="367" text-anchor="middle" class="nt">输入 X</text>
+<text x="115" y="389" text-anchor="middle" class="ns">各 Token 向量</text>
+<line x1="180" y1="372" x2="228" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="230" y="340" width="230" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="345" y="367" text-anchor="middle" class="nt">线性投影</text>
+<text x="345" y="389" text-anchor="middle" class="ns">生成 Query / Key / Value</text>
+<line x1="460" y1="372" x2="508" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="510" y="340" width="230" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="625" y="367" text-anchor="middle" class="nt">注意力权重</text>
+<text x="625" y="389" text-anchor="middle" class="ns">softmax(Q·Kᵀ / √d)</text>
+<line x1="740" y1="372" x2="788" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="790" y="340" width="170" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="875" y="367" text-anchor="middle" class="nt">加权聚合</text>
+<text x="875" y="389" text-anchor="middle" class="ns">按权重汇总 V 的信息</text>
+<line x1="960" y1="372" x2="1008" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1010" y="340" width="90" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1055" y="377" text-anchor="middle" class="nt">输出</text>
+<rect x="50" y="440" width="1050" height="120" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="474" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="502" class="kp">Self-Attention 是 Transformer 的核心组成机制之一，但 Transformer ≠ Self-Attention——Block 中还包含前馈网络、残差连接与归一化。</text>
+<text x="74" y="530" class="kp">注意力权重刻画 Token 之间的相关程度：权重越高，该 Token 对当前 Token 表示的贡献越大。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. 文本切分为 Token 并向量化</text>
+<text x="1174" y="236" class="kp">2. 位置编码注入词序信息</text>
+<text x="1174" y="264" class="kp">3. 每层 Block：注意力聚合信息，</text>
+<text x="1190" y="288" class="kp">前馈网络变换表示</text>
+<text x="1174" y="316" class="kp">4. 残差连接与归一化稳定深层训练</text>
+<text x="1174" y="344" class="kp">5. 输出层逐层预测下一个 Token</text>
+<text x="1174" y="372" class="kp">（现代模型多为 Decoder-only）</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 理解上下文窗口限制与</text>
+<text x="1190" y="504" class="kp">注意力计算成本的关系</text>
+<text x="1174" y="532" class="kp">• 评估不同模型架构的能力差异</text>
+<text x="1174" y="560" class="kp">• 为 RAG、Context Engineering</text>
+<text x="1190" y="584" class="kp">等后续概念建立认知基础</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• Transformer 通过堆叠多层 Transformer Block 逐层加工上下文，Self-Attention 负责聚合相关信息，前馈网络负责变换表示。</text>
+<text x="64" y="746" class="kp">• Self-Attention 通过 Q / K / V 的加权计算实现"关注相关 Token"，它只是 Block 的组成部分之一，不能代表整个架构。</text>
+<text x="64" y="776" class="kp">• 现代主流大语言模型采用 Decoder-only 自回归架构：从左到右逐 Token 生成，注意力带因果掩码。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
+<text x="800" y="855" text-anchor="middle" class="sm">Transformer 奠定了大语言模型的上下文建模基础，Self-Attention 是它理解相关信息的关键机制</text>
+</g>
+</svg>

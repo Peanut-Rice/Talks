@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Agent 时代的 20 个基本概念：用 20 张原生 SVG 知识图，理解模型基础、知识上下文、Agent 能力执行与治理运营。">
+<title>Agent 时代的 20 个基本概念：一图读懂</title>
+<style>
+/*__INLINE_CSS__*/
+</style>
+</head>
+<body>
+<noscript><div class="ui-noscript">本页使用 JavaScript 进行目录与单图切换。请启用 JavaScript，或直接打开 <code>svg/</code> 目录中的 20 张 SVG 源文件。</div></noscript>
+<header class="ui-topbar">
+  <button class="ui-btn" type="button" onclick="goHome()">← 返回目录</button>
+  <h1>Agent 时代的 20 个基本概念：一图读懂</h1>
+  <span class="ui-progress" id="ui-progress" aria-live="polite">目录</span>
+</header>
+<main class="ui-main" id="ui-main">
+  <div id="ui-home" class="ui-home"></div>
+  <section class="ui-reader" id="ui-reader" aria-label="知识图阅读">
+    <div class="ui-svgbox" id="ui-svgbox"></div>
+    <button class="ui-zoom-exit" type="button" onclick="toggleZoom()" aria-label="退出放大查看">✕ 退出放大</button>
+    <div class="ui-navrow">
+      <button class="ui-btn" type="button" id="ui-prev" onclick="step(-1)">← 上一张</button>
+      <button class="ui-btn" type="button" id="ui-next" onclick="step(1)">下一张 →</button>
+      <button class="ui-btn" type="button" onclick="toggleZoom()">放大 / 缩小 (F)</button>
+      <button class="ui-btn" type="button" onclick="downloadSvg()">下载本张 SVG</button>
+      <span class="ui-title" id="ui-navtitle"></span>
+    </div>
+    <div class="ui-hint">快捷键：← / → 切换 · F 放大 · Esc 退出放大或返回目录</div>
+  </section>
+</main>
+<!--__SVGS__-->
+<script>
+/*__INLINE_JS__*/
+</script>
+</body>
+</html>

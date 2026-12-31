@@ -1,0 +1,44 @@
+/* Agent 时代的 20 个基本概念 —— 展示系统样式（纯静态，无外部依赖） */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #16324f; --sub: #5b6b7f; --line: #dde4ec; --bg: #f7f9fc;
+  --p1: #2f6fb2; --p2: #17968a; --p3: #d97a2e; --p4: #7a5bb5;
+}
+body { font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'WenQuanYi Micro Hei', sans-serif; background: var(--bg); color: var(--ink); }
+body.ui-locked { overflow: hidden; }
+.ui-noscript { padding: 16px 24px; background: #fff7e0; border-bottom: 1px solid #e5cf9a; color: #6b4f13; font-size: 14px; line-height: 1.7; }
+.ui-topbar { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
+.ui-topbar h1 { font-size: 18px; font-weight: 700; }
+.ui-topbar .ui-progress { margin-left: auto; font-size: 13px; color: var(--sub); }
+.ui-btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
+.ui-btn:hover { background: #eef3f9; }
+.ui-btn:disabled { opacity: .4; cursor: default; }
+.ui-main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.ui-theme { margin-bottom: 32px; }
+.ui-theme-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; padding-left: 12px; border-left: 5px solid var(--tc, var(--p1)); }
+.ui-theme-head h2 { font-size: 19px; }
+.ui-theme-head span { font-size: 13px; color: var(--sub); }
+.ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.ui-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; cursor: pointer; transition: box-shadow .15s, transform .15s; border-top: 4px solid var(--tc, var(--p1)); text-decoration: none; color: inherit; font: inherit; }
+.ui-card:hover { box-shadow: 0 4px 16px rgba(22,50,79,.12); transform: translateY(-2px); }
+.ui-card .ui-num { font-size: 13px; font-weight: 700; color: var(--tc, var(--p1)); }
+.ui-card h3 { font-size: 16px; margin: 4px 0 2px; }
+.ui-card .ui-en { font-size: 12px; color: var(--sub); margin-bottom: 8px; }
+.ui-card p { font-size: 13px; color: var(--sub); line-height: 1.5; }
+.ui-reader { display: none; }
+.ui-reader.ui-active { display: block; }
+.ui-svgbox { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.ui-svgbox svg { display: block; width: 100%; height: auto; }
+.ui-reader.ui-zoom .ui-svgbox { position: fixed; inset: 0; z-index: 100; border-radius: 0; display: flex; align-items: center; justify-content: center; }
+.ui-reader.ui-zoom .ui-svgbox svg { width: auto; height: 100vh; max-width: 100vw; }
+.ui-zoom-exit { display: none; }
+.ui-reader.ui-zoom .ui-zoom-exit { display: inline-flex; position: fixed; top: 16px; right: 16px; z-index: 110; align-items: center; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13px; cursor: pointer; box-shadow: 0 2px 12px rgba(22,50,79,.18); }
+.ui-zoom-exit:hover { background: #eef3f9; }
+.ui-navrow { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+.ui-navrow .ui-title { font-size: 14px; color: var(--sub); margin-left: 8px; }
+.ui-hint { margin-top: 10px; font-size: 12px; color: var(--sub); }
+.ui-home.ui-hidden { display: none; }
+.ui-card:focus-visible, .ui-btn:focus-visible, .ui-zoom-exit:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

@@ -1,0 +1,94 @@
+<svg role="img" aria-labelledby="title-14 desc-14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-14">14 Agent 技能 — Agent Skills</title>
+<desc id="desc-14">Agent 时代的 20 个基本概念，第 14 张：Agent 技能。如何将专业知识、操作方法和工具封装为可复用能力。</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<style>
+text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
+.h1{font-size:33px;font-weight:700;fill:#16324f}
+.hcn{font-size:21px;font-weight:600;fill:#d97a2e}
+.dfn{font-size:17px;fill:#5b6b7f}
+.sec{font-size:20px;font-weight:700;fill:#16324f}
+.nt{font-size:16px;fill:#243447;font-weight:600}
+.ns{font-size:13px;fill:#5b6b7f}
+.lb{font-size:13px;fill:#64748b}
+.kp{font-size:15.5px;fill:#243447}
+.sm{font-size:17px;font-weight:600;fill:#ffffff}
+.tree{font-size:15px;fill:#243447;font-family:'Courier New',monospace}
+</style>
+</defs>
+<rect width="1600" height="900" fill="#f7f9fc"/>
+<rect width="1600" height="10" fill="#d97a2e"/>
+<g id="header">
+<rect x="40" y="34" width="72" height="72" rx="14" fill="#d97a2e"/>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">14</text>
+<text x="132" y="66" class="h1">Agent Skills</text>
+<text x="132" y="98"><tspan class="hcn">Agent 技能</tspan><tspan class="dfn" dx="14">如何将专业知识、操作方法和工具封装为可复用能力</tspan></text>
+</g>
+<line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
+<g id="diagram">
+<text x="50" y="170" class="sec">Skill 的典型目录结构（示意，以实际框架规范为准）</text>
+<rect x="50" y="186" width="470" height="240" rx="12" fill="#16324f"/>
+<text x="74" y="222" class="tree" fill="#aee7df">my-skill/</text>
+<text x="74" y="250" class="tree" fill="#ffffff">├── SKILL.md        # 用途/触发条件/使用方法</text>
+<text x="74" y="278" class="tree" fill="#ffffff">├── scripts/        # 可执行脚本</text>
+<text x="74" y="306" class="tree" fill="#ffffff">├── references/     # 专业知识与参考资料</text>
+<text x="74" y="334" class="tree" fill="#ffffff">└── assets/         # 模板及其他资源</text>
+<text x="74" y="374" class="tree" fill="#8fa3bd">Progressive Disclosure：按需逐层加载，避免上下文膨胀</text>
+<text x="560" y="170" class="sec">Skill 生命周期</text>
+<rect x="560" y="186" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="680" y="218" text-anchor="middle" class="nt">1. 发现技能 Skill Discovery</text>
+<line x1="680" y1="238" x2="680" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="560" y="266" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="680" y="298" text-anchor="middle" class="nt">2. 判断是否适用当前任务</text>
+<line x1="680" y1="318" x2="680" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="560" y="346" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="680" y="378" text-anchor="middle" class="nt">3. 加载 SKILL.md 说明</text>
+<line x1="680" y1="398" x2="680" y2="422" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="830" y="186" width="270" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="965" y="218" text-anchor="middle" class="nt">4. 按需读取 references/assets</text>
+<line x1="965" y1="238" x2="965" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="830" y="266" width="270" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="965" y="298" text-anchor="middle" class="nt">5. 执行步骤（含 scripts）</text>
+<line x1="965" y1="318" x2="965" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="830" y="346" width="270" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="965" y="378" text-anchor="middle" class="nt">6. 输出结果，技能可复用</text>
+<line x1="800" y1="372" x2="826" y2="372" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<rect x="50" y="436" width="1050" height="108" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="74" y="468" class="sec">Skill ≠ Tool ≠ Agent</text>
+<text x="74" y="498" class="kp">• Tool 提供具体操作接口（一次函数调用）；</text>
+<text x="74" y="526" class="kp">• Skill 组织完成某类任务所需的知识、指令和资源（一套做事方法）；Agent 是执行主体。</text>
+<rect x="50" y="560" width="1050" height="86" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="592" class="nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="620" class="kp">不同 Agent 框架的 Skill 规范可能不同，应以实际实现为准；不把某一种目录结构视为所有平台的统一标准。</text>
+</g>
+<g id="mechanism">
+<rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="176" class="sec">工作机制</text>
+<text x="1174" y="208" class="kp">1. SKILL.md 描述触发条件</text>
+<text x="1174" y="236" class="kp">2. Agent 按描述匹配任务</text>
+<text x="1174" y="264" class="kp">3. 先读说明，再按需取资源</text>
+<text x="1174" y="292" class="kp">4. 渐进式披露控制上下文成本</text>
+<text x="1174" y="320" class="kp">5. 脚本与模板保证执行一致性</text>
+<text x="1174" y="348" class="kp">6. 技能沉淀实现能力复用</text>
+</g>
+<g id="application">
+<rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="1174" y="448" class="sec">应用场景</text>
+<text x="1174" y="480" class="kp">• 企业标准作业流程（SOP）封装</text>
+<text x="1174" y="508" class="kp">• 专业领域知识包（审计/合规）</text>
+<text x="1174" y="536" class="kp">• 报告与文档生成模板库</text>
+<text x="1174" y="564" class="kp">• 团队经验资产化与共享</text>
+</g>
+<g id="keypoints">
+<rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="64" y="686" class="sec">关键认知</text>
+<text x="64" y="716" class="kp">• Skill 是"可复用的做事方法"：说明 + 脚本 + 知识 + 资源的打包，让专业能力脱离个人经验。</text>
+<text x="64" y="746" class="kp">• Progressive Disclosure 是核心设计：先读简短说明，需要时才加载细节，控制上下文成本。</text>
+<text x="64" y="776" class="kp">• Skill 与 MCP 互补：MCP 标准化连接外部能力，Skill 组织完成任务的知识与方法。</text>
+</g>
+<g id="summary">
+<rect x="40" y="822" width="1520" height="52" rx="12" fill="#d97a2e"/>
+<text x="800" y="855" text-anchor="middle" class="sm">Skill 让 Agent 的能力可以像文档一样被编写、评审和复用——组织智慧的资产化载体</text>
+</g>
+</svg>

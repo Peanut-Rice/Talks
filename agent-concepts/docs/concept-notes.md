@@ -5,25 +5,25 @@
 
 ## 第一部分：模型基础与运行机制
 
-### 01 Transformer 与自注意力
-现代大语言模型的基本架构。文本切分为 Token 并向量化后，加入位置编码，经多层 Transformer Block 逐层加工。每个 Block 包含 Multi-Head Self-Attention（聚合相关信息）与 Feed Forward Network（变换表示），辅以残差连接和 Layer Normalization 稳定深层训练。Self-Attention 通过 Q/K/V 线性投影与 softmax(QKᵀ/√d) 计算注意力权重，对 Value 加权聚合。
-**边界**：Self-Attention 是核心机制之一，但 Transformer ≠ Self-Attention；现代模型多为 Decoder-only 自回归架构。
-
-### 02 Tokenization
+### 01 Tokenization
 模型将人类语言转换为数字序列的机制。Tokenizer 按词表把文本切分为 Token（常见子词切分如 BPE），每个 Token 映射为词表中的数字索引（Token ID），模型在 ID 序列上计算，输出再解码回文本。
 **边界**：Token ≠ 字 ≠ 词；一个汉字不一定对应一个 Token，英文单词也可能被拆分。Token 数量决定上下文窗口占用与 API 成本。
 
-### 03 Embeddings
+### 02 Embeddings
 把文本等信息映射为高维数值向量的表示方式。语义相近的文本在向量空间中方向相近，常用余弦相似度度量相关性，支撑向量检索、聚类与语义匹配。
 **边界**：Embedding 是表示层能力，不等于 RAG，也不等于完整语义理解；二维示意空间不代表真实维度。
 
-### 04 模型推理与部署
-Inference 是计算过程：Prefill 并行处理输入 Prompt，KV Cache 缓存中间结果，Decode 逐 Token 自回归生成。Serving 是工程体系：API 服务、推理引擎、并发调度、GPU 资源管理。量化（FP16→INT8→INT4）以可能的精度损失换取显存与成本下降。扩展：Model Routing 按任务选择模型。
-**边界**：Inference ≠ Serving，两者相关但不等同。
+### 03 Transformer 与自注意力
+现代大语言模型的基本架构。文本切分为 Token 并向量化后，加入位置编码，经多层 Transformer Block 逐层加工。每个 Block 包含 Multi-Head Self-Attention（聚合相关信息）与 Feed Forward Network（变换表示），辅以残差连接和 Layer Normalization 稳定深层训练。Self-Attention 通过 Q/K/V 线性投影与 softmax(QKᵀ/√d) 计算注意力权重，对 Value 加权聚合。
+**边界**：Self-Attention 是核心机制之一，但 Transformer ≠ Self-Attention；现代模型多为 Decoder-only 自回归架构。
 
-### 05 预训练与微调
+### 04 预训练与微调
 预训练通过自监督的 Next Token Prediction 从大规模数据形成通用能力，沉淀在参数中；微调（SFT、指令微调、偏好对齐）改变参数以适配特定任务与行为。三种能力增强方式正交：Fine-tuning 改参数、RAG 提供外部知识、Prompt/Context Engineering 组织输入。
 **边界**：知识时效性强的场景优先 RAG 而非微调；三者可组合使用。
+
+### 05 模型推理与部署
+Inference 是计算过程：Prefill 并行处理输入 Prompt，KV Cache 缓存中间结果，Decode 逐 Token 自回归生成。Serving 是工程体系：API 服务、推理引擎、并发调度、GPU 资源管理。量化（FP16→INT8→INT4）以可能的精度损失换取显存与成本下降。扩展：Model Routing 按任务选择模型。
+**边界**：Inference ≠ Serving，两者相关但不等同。
 
 ## 第二部分：知识与上下文工程
 
@@ -57,13 +57,13 @@ Agent 在多轮任务和长期交互中保留有价值信息的机制，包含�
 标准化连接模型应用与外部能力的协议。架构：Host（模型应用）内含用户界面/Agent Runtime 与 MCP Client；Client 与 MCP Server 通过 JSON-RPC（Transport 如 stdio/HTTP）通信；Server 暴露 Tools（可执行）、Resources（可读取）、Prompts（模板）三类能力；交互从初始化、能力协商开始。
 **边界**：MCP 是协议，不是 Agent 框架也不是工具本身；Tool Calling 是调用机制，MCP 是连接标准。具体能力与消息结构以当前正式规范为准。
 
-### 13 Agent Orchestration
-Agent 理解目标、规划任务并组织执行的机制：任务拆解 → 执行计划 → 循环（执行 → 观察 → 验证）→ 未完成则反思调整 → 完成交付。执行组织模式：Sequential、Parallel、Conditional、Delegation；Multi-Agent 是扩展模式。扩展概念：Agent Runtime/Harness、Workflow Engineering、Planning、Reflection。Agent Runtime 是执行底座，Orchestration 是任务组织方式。
-**边界**：Orchestration 负责组织执行过程；Durable Execution 负责跨时间、跨中断的可靠性。
-
-### 14 Agent Skills
+### 13 Agent Skills
 将专业知识、操作方法和工具封装为可复用能力。典型结构：SKILL.md（用途/触发条件/使用方法）+ scripts（可执行脚本）+ references（知识资料）+ assets（模板资源）。生命周期：发现 → 判断适用 → 加载说明 → 按需读取资源 → 执行 → 输出。Progressive Disclosure 控制上下文成本。
 **边界**：Skill ≠ Tool ≠ Agent；Tool 提供操作接口，Skill 组织做事方法；目录结构以实际框架规范为准。
+
+### 14 Agent Orchestration
+Agent 理解目标、规划任务并组织执行的机制：任务拆解 → 执行计划 → 循环（执行 → 观察 → 验证）→ 未完成则反思调整 → 完成交付。执行组织模式：Sequential、Parallel、Conditional、Delegation；Multi-Agent 是扩展模式。扩展概念：Agent Runtime/Harness、Workflow Engineering、Planning、Reflection。Agent Runtime 是执行底座，Orchestration 是任务组织方式。
+**边界**：Orchestration 负责组织执行过程；Durable Execution 负责跨时间、跨中断的可靠性。
 
 ### 15 Durable Execution & State Management
 让长时间任务可中断、可恢复、可追溯的机制：状态持久化、Checkpoint（关键步骤保存可恢复状态）、Resume（中断后继续）、Retry（临时故障重试）、Timeout（等待与重试的时限）、Idempotency（防重复副作用）、Compensation（补偿修正）、Event History。
@@ -71,25 +71,25 @@ Agent 理解目标、规划任务并组织执行的机制：任务拆解 → 执
 
 ## 第四部分：Agent 治理与运营
 
-### 16 Agent Evaluations
-判断 Agent 是否真正完成任务的评估体系：测试任务集 → 执行 → 采集轨迹 → 指标（目标完成、工具选择、参数正确、步骤合理、输出达标、无不当操作）→ 分析定位 → 优化迭代 → 回归测试。自动指标与人工评估结合。
-**边界**：Model Evaluation 关注模型能力，Agent Evaluation 关注完整任务执行表现；模型分数高 ≠ 任务完成率高。
-
-### 17 AI Observability
-理解、追踪 Agent 实际运行过程的能力。Trace 为完整执行链路，Span 为链路环节；三支柱：Traces（链路与调用关系）、Logs（事件与错误）、Metrics（延迟、吞吐、Token、成本、成功率）。
-**边界**：目的是理解过程、定位故障、持续改进，不是监控大屏；与 Evaluations 的区别：看线上真实运行 vs 看测试集表现。
-
-### 18 AI Security
-防范恶意输入、数据泄露与不可信内容影响。威胁：Prompt Injection（含间接注入）、Jailbreak、数据泄露、敏感信息暴露、供应链风险。防御（纵深）：输入与外部内容隔离、不可信内容标记、指令优先级管理、敏感信息过滤、工具调用检查、输出安全校验。
-**边界**：注入防御不能仅靠提示词声明，需权限隔离、工具限制与执行环境控制配合；身份授权与沙箱由第 19 张承担。
-
-### 19 Agent Identity, Permissions & Sandbox
+### 16 Agent Identity, Permissions & Sandbox
 Agent 的身份、授权与执行隔离。链路：用户身份 → Agent 身份（独立身份/Service Account）→ 权限校验（Authentication/Authorization，RBAC/ABAC）→ 工具/API → 业务资源。原则：最小权限、权限范围收敛、凭证管理。沙箱隔离执行环境（文件/脚本/网络/外部工具）。
 **边界**：Agent 不能天然继承用户全部权限；沙箱不是权限体系的替代品，身份授权与执行隔离共同发挥作用。
 
-### 20 Human-in-the-Loop & Approval
+### 17 AI Security
+防范恶意输入、数据泄露与不可信内容影响。威胁：Prompt Injection（含间接注入）、Jailbreak、数据泄露、敏感信息暴露、供应链风险。防御（纵深）：输入与外部内容隔离、不可信内容标记、指令优先级管理、敏感信息过滤、工具调用检查、输出安全校验。
+**边界**：注入防御不能仅靠提示词声明，需权限隔离、工具限制与执行环境控制配合；身份授权与沙箱由第 16 张承担。
+
+### 18 Human-in-the-Loop & Approval
 在关键环节引入人工判断与审批。按风险分流：低风险自动执行 + 结果检查；高风险生成方案 → 提交审批（任务暂停）→ 人工决策（Approve/Reject/Modify/Escalate/Timeout）→ 执行 → 审计记录。
 **边界**：HITL 是广义人机协同机制，Approval 是其中一种控制方式；人工审批不能替代身份权限、安全校验和执行审计。
+
+### 19 Agent Evaluations
+判断 Agent 是否真正完成任务的评估体系：测试任务集 → 执行 → 采集轨迹 → 指标（目标完成、工具选择、参数正确、步骤合理、输出达标、无不当操作）→ 分析定位 → 优化迭代 → 回归测试。自动指标与人工评估结合。
+**边界**：Model Evaluation 关注模型能力，Agent Evaluation 关注完整任务执行表现；模型分数高 ≠ 任务完成率高。
+
+### 20 AI Observability
+理解、追踪 Agent 实际运行过程的能力。Trace 为完整执行链路，Span 为链路环节；三支柱：Traces（链路与调用关系）、Logs（事件与错误）、Metrics（延迟、吞吐、Token、成本、成功率）。
+**边界**：目的是理解过程、定位故障、持续改进，不是监控大屏；与 Evaluations 的区别：看线上真实运行 vs 看测试集表现。
 
 ## 参考口径
 

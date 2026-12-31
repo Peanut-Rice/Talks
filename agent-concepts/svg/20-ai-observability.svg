@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-17 desc-17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-17">17 AI 可观测性 — AI Observability</title>
-<desc id="desc-17">Agent 时代的 20 个基本概念，第 17 张：AI 可观测性。如何观察和分析 Agent 的实际运行过程。</desc>
+<svg role="img" aria-labelledby="title-20 desc-20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-20">20 AI 可观测性 — AI Observability</title>
+<desc id="desc-20">Agent 时代的 20 个基本概念，第 20 张：AI 可观测性。如何观察和分析 Agent 的实际运行过程。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#7a5bb5"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">17</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">20</text>
 <text x="132" y="66" class="h1">AI Observability</text>
 <text x="132" y="98"><tspan class="hcn">AI 可观测性</tspan><tspan class="dfn" dx="14">如何观察和分析 Agent 的实际运行过程</tspan></text>
 </g>
@@ -63,7 +63,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <text x="74" y="554" class="nt" fill="#8a6d1a">要点</text>
 <text x="74" y="582" class="kp">Observability 的目的是理解运行过程、定位故障和持续改进，而不是简单展示一个监控大屏。</text>
 <text x="74" y="610" class="kp">Agent 链路长、不确定性高：没有 Trace 级观测，"它为什么这么做"将永远无法回答。</text>
-<text x="74" y="636" class="lb">与评估（图16）的区别：Observability 看线上真实运行，Evaluations 看测试集上的任务表现。</text>
+<text x="74" y="636" class="lb">与评估（图19）的区别：Observability 看线上真实运行，Evaluations 看测试集上的任务表现。</text>
 </g>
 <g id="mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>

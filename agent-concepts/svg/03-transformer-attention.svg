@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-01 desc-01" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-01">01 Transformer 与自注意力 — Transformer &amp; Self-Attention</title>
-<desc id="desc-01">Agent 时代的 20 个基本概念，第 01 张：Transformer 与自注意力。大语言模型的基本架构：通过自注意力机制理解上下文中的信息。</desc>
+<svg role="img" aria-labelledby="title-03 desc-03" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-03">03 Transformer 与自注意力 — Transformer &amp; Self-Attention</title>
+<desc id="desc-03">Agent 时代的 20 个基本概念，第 03 张：Transformer 与自注意力。大语言模型的基本架构：通过自注意力机制理解上下文中的信息。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#2f6fb2"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">01</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">03</text>
 <text x="132" y="66" class="h1">Transformer &amp; Self-Attention</text>
 <text x="132" y="98"><tspan class="hcn">Transformer 与自注意力</tspan><tspan class="dfn" dx="14">大语言模型的基本架构：通过自注意力机制理解上下文中的信息</tspan></text>
 </g>

@@ -15,7 +15,7 @@ body.ui-locked { overflow: hidden; }
 .ui-btn:disabled { opacity: .4; cursor: default; }
 .ui-main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .ui-theme { margin-bottom: 32px; }
-.ui-theme-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; padding-left: 12px; border-left: 5px solid var(--tc, var(--p1)); }
+.ui-theme-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 14px; padding-left: 12px; border-left: 5px solid var(--tc, var(--p1)); }
 .ui-theme-head h2 { font-size: 19px; }
 .ui-theme-head span { font-size: 13px; color: var(--sub); }
 .ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }

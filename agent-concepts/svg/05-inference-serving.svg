@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-04 desc-04" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-04">04 模型推理与部署 — Inference &amp; Serving</title>
-<desc id="desc-04">Agent 时代的 20 个基本概念，第 04 张：模型推理与部署。模型如何从输入生成输出，并作为服务稳定运行。</desc>
+<svg role="img" aria-labelledby="title-05 desc-05" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-05">05 模型推理与部署 — Inference &amp; Serving</title>
+<desc id="desc-05">Agent 时代的 20 个基本概念，第 05 张：模型推理与部署。模型如何从输入生成输出，并作为服务稳定运行。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#2f6fb2"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">04</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">05</text>
 <text x="132" y="66" class="h1">Inference &amp; Serving</text>
 <text x="132" y="98"><tspan class="hcn">模型推理与部署</tspan><tspan class="dfn" dx="14">模型如何从输入生成输出，并作为服务稳定运行</tspan></text>
 </g>

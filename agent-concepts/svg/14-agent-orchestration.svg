@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-13 desc-13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-13">13 Agent 编排 — Agent Orchestration</title>
-<desc id="desc-13">Agent 时代的 20 个基本概念，第 13 张：Agent 编排。Agent 如何理解目标、规划任务并组织多个步骤的执行。</desc>
+<svg role="img" aria-labelledby="title-14 desc-14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-14">14 Agent 编排 — Agent Orchestration</title>
+<desc id="desc-14">Agent 时代的 20 个基本概念，第 14 张：Agent 编排。Agent 如何理解目标、规划任务并组织多个步骤的执行。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#d97a2e"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#d97a2e"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">13</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">14</text>
 <text x="132" y="66" class="h1">Agent Orchestration</text>
 <text x="132" y="98"><tspan class="hcn">Agent 编排</tspan><tspan class="dfn" dx="14">Agent 如何理解目标、规划任务并组织多个步骤的执行</tspan></text>
 </g>

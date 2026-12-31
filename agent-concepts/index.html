@@ -23,7 +23,7 @@ body.ui-locked { overflow: hidden; }
 .ui-btn:disabled { opacity: .4; cursor: default; }
 .ui-main { max-width: 1200px; margin: 0 auto; padding: 24px; }
 .ui-theme { margin-bottom: 32px; }
-.ui-theme-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; padding-left: 12px; border-left: 5px solid var(--tc, var(--p1)); }
+.ui-theme-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 14px; padding-left: 12px; border-left: 5px solid var(--tc, var(--p1)); }
 .ui-theme-head h2 { font-size: 19px; }
 .ui-theme-head span { font-size: 13px; color: var(--sub); }
 .ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
@@ -75,8 +75,8 @@ body.ui-locked { overflow: hidden; }
   </section>
 </main>
 <template class="svg-template" id="svg-01"><svg role="img" aria-labelledby="c01-title-01 c01-desc-01" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c01-title-01">01 Transformer 与自注意力 — Transformer &amp; Self-Attention</title>
-<desc id="c01-desc-01">Agent 时代的 20 个基本概念，第 01 张：Transformer 与自注意力。大语言模型的基本架构：通过自注意力机制理解上下文中的信息。</desc>
+<title id="c01-title-01">01 Token 化 — Tokenization</title>
+<desc id="c01-desc-01">Agent 时代的 20 个基本概念，第 01 张：Token 化。模型如何将人类语言转换为数字序列，Token 是处理文本的基本单位。</desc>
 <defs>
 <marker id="c01-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -90,6 +90,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 .c01-lb{font-size:13px;fill:#64748b}
 .c01-kp{font-size:15.5px;fill:#243447}
 .c01-sm{font-size:17px;font-weight:600;fill:#ffffff}
+.c01-tok{font-size:15px;fill:#243447;font-weight:600}
 </style>
 </defs>
 <rect width="1600" height="900" fill="#f7f9fc"/>
@@ -97,92 +98,86 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c01-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">01</text>
-<text x="132" y="66" class="c01-h1">Transformer &amp; Self-Attention</text>
-<text x="132" y="98"><tspan class="c01-hcn">Transformer 与自注意力</tspan><tspan class="c01-dfn" dx="14">大语言模型的基本架构：通过自注意力机制理解上下文中的信息</tspan></text>
+<text x="132" y="66" class="c01-h1">Tokenization</text>
+<text x="132" y="98"><tspan class="c01-hcn">Token 化</tspan><tspan class="c01-dfn" dx="14">模型如何将人类语言转换为数字序列：Token 是模型处理文本的基本单位</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c01-diagram">
-<rect x="50" y="170" width="150" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="125" y="197" text-anchor="middle" class="c01-nt">输入 Token</text>
-<text x="125" y="219" text-anchor="middle" class="c01-ns">文本 → Token 序列</text>
-<line x1="200" y1="202" x2="248" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="250" y="170" width="210" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="355" y="197" text-anchor="middle" class="c01-nt">Embedding + 位置编码</text>
-<text x="355" y="219" text-anchor="middle" class="c01-ns">Token 向量化 + 顺序信息</text>
-<line x1="460" y1="202" x2="508" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="510" y="146" width="360" height="112" rx="12" fill="#ffffff" stroke="#16324f" stroke-width="2.5"/>
-<text x="690" y="170" text-anchor="middle" class="c01-nt">Transformer Block × N 层</text>
-<rect x="528" y="182" width="158" height="42" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
-<text x="607" y="200" text-anchor="middle" class="c01-ns" font-weight="600" fill="#243447">Multi-Head</text>
-<text x="607" y="216" text-anchor="middle" class="c01-ns" fill="#243447">Self-Attention</text>
-<rect x="694" y="182" width="158" height="42" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
-<text x="773" y="200" text-anchor="middle" class="c01-ns" font-weight="600" fill="#243447">Feed Forward</text>
-<text x="773" y="216" text-anchor="middle" class="c01-ns" fill="#243447">Network</text>
-<text x="690" y="246" text-anchor="middle" class="c01-lb">残差连接 + Layer Normalization</text>
-<line x1="870" y1="202" x2="918" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="920" y="170" width="180" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="1010" y="197" text-anchor="middle" class="c01-nt">输出层</text>
-<text x="1010" y="219" text-anchor="middle" class="c01-ns">下一个 Token 的概率分布</text>
-<text x="50" y="316" class="c01-sec">局部放大：Self-Attention 如何工作</text>
-<rect x="50" y="340" width="130" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="115" y="367" text-anchor="middle" class="c01-nt">输入 X</text>
-<text x="115" y="389" text-anchor="middle" class="c01-ns">各 Token 向量</text>
-<line x1="180" y1="372" x2="228" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="230" y="340" width="230" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="345" y="367" text-anchor="middle" class="c01-nt">线性投影</text>
-<text x="345" y="389" text-anchor="middle" class="c01-ns">生成 Query / Key / Value</text>
-<line x1="460" y1="372" x2="508" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="510" y="340" width="230" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="625" y="367" text-anchor="middle" class="c01-nt">注意力权重</text>
-<text x="625" y="389" text-anchor="middle" class="c01-ns">softmax(Q·Kᵀ / √d)</text>
-<line x1="740" y1="372" x2="788" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="790" y="340" width="170" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="875" y="367" text-anchor="middle" class="c01-nt">加权聚合</text>
-<text x="875" y="389" text-anchor="middle" class="c01-ns">按权重汇总 V 的信息</text>
-<line x1="960" y1="372" x2="1008" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
-<rect x="1010" y="340" width="90" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1055" y="377" text-anchor="middle" class="c01-nt">输出</text>
-<rect x="50" y="440" width="1050" height="120" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="474" class="c01-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="502" class="c01-kp">Self-Attention 是 Transformer 的核心组成机制之一，但 Transformer ≠ Self-Attention——Block 中还包含前馈网络、残差连接与归一化。</text>
-<text x="74" y="530" class="c01-kp">注意力权重刻画 Token 之间的相关程度：权重越高，该 Token 对当前 Token 表示的贡献越大。</text>
+<text x="50" y="170" class="c01-sec">中文示例（Token 与 ID 为示意）</text>
+<rect x="50" y="186" width="220" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="160" y="220" text-anchor="middle" class="c01-nt" font-size="18">今天天气很好。</text>
+<line x1="270" y1="214" x2="316" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
+<text x="293" y="200" text-anchor="middle" class="c01-lb">切分</text>
+<rect x="320" y="186" width="86" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="363" y="220" text-anchor="middle" class="c01-tok">今天</text>
+<rect x="416" y="186" width="86" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="459" y="220" text-anchor="middle" class="c01-tok">天气</text>
+<rect x="512" y="186" width="70" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="547" y="220" text-anchor="middle" class="c01-tok">很</text>
+<rect x="592" y="186" width="70" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="627" y="220" text-anchor="middle" class="c01-tok">好</text>
+<rect x="672" y="186" width="56" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="700" y="220" text-anchor="middle" class="c01-tok">。</text>
+<line x1="740" y1="214" x2="786" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
+<text x="763" y="200" text-anchor="middle" class="c01-lb">映射</text>
+<rect x="790" y="186" width="86" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="833" y="220" text-anchor="middle" class="c01-ns">3727</text>
+<rect x="886" y="186" width="86" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="929" y="220" text-anchor="middle" class="c01-ns">21334</text>
+<rect x="982" y="186" width="70" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="1017" y="220" text-anchor="middle" class="c01-ns">862</text>
+<rect x="1062" y="186" width="70" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="1097" y="220" text-anchor="middle" class="c01-ns">656</text>
+<text x="50" y="278" class="c01-lb">Token ID = 词表中的数字索引，模型真正处理的是 ID 序列</text>
+<text x="50" y="336" class="c01-sec">英文示例：一个单词也可能被拆分为多个 Token</text>
+<rect x="50" y="352" width="240" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="170" y="386" text-anchor="middle" class="c01-nt" font-size="18">unbelievable</text>
+<line x1="290" y1="380" x2="336" y2="380" stroke="#64748b" stroke-width="2" marker-end="url(#c01-ar)"/>
+<rect x="340" y="352" width="80" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="380" y="386" text-anchor="middle" class="c01-tok">un</text>
+<rect x="430" y="352" width="96" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="478" y="386" text-anchor="middle" class="c01-tok">belie</text>
+<rect x="536" y="352" width="80" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="576" y="386" text-anchor="middle" class="c01-tok">able</text>
+<text x="650" y="386" class="c01-lb">常见子词切分（如 BPE）：高频组合保留，低频词拆碎</text>
+<rect x="50" y="440" width="1050" height="130" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="474" class="c01-nt" fill="#8a6d1a">对比要点</text>
+<text x="74" y="502" class="c01-kp">• 一个汉字不一定对应一个 Token：常见双字词往往合并为一个 Token，生僻字可能被拆成多个字节。</text>
+<text x="74" y="530" class="c01-kp">• 中文文本的 Token 数通常多于按字数估算的值，直接影响上下文窗口占用与 API 计费。</text>
 </g>
 <g id="c01-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c01-sec">工作机制</text>
-<text x="1174" y="208" class="c01-kp">1. 文本切分为 Token 并向量化</text>
-<text x="1174" y="236" class="c01-kp">2. 位置编码注入词序信息</text>
-<text x="1174" y="264" class="c01-kp">3. 每层 Block：注意力聚合信息，</text>
-<text x="1190" y="288" class="c01-kp">前馈网络变换表示</text>
-<text x="1174" y="316" class="c01-kp">4. 残差连接与归一化稳定深层训练</text>
-<text x="1174" y="344" class="c01-kp">5. 输出层逐层预测下一个 Token</text>
-<text x="1174" y="372" class="c01-kp">（现代模型多为 Decoder-only）</text>
+<text x="1174" y="208" class="c01-kp">1. Tokenizer 按词表切分原始文本</text>
+<text x="1174" y="236" class="c01-kp">2. 每个 Token 映射为词表 ID</text>
+<text x="1174" y="264" class="c01-kp">3. ID 序列送入模型处理</text>
+<text x="1174" y="292" class="c01-kp">4. 输出 ID 再解码回文本</text>
+<text x="1174" y="320" class="c01-kp">5. 词表大小与切分策略由</text>
+<text x="1190" y="344" class="c01-kp">具体模型决定</text>
 </g>
 <g id="c01-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c01-sec">应用场景</text>
-<text x="1174" y="480" class="c01-kp">• 理解上下文窗口限制与</text>
-<text x="1190" y="504" class="c01-kp">注意力计算成本的关系</text>
-<text x="1174" y="532" class="c01-kp">• 评估不同模型架构的能力差异</text>
-<text x="1174" y="560" class="c01-kp">• 为 RAG、Context Engineering</text>
-<text x="1190" y="584" class="c01-kp">等后续概念建立认知基础</text>
+<text x="1174" y="480" class="c01-kp">• 估算 Token 预算与上下文限制</text>
+<text x="1174" y="508" class="c01-kp">• 理解 API 按 Token 计费的成本</text>
+<text x="1174" y="536" class="c01-kp">• 中英文混合场景的容量规划</text>
+<text x="1174" y="564" class="c01-kp">• 长文档压缩与截断策略设计</text>
 </g>
 <g id="c01-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c01-sec">关键认知</text>
-<text x="64" y="716" class="c01-kp">• Transformer 通过堆叠多层 Transformer Block 逐层加工上下文，Self-Attention 负责聚合相关信息，前馈网络负责变换表示。</text>
-<text x="64" y="746" class="c01-kp">• Self-Attention 通过 Q / K / V 的加权计算实现"关注相关 Token"，它只是 Block 的组成部分之一，不能代表整个架构。</text>
-<text x="64" y="776" class="c01-kp">• 现代主流大语言模型采用 Decoder-only 自回归架构：从左到右逐 Token 生成，注意力带因果掩码。</text>
+<text x="64" y="716" class="c01-kp">• Token 是模型处理文本的基本单位，不等于字、不等于词；切分由 Tokenizer 和词表决定。</text>
+<text x="64" y="746" class="c01-kp">• Token ID 是词表中的数字索引，模型在 ID 序列上进行计算，输出后再解码回人类语言。</text>
+<text x="64" y="776" class="c01-kp">• Token 数量直接决定上下文窗口占用和推理成本，是 Prompt 设计与成本核算的基础度量。</text>
 </g>
 <g id="c01-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
-<text x="800" y="855" text-anchor="middle" class="c01-sm">Transformer 奠定了大语言模型的上下文建模基础，Self-Attention 是它理解相关信息的关键机制</text>
+<text x="800" y="855" text-anchor="middle" class="c01-sm">Tokenization 是人类语言与模型数字世界之间的翻译层，也是理解上下文成本的第一步</text>
 </g>
-</svg>
-</template>
+</svg></template>
 <template class="svg-template" id="svg-02"><svg role="img" aria-labelledby="c02-title-02 c02-desc-02" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c02-title-02">02 Token 化 — Tokenization</title>
-<desc id="c02-desc-02">Agent 时代的 20 个基本概念，第 02 张：Token 化。模型如何将人类语言转换为数字序列，Token 是处理文本的基本单位。</desc>
+<title id="c02-title-02">02 向量嵌入 — Embeddings</title>
+<desc id="c02-desc-02">Agent 时代的 20 个基本概念，第 02 张：向量嵌入。信息如何转换为向量表示：语义相近的内容在向量空间中彼此接近。</desc>
 <defs>
 <marker id="c02-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -196,7 +191,6 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 .c02-lb{font-size:13px;fill:#64748b}
 .c02-kp{font-size:15.5px;fill:#243447}
 .c02-sm{font-size:17px;font-weight:600;fill:#ffffff}
-.c02-tok{font-size:15px;fill:#243447;font-weight:600}
 </style>
 </defs>
 <rect width="1600" height="900" fill="#f7f9fc"/>
@@ -204,86 +198,78 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c02-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">02</text>
-<text x="132" y="66" class="c02-h1">Tokenization</text>
-<text x="132" y="98"><tspan class="c02-hcn">Token 化</tspan><tspan class="c02-dfn" dx="14">模型如何将人类语言转换为数字序列：Token 是模型处理文本的基本单位</tspan></text>
+<text x="132" y="66" class="c02-h1">Embeddings</text>
+<text x="132" y="98"><tspan class="c02-hcn">向量嵌入</tspan><tspan class="c02-dfn" dx="14">模型如何将文本和其他信息表示为向量：语义相近的内容在向量空间中彼此接近</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c02-diagram">
-<text x="50" y="170" class="c02-sec">中文示例（Token 与 ID 为示意）</text>
-<rect x="50" y="186" width="220" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="160" y="220" text-anchor="middle" class="c02-nt" font-size="18">今天天气很好。</text>
-<line x1="270" y1="214" x2="316" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#c02-ar)"/>
-<text x="293" y="200" text-anchor="middle" class="c02-lb">切分</text>
-<rect x="320" y="186" width="86" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="363" y="220" text-anchor="middle" class="c02-tok">今天</text>
-<rect x="416" y="186" width="86" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="459" y="220" text-anchor="middle" class="c02-tok">天气</text>
-<rect x="512" y="186" width="70" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="547" y="220" text-anchor="middle" class="c02-tok">很</text>
-<rect x="592" y="186" width="70" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="627" y="220" text-anchor="middle" class="c02-tok">好</text>
-<rect x="672" y="186" width="56" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="700" y="220" text-anchor="middle" class="c02-tok">。</text>
-<line x1="740" y1="214" x2="786" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#c02-ar)"/>
-<text x="763" y="200" text-anchor="middle" class="c02-lb">映射</text>
-<rect x="790" y="186" width="86" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="833" y="220" text-anchor="middle" class="c02-ns">3727</text>
-<rect x="886" y="186" width="86" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="929" y="220" text-anchor="middle" class="c02-ns">21334</text>
-<rect x="982" y="186" width="70" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="1017" y="220" text-anchor="middle" class="c02-ns">862</text>
-<rect x="1062" y="186" width="70" height="56" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="1097" y="220" text-anchor="middle" class="c02-ns">656</text>
-<text x="50" y="278" class="c02-lb">Token ID = 词表中的数字索引，模型真正处理的是 ID 序列</text>
-<text x="50" y="336" class="c02-sec">英文示例：一个单词也可能被拆分为多个 Token</text>
-<rect x="50" y="352" width="240" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="170" y="386" text-anchor="middle" class="c02-nt" font-size="18">unbelievable</text>
-<line x1="290" y1="380" x2="336" y2="380" stroke="#64748b" stroke-width="2" marker-end="url(#c02-ar)"/>
-<rect x="340" y="352" width="80" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="380" y="386" text-anchor="middle" class="c02-tok">un</text>
-<rect x="430" y="352" width="96" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="478" y="386" text-anchor="middle" class="c02-tok">belie</text>
-<rect x="536" y="352" width="80" height="56" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="576" y="386" text-anchor="middle" class="c02-tok">able</text>
-<text x="650" y="386" class="c02-lb">常见子词切分（如 BPE）：高频组合保留，低频词拆碎</text>
-<rect x="50" y="440" width="1050" height="130" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="474" class="c02-nt" fill="#8a6d1a">对比要点</text>
-<text x="74" y="502" class="c02-kp">• 一个汉字不一定对应一个 Token：常见双字词往往合并为一个 Token，生僻字可能被拆成多个字节。</text>
-<text x="74" y="530" class="c02-kp">• 中文文本的 Token 数通常多于按字数估算的值，直接影响上下文窗口占用与 API 计费。</text>
+<rect x="50" y="170" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="165" y="198" text-anchor="middle" class="c02-ns" font-size="14">如何申请信用卡</text>
+<rect x="50" y="228" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="165" y="256" text-anchor="middle" class="c02-ns" font-size="14">信用卡办理流程</text>
+<rect x="50" y="286" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="165" y="314" text-anchor="middle" class="c02-ns" font-size="14">如何查询信用卡账单</text>
+<line x1="280" y1="250" x2="336" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#c02-ar)"/>
+<rect x="340" y="200" width="180" height="100" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="430" y="242" text-anchor="middle" class="c02-nt">Embedding</text>
+<text x="430" y="264" text-anchor="middle" class="c02-nt">Model</text>
+<text x="430" y="286" text-anchor="middle" class="c02-ns">专用向量化模型</text>
+<line x1="520" y1="250" x2="576" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#c02-ar)"/>
+<rect x="580" y="200" width="240" height="100" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="700" y="234" text-anchor="middle" class="c02-nt">数值向量（示意）</text>
+<text x="700" y="262" text-anchor="middle" class="c02-ns">[0.92, −0.31, 0.05, …]</text>
+<text x="700" y="284" text-anchor="middle" class="c02-lb">真实维度通常为数百至数千维</text>
+<line x1="820" y1="250" x2="876" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#c02-ar)"/>
+<rect x="880" y="150" width="220" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="990" y="180" text-anchor="middle" class="c02-lb">二维语义空间（仅示意）</text>
+<circle cx="950" cy="240" r="9" fill="#2f6fb2"/>
+<circle cx="985" cy="265" r="9" fill="#2f6fb2"/>
+<circle cx="940" cy="290" r="9" fill="#2f6fb2"/>
+<text x="965" y="325" text-anchor="middle" class="c02-ns" fill="#2f6fb2">信用卡相关表达聚集</text>
+<circle cx="1050" cy="200" r="9" fill="#94a3b8"/>
+<circle cx="1060" cy="330" r="9" fill="#94a3b8"/>
+<text x="1035" y="355" text-anchor="middle" class="c02-ns">无关主题远离</text>
+<rect x="50" y="400" width="1050" height="86" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
+<text x="74" y="432" class="c02-nt" fill="#1d4f80">相似度度量：Cosine Similarity</text>
+<text x="74" y="462" class="c02-kp">cos(θ) = A·B / (‖A‖‖B‖)，衡量方向一致性而非长度；值越接近 1，语义越相近，是向量检索的基础。</text>
+<rect x="50" y="510" width="1050" height="110" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="544" class="c02-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="572" class="c02-kp">• 二维空间仅为示意，真实 Embedding 是高维向量，"距离近"不代表唯一的语义关系。</text>
+<text x="74" y="600" class="c02-kp">• Embedding 是信息的表示方式，不等于 RAG，也不等于完整的语义理解过程。</text>
 </g>
 <g id="c02-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c02-sec">工作机制</text>
-<text x="1174" y="208" class="c02-kp">1. Tokenizer 按词表切分原始文本</text>
-<text x="1174" y="236" class="c02-kp">2. 每个 Token 映射为词表 ID</text>
-<text x="1174" y="264" class="c02-kp">3. ID 序列送入模型处理</text>
-<text x="1174" y="292" class="c02-kp">4. 输出 ID 再解码回文本</text>
-<text x="1174" y="320" class="c02-kp">5. 词表大小与切分策略由</text>
-<text x="1190" y="344" class="c02-kp">具体模型决定</text>
+<text x="1174" y="208" class="c02-kp">1. 文本输入 Embedding 模型</text>
+<text x="1174" y="236" class="c02-kp">2. 输出固定维度的数值向量</text>
+<text x="1174" y="264" class="c02-kp">3. 语义相近 → 向量方向相近</text>
+<text x="1174" y="292" class="c02-kp">4. 用余弦相似度度量相关性</text>
+<text x="1174" y="320" class="c02-kp">5. 支撑向量检索、聚类、</text>
+<text x="1190" y="344" class="c02-kp">推荐与语义去重</text>
 </g>
 <g id="c02-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c02-sec">应用场景</text>
-<text x="1174" y="480" class="c02-kp">• 估算 Token 预算与上下文限制</text>
-<text x="1174" y="508" class="c02-kp">• 理解 API 按 Token 计费的成本</text>
-<text x="1174" y="536" class="c02-kp">• 中英文混合场景的容量规划</text>
-<text x="1174" y="564" class="c02-kp">• 长文档压缩与截断策略设计</text>
+<text x="1174" y="480" class="c02-kp">• RAG 知识库的向量化与检索</text>
+<text x="1174" y="508" class="c02-kp">• 语义搜索与相似问推荐</text>
+<text x="1174" y="536" class="c02-kp">• 文档聚类与主题发现</text>
+<text x="1174" y="564" class="c02-kp">• 客户意图的语义匹配</text>
 </g>
 <g id="c02-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c02-sec">关键认知</text>
-<text x="64" y="716" class="c02-kp">• Token 是模型处理文本的基本单位，不等于字、不等于词；切分由 Tokenizer 和词表决定。</text>
-<text x="64" y="746" class="c02-kp">• Token ID 是词表中的数字索引，模型在 ID 序列上进行计算，输出后再解码回人类语言。</text>
-<text x="64" y="776" class="c02-kp">• Token 数量直接决定上下文窗口占用和推理成本，是 Prompt 设计与成本核算的基础度量。</text>
+<text x="64" y="716" class="c02-kp">• Embedding 把文本映射为高维向量，使"语义相近"可以被计算为"向量相近"，这是机器理解语义的入口。</text>
+<text x="64" y="746" class="c02-kp">• 余弦相似度是常用的相关性度量；向量检索的本质是在高维空间中找方向最近的候选。</text>
+<text x="64" y="776" class="c02-kp">• Embedding 只是表示层能力：它不等于 RAG 架构，也不等于模型对内容的完整理解。</text>
 </g>
 <g id="c02-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
-<text x="800" y="855" text-anchor="middle" class="c02-sm">Tokenization 是人类语言与模型数字世界之间的翻译层，也是理解上下文成本的第一步</text>
+<text x="800" y="855" text-anchor="middle" class="c02-sm">Embedding 让语义变成可计算的向量，是检索增强与语义匹配的地基</text>
 </g>
 </svg></template>
 <template class="svg-template" id="svg-03"><svg role="img" aria-labelledby="c03-title-03 c03-desc-03" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c03-title-03">03 向量嵌入 — Embeddings</title>
-<desc id="c03-desc-03">Agent 时代的 20 个基本概念，第 03 张：向量嵌入。信息如何转换为向量表示：语义相近的内容在向量空间中彼此接近。</desc>
+<title id="c03-title-03">03 Transformer 与自注意力 — Transformer &amp; Self-Attention</title>
+<desc id="c03-desc-03">Agent 时代的 20 个基本概念，第 03 张：Transformer 与自注意力。大语言模型的基本架构：通过自注意力机制理解上下文中的信息。</desc>
 <defs>
 <marker id="c03-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -304,78 +290,92 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c03-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">03</text>
-<text x="132" y="66" class="c03-h1">Embeddings</text>
-<text x="132" y="98"><tspan class="c03-hcn">向量嵌入</tspan><tspan class="c03-dfn" dx="14">模型如何将文本和其他信息表示为向量：语义相近的内容在向量空间中彼此接近</tspan></text>
+<text x="132" y="66" class="c03-h1">Transformer &amp; Self-Attention</text>
+<text x="132" y="98"><tspan class="c03-hcn">Transformer 与自注意力</tspan><tspan class="c03-dfn" dx="14">大语言模型的基本架构：通过自注意力机制理解上下文中的信息</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c03-diagram">
-<rect x="50" y="170" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="165" y="198" text-anchor="middle" class="c03-ns" font-size="14">如何申请信用卡</text>
-<rect x="50" y="228" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="165" y="256" text-anchor="middle" class="c03-ns" font-size="14">信用卡办理流程</text>
-<rect x="50" y="286" width="230" height="46" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="165" y="314" text-anchor="middle" class="c03-ns" font-size="14">如何查询信用卡账单</text>
-<line x1="280" y1="250" x2="336" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
-<rect x="340" y="200" width="180" height="100" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="430" y="242" text-anchor="middle" class="c03-nt">Embedding</text>
-<text x="430" y="264" text-anchor="middle" class="c03-nt">Model</text>
-<text x="430" y="286" text-anchor="middle" class="c03-ns">专用向量化模型</text>
-<line x1="520" y1="250" x2="576" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
-<rect x="580" y="200" width="240" height="100" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="700" y="234" text-anchor="middle" class="c03-nt">数值向量（示意）</text>
-<text x="700" y="262" text-anchor="middle" class="c03-ns">[0.92, −0.31, 0.05, …]</text>
-<text x="700" y="284" text-anchor="middle" class="c03-lb">真实维度通常为数百至数千维</text>
-<line x1="820" y1="250" x2="876" y2="250" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
-<rect x="880" y="150" width="220" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="990" y="180" text-anchor="middle" class="c03-lb">二维语义空间（仅示意）</text>
-<circle cx="950" cy="240" r="9" fill="#2f6fb2"/>
-<circle cx="985" cy="265" r="9" fill="#2f6fb2"/>
-<circle cx="940" cy="290" r="9" fill="#2f6fb2"/>
-<text x="965" y="325" text-anchor="middle" class="c03-ns" fill="#2f6fb2">信用卡相关表达聚集</text>
-<circle cx="1050" cy="200" r="9" fill="#94a3b8"/>
-<circle cx="1060" cy="330" r="9" fill="#94a3b8"/>
-<text x="1035" y="355" text-anchor="middle" class="c03-ns">无关主题远离</text>
-<rect x="50" y="400" width="1050" height="86" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
-<text x="74" y="432" class="c03-nt" fill="#1d4f80">相似度度量：Cosine Similarity</text>
-<text x="74" y="462" class="c03-kp">cos(θ) = A·B / (‖A‖‖B‖)，衡量方向一致性而非长度；值越接近 1，语义越相近，是向量检索的基础。</text>
-<rect x="50" y="510" width="1050" height="110" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="544" class="c03-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="572" class="c03-kp">• 二维空间仅为示意，真实 Embedding 是高维向量，"距离近"不代表唯一的语义关系。</text>
-<text x="74" y="600" class="c03-kp">• Embedding 是信息的表示方式，不等于 RAG，也不等于完整的语义理解过程。</text>
+<rect x="50" y="170" width="150" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="125" y="197" text-anchor="middle" class="c03-nt">输入 Token</text>
+<text x="125" y="219" text-anchor="middle" class="c03-ns">文本 → Token 序列</text>
+<line x1="200" y1="202" x2="248" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="250" y="170" width="210" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="355" y="197" text-anchor="middle" class="c03-nt">Embedding + 位置编码</text>
+<text x="355" y="219" text-anchor="middle" class="c03-ns">Token 向量化 + 顺序信息</text>
+<line x1="460" y1="202" x2="508" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="510" y="146" width="360" height="112" rx="12" fill="#ffffff" stroke="#16324f" stroke-width="2.5"/>
+<text x="690" y="170" text-anchor="middle" class="c03-nt">Transformer Block × N 层</text>
+<rect x="528" y="182" width="158" height="42" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
+<text x="607" y="200" text-anchor="middle" class="c03-ns" font-weight="600" fill="#243447">Multi-Head</text>
+<text x="607" y="216" text-anchor="middle" class="c03-ns" fill="#243447">Self-Attention</text>
+<rect x="694" y="182" width="158" height="42" rx="8" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="1.5"/>
+<text x="773" y="200" text-anchor="middle" class="c03-ns" font-weight="600" fill="#243447">Feed Forward</text>
+<text x="773" y="216" text-anchor="middle" class="c03-ns" fill="#243447">Network</text>
+<text x="690" y="246" text-anchor="middle" class="c03-lb">残差连接 + Layer Normalization</text>
+<line x1="870" y1="202" x2="918" y2="202" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="920" y="170" width="180" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="1010" y="197" text-anchor="middle" class="c03-nt">输出层</text>
+<text x="1010" y="219" text-anchor="middle" class="c03-ns">下一个 Token 的概率分布</text>
+<text x="50" y="316" class="c03-sec">局部放大：Self-Attention 如何工作</text>
+<rect x="50" y="340" width="130" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="115" y="367" text-anchor="middle" class="c03-nt">输入 X</text>
+<text x="115" y="389" text-anchor="middle" class="c03-ns">各 Token 向量</text>
+<line x1="180" y1="372" x2="228" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="230" y="340" width="230" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="345" y="367" text-anchor="middle" class="c03-nt">线性投影</text>
+<text x="345" y="389" text-anchor="middle" class="c03-ns">生成 Query / Key / Value</text>
+<line x1="460" y1="372" x2="508" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="510" y="340" width="230" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="625" y="367" text-anchor="middle" class="c03-nt">注意力权重</text>
+<text x="625" y="389" text-anchor="middle" class="c03-ns">softmax(Q·Kᵀ / √d)</text>
+<line x1="740" y1="372" x2="788" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="790" y="340" width="170" height="64" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="875" y="367" text-anchor="middle" class="c03-nt">加权聚合</text>
+<text x="875" y="389" text-anchor="middle" class="c03-ns">按权重汇总 V 的信息</text>
+<line x1="960" y1="372" x2="1008" y2="372" stroke="#64748b" stroke-width="2" marker-end="url(#c03-ar)"/>
+<rect x="1010" y="340" width="90" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1055" y="377" text-anchor="middle" class="c03-nt">输出</text>
+<rect x="50" y="440" width="1050" height="120" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="474" class="c03-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="502" class="c03-kp">Self-Attention 是 Transformer 的核心组成机制之一，但 Transformer ≠ Self-Attention——Block 中还包含前馈网络、残差连接与归一化。</text>
+<text x="74" y="530" class="c03-kp">注意力权重刻画 Token 之间的相关程度：权重越高，该 Token 对当前 Token 表示的贡献越大。</text>
 </g>
 <g id="c03-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c03-sec">工作机制</text>
-<text x="1174" y="208" class="c03-kp">1. 文本输入 Embedding 模型</text>
-<text x="1174" y="236" class="c03-kp">2. 输出固定维度的数值向量</text>
-<text x="1174" y="264" class="c03-kp">3. 语义相近 → 向量方向相近</text>
-<text x="1174" y="292" class="c03-kp">4. 用余弦相似度度量相关性</text>
-<text x="1174" y="320" class="c03-kp">5. 支撑向量检索、聚类、</text>
-<text x="1190" y="344" class="c03-kp">推荐与语义去重</text>
+<text x="1174" y="208" class="c03-kp">1. 文本切分为 Token 并向量化</text>
+<text x="1174" y="236" class="c03-kp">2. 位置编码注入词序信息</text>
+<text x="1174" y="264" class="c03-kp">3. 每层 Block：注意力聚合信息，</text>
+<text x="1190" y="288" class="c03-kp">前馈网络变换表示</text>
+<text x="1174" y="316" class="c03-kp">4. 残差连接与归一化稳定深层训练</text>
+<text x="1174" y="344" class="c03-kp">5. 输出层逐层预测下一个 Token</text>
+<text x="1174" y="372" class="c03-kp">（现代模型多为 Decoder-only）</text>
 </g>
 <g id="c03-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c03-sec">应用场景</text>
-<text x="1174" y="480" class="c03-kp">• RAG 知识库的向量化与检索</text>
-<text x="1174" y="508" class="c03-kp">• 语义搜索与相似问推荐</text>
-<text x="1174" y="536" class="c03-kp">• 文档聚类与主题发现</text>
-<text x="1174" y="564" class="c03-kp">• 客户意图的语义匹配</text>
+<text x="1174" y="480" class="c03-kp">• 理解上下文窗口限制与</text>
+<text x="1190" y="504" class="c03-kp">注意力计算成本的关系</text>
+<text x="1174" y="532" class="c03-kp">• 评估不同模型架构的能力差异</text>
+<text x="1174" y="560" class="c03-kp">• 为 RAG、Context Engineering</text>
+<text x="1190" y="584" class="c03-kp">等后续概念建立认知基础</text>
 </g>
 <g id="c03-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c03-sec">关键认知</text>
-<text x="64" y="716" class="c03-kp">• Embedding 把文本映射为高维向量，使"语义相近"可以被计算为"向量相近"，这是机器理解语义的入口。</text>
-<text x="64" y="746" class="c03-kp">• 余弦相似度是常用的相关性度量；向量检索的本质是在高维空间中找方向最近的候选。</text>
-<text x="64" y="776" class="c03-kp">• Embedding 只是表示层能力：它不等于 RAG 架构，也不等于模型对内容的完整理解。</text>
+<text x="64" y="716" class="c03-kp">• Transformer 通过堆叠多层 Transformer Block 逐层加工上下文，Self-Attention 负责聚合相关信息，前馈网络负责变换表示。</text>
+<text x="64" y="746" class="c03-kp">• Self-Attention 通过 Q / K / V 的加权计算实现"关注相关 Token"，它只是 Block 的组成部分之一，不能代表整个架构。</text>
+<text x="64" y="776" class="c03-kp">• 现代主流大语言模型采用 Decoder-only 自回归架构：从左到右逐 Token 生成，注意力带因果掩码。</text>
 </g>
 <g id="c03-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
-<text x="800" y="855" text-anchor="middle" class="c03-sm">Embedding 让语义变成可计算的向量，是检索增强与语义匹配的地基</text>
+<text x="800" y="855" text-anchor="middle" class="c03-sm">Transformer 奠定了大语言模型的上下文建模基础，Self-Attention 是它理解相关信息的关键机制</text>
 </g>
-</svg></template>
+</svg>
+</template>
 <template class="svg-template" id="svg-04"><svg role="img" aria-labelledby="c04-title-04 c04-desc-04" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c04-title-04">04 模型推理与部署 — Inference &amp; Serving</title>
-<desc id="c04-desc-04">Agent 时代的 20 个基本概念，第 04 张：模型推理与部署。模型如何从输入生成输出，并作为服务稳定运行。</desc>
+<title id="c04-title-04">04 预训练与微调 — Pretraining &amp; Fine-tuning</title>
+<desc id="c04-desc-04">Agent 时代的 20 个基本概念，第 04 张：预训练与微调。模型能力如何形成，又如何适配特定任务。</desc>
 <defs>
 <marker id="c04-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -396,97 +396,91 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c04-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">04</text>
-<text x="132" y="66" class="c04-h1">Inference &amp; Serving</text>
-<text x="132" y="98"><tspan class="c04-hcn">模型推理与部署</tspan><tspan class="c04-dfn" dx="14">模型如何从输入生成输出，并作为服务稳定运行</tspan></text>
+<text x="132" y="66" class="c04-h1">Pretraining &amp; Fine-tuning</text>
+<text x="132" y="98"><tspan class="c04-hcn">预训练与微调</tspan><tspan class="c04-dfn" dx="14">模型能力如何形成，又如何适配特定任务</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c04-diagram">
-<text x="50" y="170" class="c04-sec">区域一：模型推理过程</text>
-<rect x="50" y="186" width="150" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="125" y="212" text-anchor="middle" class="c04-nt">输入 Prompt</text>
-<text x="125" y="234" text-anchor="middle" class="c04-ns">Token ID 序列</text>
-<line x1="200" y1="216" x2="246" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="250" y="186" width="150" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="325" y="212" text-anchor="middle" class="c04-nt">Prefill</text>
-<text x="325" y="234" text-anchor="middle" class="c04-ns">并行处理全部输入</text>
-<line x1="400" y1="216" x2="446" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="450" y="186" width="150" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="525" y="212" text-anchor="middle" class="c04-nt">KV Cache</text>
-<text x="525" y="234" text-anchor="middle" class="c04-ns">缓存历史键值对</text>
-<line x1="600" y1="216" x2="646" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="650" y="186" width="170" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="735" y="212" text-anchor="middle" class="c04-nt">Decode 循环</text>
-<text x="735" y="234" text-anchor="middle" class="c04-ns">逐 Token 自回归生成</text>
-<path d="M 735 246 L 735 272 L 525 272 L 525 250" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#c04-ar)"/>
-<text x="630" y="290" text-anchor="middle" class="c04-lb">每生成一个 Token，更新 KV Cache</text>
-<line x1="820" y1="216" x2="866" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="870" y="186" width="230" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="985" y="212" text-anchor="middle" class="c04-nt">输出 Token（逐个返回）</text>
-<text x="985" y="234" text-anchor="middle" class="c04-ns">直至生成结束符</text>
-<text x="50" y="346" class="c04-sec">区域二：模型服务架构</text>
-<rect x="50" y="362" width="160" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="130" y="396" text-anchor="middle" class="c04-nt">客户端请求</text>
-<line x1="210" y1="390" x2="252" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="256" y="362" width="160" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="336" y="396" text-anchor="middle" class="c04-nt">API 服务</text>
-<line x1="416" y1="390" x2="458" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="462" y="362" width="190" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="557" y="388" text-anchor="middle" class="c04-nt">推理引擎</text>
-<text x="557" y="408" text-anchor="middle" class="c04-ns">并发调度 / 批处理</text>
-<line x1="652" y1="390" x2="694" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="698" y="362" width="140" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="768" y="396" text-anchor="middle" class="c04-nt">GPU 集群</text>
-<line x1="838" y1="390" x2="880" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
-<rect x="884" y="362" width="216" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="992" y="388" text-anchor="middle" class="c04-nt">返回结果</text>
-<text x="992" y="408" text-anchor="middle" class="c04-ns">流式 / 非流式响应</text>
-<text x="50" y="476" class="c04-sec">区域三：模型量化对比（权重存储示意）</text>
-<rect x="50" y="496" width="420" height="34" rx="6" fill="#2f6fb2"/>
-<text x="60" y="519" class="c04-sm" font-size="15">FP16 全精度 —— 基准</text>
-<rect x="50" y="540" width="210" height="34" rx="6" fill="#5b9bd5"/>
-<text x="60" y="563" class="c04-sm" font-size="15">INT8 —— 约 1/2 显存</text>
-<rect x="50" y="584" width="105" height="34" rx="6" fill="#9dc3e6"/>
-<text x="165" y="606" class="c04-ns" fill="#243447">INT4 —— 约 1/4</text>
-<rect x="500" y="496" width="600" height="122" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="524" y="528" class="c04-nt" fill="#8a6d1a">量化的权衡</text>
-<text x="524" y="556" class="c04-kp">• 量化降低权重精度，减少显存占用与推理成本，使更大模型跑在更小硬件上。</text>
-<text x="524" y="584" class="c04-kp">• 代价是可能的精度损失；需评估任务效果是否可接受。</text>
-<text x="524" y="610" class="c04-lb">Inference 是计算过程，Serving 是工程体系——两者相关，但不等同。</text>
+<text x="50" y="170" class="c04-sec">模型能力形成的阶段</text>
+<rect x="50" y="186" width="170" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="135" y="214" text-anchor="middle" class="c04-nt">大规模数据</text>
+<text x="135" y="238" text-anchor="middle" class="c04-ns">网页 / 书籍 / 代码</text>
+<line x1="220" y1="221" x2="262" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
+<rect x="266" y="186" width="200" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="366" y="214" text-anchor="middle" class="c04-nt">预训练</text>
+<text x="366" y="238" text-anchor="middle" class="c04-ns">自监督 · Next Token Prediction</text>
+<line x1="466" y1="221" x2="508" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
+<rect x="512" y="186" width="170" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="597" y="214" text-anchor="middle" class="c04-nt">基础模型</text>
+<text x="597" y="238" text-anchor="middle" class="c04-ns">通用语言能力</text>
+<line x1="682" y1="221" x2="724" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
+<rect x="728" y="186" width="200" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="828" y="214" text-anchor="middle" class="c04-nt">微调与对齐</text>
+<text x="828" y="238" text-anchor="middle" class="c04-ns">SFT / 指令微调 / 偏好对齐</text>
+<line x1="928" y1="221" x2="970" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c04-ar)"/>
+<rect x="974" y="186" width="126" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1037" y="214" text-anchor="middle" class="c04-nt">专用模型</text>
+<text x="1037" y="238" text-anchor="middle" class="c04-ns">适配目标任务</text>
+<text x="50" y="306" class="c04-sec">三种能力增强方式的对比</text>
+<rect x="50" y="322" width="340" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="220" y="354" text-anchor="middle" class="c04-nt">Fine-tuning 微调</text>
+<line x1="80" y1="370" x2="360" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
+<text x="74" y="398" class="c04-kp">• 改变模型参数</text>
+<text x="74" y="426" class="c04-kp">• 把行为与格式"内化"</text>
+<text x="74" y="454" class="c04-kp">• 适合：稳定风格、固定任务</text>
+<text x="74" y="482" class="c04-kp">• 成本：训练资源 + 迭代周期</text>
+<rect x="410" y="322" width="340" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="580" y="354" text-anchor="middle" class="c04-nt">RAG 检索增强</text>
+<line x1="440" y1="370" x2="720" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
+<text x="434" y="398" class="c04-kp">• 不改参数，提供外部知识</text>
+<text x="434" y="426" class="c04-kp">• 知识可随时更新、可溯源</text>
+<text x="434" y="454" class="c04-kp">• 适合：知识密集、时效敏感</text>
+<text x="434" y="482" class="c04-kp">• 成本：知识库建设与维护</text>
+<rect x="770" y="322" width="330" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="935" y="354" text-anchor="middle" class="c04-nt">Prompt / Context</text>
+<line x1="800" y1="370" x2="1070" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
+<text x="794" y="398" class="c04-kp">• 不改参数，组织模型输入</text>
+<text x="794" y="426" class="c04-kp">• 最轻量、迭代最快</text>
+<text x="794" y="454" class="c04-kp">• 适合：行为引导、任务说明</text>
+<text x="794" y="482" class="c04-kp">• 边界：受上下文窗口约束</text>
+<rect x="50" y="530" width="1050" height="90" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="562" class="c04-nt" fill="#8a6d1a">要点</text>
+<text x="74" y="590" class="c04-kp">预训练形成通用能力，微调改变参数以适配特定任务；三者解决不同问题，实践中常组合使用。</text>
 </g>
 <g id="c04-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c04-sec">工作机制</text>
-<text x="1174" y="208" class="c04-kp">1. Prefill 并行处理输入 Prompt</text>
-<text x="1174" y="236" class="c04-kp">2. KV Cache 缓存中间计算结果</text>
-<text x="1174" y="264" class="c04-kp">3. Decode 逐 Token 自回归生成</text>
-<text x="1174" y="292" class="c04-kp">4. Serving 层负责并发、调度、</text>
-<text x="1190" y="316" class="c04-kp">批处理与资源管理</text>
-<text x="1174" y="344" class="c04-kp">5. 量化等手段优化资源占用</text>
+<text x="1174" y="208" class="c04-kp">1. 预训练：自监督学习预测下一词</text>
+<text x="1174" y="236" class="c04-kp">2. 能力沉淀在模型参数中</text>
+<text x="1174" y="264" class="c04-kp">3. SFT：用示范数据学任务格式</text>
+<text x="1174" y="292" class="c04-kp">4. 偏好对齐：让输出更符合</text>
+<text x="1190" y="316" class="c04-kp">人类期望</text>
+<text x="1174" y="344" class="c04-kp">5. 不展开分布式训练与</text>
+<text x="1190" y="368" class="c04-kp">反向传播等算法细节</text>
 </g>
 <g id="c04-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c04-sec">应用场景</text>
-<text x="1174" y="480" class="c04-kp">• 企业私有化模型部署选型</text>
-<text x="1174" y="508" class="c04-kp">• GPU 资源与成本规划</text>
-<text x="1174" y="536" class="c04-kp">• 推理延迟与吞吐优化</text>
-<text x="1174" y="564" class="c04-kp">• 扩展：Model Routing 按任务</text>
-<text x="1190" y="588" class="c04-kp">选择模型，兼顾能力/延迟/成本</text>
+<text x="1174" y="480" class="c04-kp">• 判断"该微调还是该上 RAG"</text>
+<text x="1174" y="508" class="c04-kp">• 行业模型 / 企业专属模型建设</text>
+<text x="1174" y="536" class="c04-kp">• 输出风格与格式的统一治理</text>
+<text x="1174" y="564" class="c04-kp">• 训练 vs 检索 vs 提示的成本决策</text>
 </g>
 <g id="c04-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c04-sec">关键认知</text>
-<text x="64" y="716" class="c04-kp">• 推理分两阶段：Prefill 并行消化输入，Decode 逐 Token 生成；KV Cache 是加速的关键，也是显存的大头。</text>
-<text x="64" y="746" class="c04-kp">• Inference 指模型的计算过程，Serving 指把推理能力提供为服务的工程体系（并发、调度、监控、扩缩容）。</text>
-<text x="64" y="776" class="c04-kp">• 量化用精度换资源：FP16 → INT8 → INT4 逐级压缩显存占用，需结合任务效果评估取舍。</text>
+<text x="64" y="716" class="c04-kp">• 预训练靠"预测下一个 Token"的自监督目标，从海量数据中获得通用能力，成本极高、一次成型。</text>
+<text x="64" y="746" class="c04-kp">• 微调通过改变参数适配特定任务与行为；知识时效性强的场景优先考虑 RAG 而非微调。</text>
+<text x="64" y="776" class="c04-kp">• Fine-tuning 改参数、RAG 给知识、Prompt 组输入——三种方式正交，可叠加使用。</text>
 </g>
 <g id="c04-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
-<text x="800" y="855" text-anchor="middle" class="c04-sm">推理决定模型"怎么算"，部署决定模型"怎么服务"——两者共同决定 AI 能力的可用性与成本</text>
+<text x="800" y="855" text-anchor="middle" class="c04-sm">预训练造就通用智能底座，微调与对齐让能力适配场景——理解分工才能选对增强路径</text>
 </g>
 </svg></template>
 <template class="svg-template" id="svg-05"><svg role="img" aria-labelledby="c05-title-05 c05-desc-05" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c05-title-05">05 预训练与微调 — Pretraining &amp; Fine-tuning</title>
-<desc id="c05-desc-05">Agent 时代的 20 个基本概念，第 05 张：预训练与微调。模型能力如何形成，又如何适配特定任务。</desc>
+<title id="c05-title-05">05 模型推理与部署 — Inference &amp; Serving</title>
+<desc id="c05-desc-05">Agent 时代的 20 个基本概念，第 05 张：模型推理与部署。模型如何从输入生成输出，并作为服务稳定运行。</desc>
 <defs>
 <marker id="c05-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -507,86 +501,92 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c05-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#2f6fb2"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">05</text>
-<text x="132" y="66" class="c05-h1">Pretraining &amp; Fine-tuning</text>
-<text x="132" y="98"><tspan class="c05-hcn">预训练与微调</tspan><tspan class="c05-dfn" dx="14">模型能力如何形成，又如何适配特定任务</tspan></text>
+<text x="132" y="66" class="c05-h1">Inference &amp; Serving</text>
+<text x="132" y="98"><tspan class="c05-hcn">模型推理与部署</tspan><tspan class="c05-dfn" dx="14">模型如何从输入生成输出，并作为服务稳定运行</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c05-diagram">
-<text x="50" y="170" class="c05-sec">模型能力形成的阶段</text>
-<rect x="50" y="186" width="170" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="135" y="214" text-anchor="middle" class="c05-nt">大规模数据</text>
-<text x="135" y="238" text-anchor="middle" class="c05-ns">网页 / 书籍 / 代码</text>
-<line x1="220" y1="221" x2="262" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
-<rect x="266" y="186" width="200" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="366" y="214" text-anchor="middle" class="c05-nt">预训练</text>
-<text x="366" y="238" text-anchor="middle" class="c05-ns">自监督 · Next Token Prediction</text>
-<line x1="466" y1="221" x2="508" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
-<rect x="512" y="186" width="170" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="597" y="214" text-anchor="middle" class="c05-nt">基础模型</text>
-<text x="597" y="238" text-anchor="middle" class="c05-ns">通用语言能力</text>
-<line x1="682" y1="221" x2="724" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
-<rect x="728" y="186" width="200" height="70" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="828" y="214" text-anchor="middle" class="c05-nt">微调与对齐</text>
-<text x="828" y="238" text-anchor="middle" class="c05-ns">SFT / 指令微调 / 偏好对齐</text>
-<line x1="928" y1="221" x2="970" y2="221" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
-<rect x="974" y="186" width="126" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1037" y="214" text-anchor="middle" class="c05-nt">专用模型</text>
-<text x="1037" y="238" text-anchor="middle" class="c05-ns">适配目标任务</text>
-<text x="50" y="306" class="c05-sec">三种能力增强方式的对比</text>
-<rect x="50" y="322" width="340" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="220" y="354" text-anchor="middle" class="c05-nt">Fine-tuning 微调</text>
-<line x1="80" y1="370" x2="360" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
-<text x="74" y="398" class="c05-kp">• 改变模型参数</text>
-<text x="74" y="426" class="c05-kp">• 把行为与格式"内化"</text>
-<text x="74" y="454" class="c05-kp">• 适合：稳定风格、固定任务</text>
-<text x="74" y="482" class="c05-kp">• 成本：训练资源 + 迭代周期</text>
-<rect x="410" y="322" width="340" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="580" y="354" text-anchor="middle" class="c05-nt">RAG 检索增强</text>
-<line x1="440" y1="370" x2="720" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
-<text x="434" y="398" class="c05-kp">• 不改参数，提供外部知识</text>
-<text x="434" y="426" class="c05-kp">• 知识可随时更新、可溯源</text>
-<text x="434" y="454" class="c05-kp">• 适合：知识密集、时效敏感</text>
-<text x="434" y="482" class="c05-kp">• 成本：知识库建设与维护</text>
-<rect x="770" y="322" width="330" height="180" rx="12" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
-<text x="935" y="354" text-anchor="middle" class="c05-nt">Prompt / Context</text>
-<line x1="800" y1="370" x2="1070" y2="370" stroke="#c9d8ea" stroke-width="1.5"/>
-<text x="794" y="398" class="c05-kp">• 不改参数，组织模型输入</text>
-<text x="794" y="426" class="c05-kp">• 最轻量、迭代最快</text>
-<text x="794" y="454" class="c05-kp">• 适合：行为引导、任务说明</text>
-<text x="794" y="482" class="c05-kp">• 边界：受上下文窗口约束</text>
-<rect x="50" y="530" width="1050" height="90" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="562" class="c05-nt" fill="#8a6d1a">要点</text>
-<text x="74" y="590" class="c05-kp">预训练形成通用能力，微调改变参数以适配特定任务；三者解决不同问题，实践中常组合使用。</text>
+<text x="50" y="170" class="c05-sec">区域一：模型推理过程</text>
+<rect x="50" y="186" width="150" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="125" y="212" text-anchor="middle" class="c05-nt">输入 Prompt</text>
+<text x="125" y="234" text-anchor="middle" class="c05-ns">Token ID 序列</text>
+<line x1="200" y1="216" x2="246" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="250" y="186" width="150" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="325" y="212" text-anchor="middle" class="c05-nt">Prefill</text>
+<text x="325" y="234" text-anchor="middle" class="c05-ns">并行处理全部输入</text>
+<line x1="400" y1="216" x2="446" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="450" y="186" width="150" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="525" y="212" text-anchor="middle" class="c05-nt">KV Cache</text>
+<text x="525" y="234" text-anchor="middle" class="c05-ns">缓存历史键值对</text>
+<line x1="600" y1="216" x2="646" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="650" y="186" width="170" height="60" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="735" y="212" text-anchor="middle" class="c05-nt">Decode 循环</text>
+<text x="735" y="234" text-anchor="middle" class="c05-ns">逐 Token 自回归生成</text>
+<path d="M 735 246 L 735 272 L 525 272 L 525 250" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#c05-ar)"/>
+<text x="630" y="290" text-anchor="middle" class="c05-lb">每生成一个 Token，更新 KV Cache</text>
+<line x1="820" y1="216" x2="866" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="870" y="186" width="230" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="985" y="212" text-anchor="middle" class="c05-nt">输出 Token（逐个返回）</text>
+<text x="985" y="234" text-anchor="middle" class="c05-ns">直至生成结束符</text>
+<text x="50" y="346" class="c05-sec">区域二：模型服务架构</text>
+<rect x="50" y="362" width="160" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="130" y="396" text-anchor="middle" class="c05-nt">客户端请求</text>
+<line x1="210" y1="390" x2="252" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="256" y="362" width="160" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="336" y="396" text-anchor="middle" class="c05-nt">API 服务</text>
+<line x1="416" y1="390" x2="458" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="462" y="362" width="190" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="557" y="388" text-anchor="middle" class="c05-nt">推理引擎</text>
+<text x="557" y="408" text-anchor="middle" class="c05-ns">并发调度 / 批处理</text>
+<line x1="652" y1="390" x2="694" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="698" y="362" width="140" height="56" rx="10" fill="#eaf2fb" stroke="#2f6fb2" stroke-width="2"/>
+<text x="768" y="396" text-anchor="middle" class="c05-nt">GPU 集群</text>
+<line x1="838" y1="390" x2="880" y2="390" stroke="#64748b" stroke-width="2" marker-end="url(#c05-ar)"/>
+<rect x="884" y="362" width="216" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="992" y="388" text-anchor="middle" class="c05-nt">返回结果</text>
+<text x="992" y="408" text-anchor="middle" class="c05-ns">流式 / 非流式响应</text>
+<text x="50" y="476" class="c05-sec">区域三：模型量化对比（权重存储示意）</text>
+<rect x="50" y="496" width="420" height="34" rx="6" fill="#2f6fb2"/>
+<text x="60" y="519" class="c05-sm" font-size="15">FP16 全精度 —— 基准</text>
+<rect x="50" y="540" width="210" height="34" rx="6" fill="#5b9bd5"/>
+<text x="60" y="563" class="c05-sm" font-size="15">INT8 —— 约 1/2 显存</text>
+<rect x="50" y="584" width="105" height="34" rx="6" fill="#9dc3e6"/>
+<text x="165" y="606" class="c05-ns" fill="#243447">INT4 —— 约 1/4</text>
+<rect x="500" y="496" width="600" height="122" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="524" y="528" class="c05-nt" fill="#8a6d1a">量化的权衡</text>
+<text x="524" y="556" class="c05-kp">• 量化降低权重精度，减少显存占用与推理成本，使更大模型跑在更小硬件上。</text>
+<text x="524" y="584" class="c05-kp">• 代价是可能的精度损失；需评估任务效果是否可接受。</text>
+<text x="524" y="610" class="c05-lb">Inference 是计算过程，Serving 是工程体系——两者相关，但不等同。</text>
 </g>
 <g id="c05-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c05-sec">工作机制</text>
-<text x="1174" y="208" class="c05-kp">1. 预训练：自监督学习预测下一词</text>
-<text x="1174" y="236" class="c05-kp">2. 能力沉淀在模型参数中</text>
-<text x="1174" y="264" class="c05-kp">3. SFT：用示范数据学任务格式</text>
-<text x="1174" y="292" class="c05-kp">4. 偏好对齐：让输出更符合</text>
-<text x="1190" y="316" class="c05-kp">人类期望</text>
-<text x="1174" y="344" class="c05-kp">5. 不展开分布式训练与</text>
-<text x="1190" y="368" class="c05-kp">反向传播等算法细节</text>
+<text x="1174" y="208" class="c05-kp">1. Prefill 并行处理输入 Prompt</text>
+<text x="1174" y="236" class="c05-kp">2. KV Cache 缓存中间计算结果</text>
+<text x="1174" y="264" class="c05-kp">3. Decode 逐 Token 自回归生成</text>
+<text x="1174" y="292" class="c05-kp">4. Serving 层负责并发、调度、</text>
+<text x="1190" y="316" class="c05-kp">批处理与资源管理</text>
+<text x="1174" y="344" class="c05-kp">5. 量化等手段优化资源占用</text>
 </g>
 <g id="c05-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c05-sec">应用场景</text>
-<text x="1174" y="480" class="c05-kp">• 判断"该微调还是该上 RAG"</text>
-<text x="1174" y="508" class="c05-kp">• 行业模型 / 企业专属模型建设</text>
-<text x="1174" y="536" class="c05-kp">• 输出风格与格式的统一治理</text>
-<text x="1174" y="564" class="c05-kp">• 训练 vs 检索 vs 提示的成本决策</text>
+<text x="1174" y="480" class="c05-kp">• 企业私有化模型部署选型</text>
+<text x="1174" y="508" class="c05-kp">• GPU 资源与成本规划</text>
+<text x="1174" y="536" class="c05-kp">• 推理延迟与吞吐优化</text>
+<text x="1174" y="564" class="c05-kp">• 扩展：Model Routing 按任务</text>
+<text x="1190" y="588" class="c05-kp">选择模型，兼顾能力/延迟/成本</text>
 </g>
 <g id="c05-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c05-sec">关键认知</text>
-<text x="64" y="716" class="c05-kp">• 预训练靠"预测下一个 Token"的自监督目标，从海量数据中获得通用能力，成本极高、一次成型。</text>
-<text x="64" y="746" class="c05-kp">• 微调通过改变参数适配特定任务与行为；知识时效性强的场景优先考虑 RAG 而非微调。</text>
-<text x="64" y="776" class="c05-kp">• Fine-tuning 改参数、RAG 给知识、Prompt 组输入——三种方式正交，可叠加使用。</text>
+<text x="64" y="716" class="c05-kp">• 推理分两阶段：Prefill 并行消化输入，Decode 逐 Token 生成；KV Cache 是加速的关键，也是显存的大头。</text>
+<text x="64" y="746" class="c05-kp">• Inference 指模型的计算过程，Serving 指把推理能力提供为服务的工程体系（并发、调度、监控、扩缩容）。</text>
+<text x="64" y="776" class="c05-kp">• 量化用精度换资源：FP16 → INT8 → INT4 逐级压缩显存占用，需结合任务效果评估取舍。</text>
 </g>
 <g id="c05-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#2f6fb2"/>
-<text x="800" y="855" text-anchor="middle" class="c05-sm">预训练造就通用智能底座，微调与对齐让能力适配场景——理解分工才能选对增强路径</text>
+<text x="800" y="855" text-anchor="middle" class="c05-sm">推理决定模型"怎么算"，部署决定模型"怎么服务"——两者共同决定 AI 能力的可用性与成本</text>
 </g>
 </svg></template>
 <template class="svg-template" id="svg-06"><svg role="img" aria-labelledby="c06-title-06 c06-desc-06" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
@@ -1261,8 +1261,8 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 </svg>
 </template>
 <template class="svg-template" id="svg-13"><svg role="img" aria-labelledby="c13-title-13 c13-desc-13" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c13-title-13">13 Agent 编排 — Agent Orchestration</title>
-<desc id="c13-desc-13">Agent 时代的 20 个基本概念，第 13 张：Agent 编排。Agent 如何理解目标、规划任务并组织多个步骤的执行。</desc>
+<title id="c13-title-13">13 Agent 技能 — Agent Skills</title>
+<desc id="c13-desc-13">Agent 时代的 20 个基本概念，第 13 张：Agent 技能。如何将专业知识、操作方法和工具封装为可复用能力。</desc>
 <defs>
 <marker id="c13-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -1276,6 +1276,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 .c13-lb{font-size:13px;fill:#64748b}
 .c13-kp{font-size:15.5px;fill:#243447}
 .c13-sm{font-size:17px;font-weight:600;fill:#ffffff}
+.c13-tree{font-size:15px;fill:#243447;font-family:'Courier New',monospace}
 </style>
 </defs>
 <rect width="1600" height="900" fill="#f7f9fc"/>
@@ -1283,91 +1284,80 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c13-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#d97a2e"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">13</text>
-<text x="132" y="66" class="c13-h1">Agent Orchestration</text>
-<text x="132" y="98"><tspan class="c13-hcn">Agent 编排</tspan><tspan class="c13-dfn" dx="14">Agent 如何理解目标、规划任务并组织多个步骤的执行</tspan></text>
+<text x="132" y="66" class="c13-h1">Agent Skills</text>
+<text x="132" y="98"><tspan class="c13-hcn">Agent 技能</tspan><tspan class="c13-dfn" dx="14">如何将专业知识、操作方法和工具封装为可复用能力</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c13-diagram">
-<text x="50" y="170" class="c13-sec">循环执行结构（以复杂任务为例）</text>
-<rect x="50" y="190" width="150" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="125" y="224" text-anchor="middle" class="c13-nt">用户目标</text>
-<line x1="200" y1="218" x2="236" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<rect x="240" y="190" width="170" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="325" y="216" text-anchor="middle" class="c13-nt">任务分析与拆解</text>
-<text x="325" y="236" text-anchor="middle" class="c13-ns">Task Decomposition</text>
-<line x1="410" y1="218" x2="446" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<rect x="450" y="190" width="150" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="525" y="224" text-anchor="middle" class="c13-nt">执行计划</text>
-<line x1="600" y1="218" x2="636" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<rect x="640" y="190" width="200" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2.5"/>
-<text x="740" y="216" text-anchor="middle" class="c13-nt">执行：工具调用 / 子任务</text>
-<text x="740" y="236" text-anchor="middle" class="c13-ns">Execution Loop</text>
-<line x1="840" y1="218" x2="876" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<rect x="880" y="190" width="220" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="990" y="224" text-anchor="middle" class="c13-nt">观察结果 Observation</text>
-<polygon points="740,300 830,345 740,390 650,345" fill="#ffffff" stroke="#16324f" stroke-width="2.5"/>
-<text x="740" y="340" text-anchor="middle" class="c13-nt">是否完成？</text>
-<text x="740" y="362" text-anchor="middle" class="c13-ns">Verification</text>
-<line x1="990" y1="246" x2="990" y2="345" stroke="#64748b" stroke-width="2"/>
-<line x1="990" y1="345" x2="834" y2="345" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<line x1="650" y1="345" x2="560" y2="345" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<text x="600" y="330" text-anchor="middle" class="c13-lb">否</text>
-<rect x="360" y="317" width="200" height="56" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
-<text x="460" y="343" text-anchor="middle" class="c13-nt">调整计划 / 重试</text>
-<text x="460" y="363" text-anchor="middle" class="c13-ns">Reflection + Retry</text>
-<path d="M 460 317 L 460 218 L 446 218" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#c13-ar)" stroke-dasharray="5 4"/>
-<line x1="740" y1="390" x2="740" y2="430" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
-<text x="756" y="416" class="c13-lb">是</text>
-<rect x="640" y="434" width="200" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="740" y="468" text-anchor="middle" class="c13-nt">最终交付</text>
-<text x="50" y="516" class="c13-sec">四种执行组织模式</text>
-<rect x="50" y="532" width="250" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="175" y="564" text-anchor="middle" class="c13-nt">Sequential 顺序执行</text>
-<rect x="320" y="532" width="250" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="445" y="564" text-anchor="middle" class="c13-nt">Parallel 并行执行</text>
-<rect x="590" y="532" width="250" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="715" y="564" text-anchor="middle" class="c13-nt">Conditional 条件分支</text>
-<rect x="860" y="532" width="240" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="980" y="564" text-anchor="middle" class="c13-nt">Delegation 任务委派</text>
-<rect x="50" y="592" width="1050" height="54" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="614" class="c13-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="636" class="c13-kp">Multi-Agent 是编排的扩展模式；Orchestration 负责组织执行，Durable Execution（图15）负责跨中断的可靠性。</text>
+<text x="50" y="170" class="c13-sec">Skill 的典型目录结构（示意，以实际框架规范为准）</text>
+<rect x="50" y="186" width="470" height="240" rx="12" fill="#16324f"/>
+<text x="74" y="222" class="c13-tree" fill="#aee7df">my-skill/</text>
+<text x="74" y="250" class="c13-tree" fill="#ffffff">├── SKILL.md        # 用途/触发条件/使用方法</text>
+<text x="74" y="278" class="c13-tree" fill="#ffffff">├── scripts/        # 可执行脚本</text>
+<text x="74" y="306" class="c13-tree" fill="#ffffff">├── references/     # 专业知识与参考资料</text>
+<text x="74" y="334" class="c13-tree" fill="#ffffff">└── assets/         # 模板及其他资源</text>
+<text x="74" y="374" class="c13-tree" fill="#8fa3bd">Progressive Disclosure：按需逐层加载，避免上下文膨胀</text>
+<text x="560" y="170" class="c13-sec">Skill 生命周期</text>
+<rect x="560" y="186" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="680" y="218" text-anchor="middle" class="c13-nt">1. 发现技能 Skill Discovery</text>
+<line x1="680" y1="238" x2="680" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
+<rect x="560" y="266" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="680" y="298" text-anchor="middle" class="c13-nt">2. 判断是否适用当前任务</text>
+<line x1="680" y1="318" x2="680" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
+<rect x="560" y="346" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="680" y="378" text-anchor="middle" class="c13-nt">3. 加载 SKILL.md 说明</text>
+<line x1="680" y1="398" x2="680" y2="422" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
+<rect x="830" y="186" width="270" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="965" y="218" text-anchor="middle" class="c13-nt">4. 按需读取 references/assets</text>
+<line x1="965" y1="238" x2="965" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
+<rect x="830" y="266" width="270" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="965" y="298" text-anchor="middle" class="c13-nt">5. 执行步骤（含 scripts）</text>
+<line x1="965" y1="318" x2="965" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#c13-ar)"/>
+<rect x="830" y="346" width="270" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="965" y="378" text-anchor="middle" class="c13-nt">6. 输出结果，技能可复用</text>
+<line x1="800" y1="372" x2="826" y2="372" stroke="#64748b" stroke-width="1.5" marker-end="url(#c13-ar)" stroke-dasharray="5 4"/>
+<rect x="50" y="436" width="1050" height="108" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="74" y="468" class="c13-sec">Skill ≠ Tool ≠ Agent</text>
+<text x="74" y="498" class="c13-kp">• Tool 提供具体操作接口（一次函数调用）；</text>
+<text x="74" y="526" class="c13-kp">• Skill 组织完成某类任务所需的知识、指令和资源（一套做事方法）；Agent 是执行主体。</text>
+<rect x="50" y="560" width="1050" height="86" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="592" class="c13-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="620" class="c13-kp">不同 Agent 框架的 Skill 规范可能不同，应以实际实现为准；不把某一种目录结构视为所有平台的统一标准。</text>
 </g>
 <g id="c13-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c13-sec">工作机制</text>
-<text x="1174" y="208" class="c13-kp">1. 理解目标并拆解任务</text>
-<text x="1174" y="236" class="c13-kp">2. 生成执行计划</text>
-<text x="1174" y="264" class="c13-kp">3. 循环：执行 → 观察 → 验证</text>
-<text x="1174" y="292" class="c13-kp">4. 未完成则反思并调整</text>
-<text x="1174" y="320" class="c13-kp">5. 完成后汇总交付</text>
-<text x="1174" y="348" class="c13-kp">6. Agent Runtime 承载模型/上下文/工具/环境</text>
-<text x="1190" y="372" class="c13-kp">Orchestration：任务组织方式</text>
+<text x="1174" y="208" class="c13-kp">1. SKILL.md 描述触发条件</text>
+<text x="1174" y="236" class="c13-kp">2. Agent 按描述匹配任务</text>
+<text x="1174" y="264" class="c13-kp">3. 先读说明，再按需取资源</text>
+<text x="1174" y="292" class="c13-kp">4. 渐进式披露控制上下文成本</text>
+<text x="1174" y="320" class="c13-kp">5. 脚本与模板保证执行一致性</text>
+<text x="1174" y="348" class="c13-kp">6. 技能沉淀实现能力复用</text>
 </g>
 <g id="c13-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c13-sec">应用场景</text>
-<text x="1174" y="480" class="c13-kp">• 多步骤调研报告生成</text>
-<text x="1174" y="508" class="c13-kp">• 跨系统数据处理流水线</text>
-<text x="1174" y="536" class="c13-kp">• 多 Agent 分工协作</text>
-<text x="1174" y="564" class="c13-kp">• Workflow Engineering：流程设计</text>
+<text x="1174" y="480" class="c13-kp">• 企业标准作业流程（SOP）封装</text>
+<text x="1174" y="508" class="c13-kp">• 专业领域知识包（审计/合规）</text>
+<text x="1174" y="536" class="c13-kp">• 报告与文档生成模板库</text>
+<text x="1174" y="564" class="c13-kp">• 团队经验资产化与共享</text>
 </g>
 <g id="c13-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c13-sec">关键认知</text>
-<text x="64" y="716" class="c13-kp">• Agent 的本质是循环而非单向流程：执行 → 观察 → 验证 → 调整，直到目标达成或触发终止条件。</text>
-<text x="64" y="746" class="c13-kp">• 编排决定"怎么组织"：顺序、并行、分支、委派四种模式覆盖绝大多数任务结构。</text>
-<text x="64" y="776" class="c13-kp">• Orchestration 管执行组织，Durable Execution 管跨时间可靠性——长任务两者缺一不可。</text>
+<text x="64" y="716" class="c13-kp">• Skill 是"可复用的做事方法"：说明 + 脚本 + 知识 + 资源的打包，让专业能力脱离个人经验。</text>
+<text x="64" y="746" class="c13-kp">• Progressive Disclosure 是核心设计：先读简短说明，需要时才加载细节，控制上下文成本。</text>
+<text x="64" y="776" class="c13-kp">• Skill 与 MCP 互补：MCP 标准化连接外部能力，Skill 组织完成任务的知识与方法。</text>
 </g>
 <g id="c13-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#d97a2e"/>
-<text x="800" y="855" text-anchor="middle" class="c13-sm">编排是 Agent 的"项目管理能力"：把模糊目标变成可执行、可检查、可调整的任务循环</text>
+<text x="800" y="855" text-anchor="middle" class="c13-sm">Skill 让 Agent 的能力可以像文档一样被编写、评审和复用——组织智慧的资产化载体</text>
 </g>
 </svg>
 </template>
 <template class="svg-template" id="svg-14"><svg role="img" aria-labelledby="c14-title-14 c14-desc-14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c14-title-14">14 Agent 技能 — Agent Skills</title>
-<desc id="c14-desc-14">Agent 时代的 20 个基本概念，第 14 张：Agent 技能。如何将专业知识、操作方法和工具封装为可复用能力。</desc>
+<title id="c14-title-14">14 Agent 编排 — Agent Orchestration</title>
+<desc id="c14-desc-14">Agent 时代的 20 个基本概念，第 14 张：Agent 编排。Agent 如何理解目标、规划任务并组织多个步骤的执行。</desc>
 <defs>
 <marker id="c14-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -1381,7 +1371,6 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 .c14-lb{font-size:13px;fill:#64748b}
 .c14-kp{font-size:15.5px;fill:#243447}
 .c14-sm{font-size:17px;font-weight:600;fill:#ffffff}
-.c14-tree{font-size:15px;fill:#243447;font-family:'Courier New',monospace}
 </style>
 </defs>
 <rect width="1600" height="900" fill="#f7f9fc"/>
@@ -1389,74 +1378,85 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c14-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#d97a2e"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">14</text>
-<text x="132" y="66" class="c14-h1">Agent Skills</text>
-<text x="132" y="98"><tspan class="c14-hcn">Agent 技能</tspan><tspan class="c14-dfn" dx="14">如何将专业知识、操作方法和工具封装为可复用能力</tspan></text>
+<text x="132" y="66" class="c14-h1">Agent Orchestration</text>
+<text x="132" y="98"><tspan class="c14-hcn">Agent 编排</tspan><tspan class="c14-dfn" dx="14">Agent 如何理解目标、规划任务并组织多个步骤的执行</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c14-diagram">
-<text x="50" y="170" class="c14-sec">Skill 的典型目录结构（示意，以实际框架规范为准）</text>
-<rect x="50" y="186" width="470" height="240" rx="12" fill="#16324f"/>
-<text x="74" y="222" class="c14-tree" fill="#aee7df">my-skill/</text>
-<text x="74" y="250" class="c14-tree" fill="#ffffff">├── SKILL.md        # 用途/触发条件/使用方法</text>
-<text x="74" y="278" class="c14-tree" fill="#ffffff">├── scripts/        # 可执行脚本</text>
-<text x="74" y="306" class="c14-tree" fill="#ffffff">├── references/     # 专业知识与参考资料</text>
-<text x="74" y="334" class="c14-tree" fill="#ffffff">└── assets/         # 模板及其他资源</text>
-<text x="74" y="374" class="c14-tree" fill="#8fa3bd">Progressive Disclosure：按需逐层加载，避免上下文膨胀</text>
-<text x="560" y="170" class="c14-sec">Skill 生命周期</text>
-<rect x="560" y="186" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="680" y="218" text-anchor="middle" class="c14-nt">1. 发现技能 Skill Discovery</text>
-<line x1="680" y1="238" x2="680" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
-<rect x="560" y="266" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="680" y="298" text-anchor="middle" class="c14-nt">2. 判断是否适用当前任务</text>
-<line x1="680" y1="318" x2="680" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
-<rect x="560" y="346" width="240" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="680" y="378" text-anchor="middle" class="c14-nt">3. 加载 SKILL.md 说明</text>
-<line x1="680" y1="398" x2="680" y2="422" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
-<rect x="830" y="186" width="270" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="965" y="218" text-anchor="middle" class="c14-nt">4. 按需读取 references/assets</text>
-<line x1="965" y1="238" x2="965" y2="262" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
-<rect x="830" y="266" width="270" height="52" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="965" y="298" text-anchor="middle" class="c14-nt">5. 执行步骤（含 scripts）</text>
-<line x1="965" y1="318" x2="965" y2="342" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
-<rect x="830" y="346" width="270" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="965" y="378" text-anchor="middle" class="c14-nt">6. 输出结果，技能可复用</text>
-<line x1="800" y1="372" x2="826" y2="372" stroke="#64748b" stroke-width="1.5" marker-end="url(#c14-ar)" stroke-dasharray="5 4"/>
-<rect x="50" y="436" width="1050" height="108" rx="12" fill="#ffffff" stroke="#dde4ec"/>
-<text x="74" y="468" class="c14-sec">Skill ≠ Tool ≠ Agent</text>
-<text x="74" y="498" class="c14-kp">• Tool 提供具体操作接口（一次函数调用）；</text>
-<text x="74" y="526" class="c14-kp">• Skill 组织完成某类任务所需的知识、指令和资源（一套做事方法）；Agent 是执行主体。</text>
-<rect x="50" y="560" width="1050" height="86" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="592" class="c14-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="620" class="c14-kp">不同 Agent 框架的 Skill 规范可能不同，应以实际实现为准；不把某一种目录结构视为所有平台的统一标准。</text>
+<text x="50" y="170" class="c14-sec">循环执行结构（以复杂任务为例）</text>
+<rect x="50" y="190" width="150" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="125" y="224" text-anchor="middle" class="c14-nt">用户目标</text>
+<line x1="200" y1="218" x2="236" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<rect x="240" y="190" width="170" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="325" y="216" text-anchor="middle" class="c14-nt">任务分析与拆解</text>
+<text x="325" y="236" text-anchor="middle" class="c14-ns">Task Decomposition</text>
+<line x1="410" y1="218" x2="446" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<rect x="450" y="190" width="150" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="525" y="224" text-anchor="middle" class="c14-nt">执行计划</text>
+<line x1="600" y1="218" x2="636" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<rect x="640" y="190" width="200" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2.5"/>
+<text x="740" y="216" text-anchor="middle" class="c14-nt">执行：工具调用 / 子任务</text>
+<text x="740" y="236" text-anchor="middle" class="c14-ns">Execution Loop</text>
+<line x1="840" y1="218" x2="876" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<rect x="880" y="190" width="220" height="56" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="990" y="224" text-anchor="middle" class="c14-nt">观察结果 Observation</text>
+<polygon points="740,300 830,345 740,390 650,345" fill="#ffffff" stroke="#16324f" stroke-width="2.5"/>
+<text x="740" y="340" text-anchor="middle" class="c14-nt">是否完成？</text>
+<text x="740" y="362" text-anchor="middle" class="c14-ns">Verification</text>
+<line x1="990" y1="246" x2="990" y2="345" stroke="#64748b" stroke-width="2"/>
+<line x1="990" y1="345" x2="834" y2="345" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<line x1="650" y1="345" x2="560" y2="345" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<text x="600" y="330" text-anchor="middle" class="c14-lb">否</text>
+<rect x="360" y="317" width="200" height="56" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="460" y="343" text-anchor="middle" class="c14-nt">调整计划 / 重试</text>
+<text x="460" y="363" text-anchor="middle" class="c14-ns">Reflection + Retry</text>
+<path d="M 460 317 L 460 218 L 446 218" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#c14-ar)" stroke-dasharray="5 4"/>
+<line x1="740" y1="390" x2="740" y2="430" stroke="#64748b" stroke-width="2" marker-end="url(#c14-ar)"/>
+<text x="756" y="416" class="c14-lb">是</text>
+<rect x="640" y="434" width="200" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="740" y="468" text-anchor="middle" class="c14-nt">最终交付</text>
+<text x="50" y="516" class="c14-sec">四种执行组织模式</text>
+<rect x="50" y="532" width="250" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="175" y="564" text-anchor="middle" class="c14-nt">Sequential 顺序执行</text>
+<rect x="320" y="532" width="250" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="445" y="564" text-anchor="middle" class="c14-nt">Parallel 并行执行</text>
+<rect x="590" y="532" width="250" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="715" y="564" text-anchor="middle" class="c14-nt">Conditional 条件分支</text>
+<rect x="860" y="532" width="240" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="980" y="564" text-anchor="middle" class="c14-nt">Delegation 任务委派</text>
+<rect x="50" y="592" width="1050" height="54" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="614" class="c14-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="636" class="c14-kp">Multi-Agent 是编排的扩展模式；Orchestration 负责组织执行，Durable Execution（图15）负责跨中断的可靠性。</text>
 </g>
 <g id="c14-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c14-sec">工作机制</text>
-<text x="1174" y="208" class="c14-kp">1. SKILL.md 描述触发条件</text>
-<text x="1174" y="236" class="c14-kp">2. Agent 按描述匹配任务</text>
-<text x="1174" y="264" class="c14-kp">3. 先读说明，再按需取资源</text>
-<text x="1174" y="292" class="c14-kp">4. 渐进式披露控制上下文成本</text>
-<text x="1174" y="320" class="c14-kp">5. 脚本与模板保证执行一致性</text>
-<text x="1174" y="348" class="c14-kp">6. 技能沉淀实现能力复用</text>
+<text x="1174" y="208" class="c14-kp">1. 理解目标并拆解任务</text>
+<text x="1174" y="236" class="c14-kp">2. 生成执行计划</text>
+<text x="1174" y="264" class="c14-kp">3. 循环：执行 → 观察 → 验证</text>
+<text x="1174" y="292" class="c14-kp">4. 未完成则反思并调整</text>
+<text x="1174" y="320" class="c14-kp">5. 完成后汇总交付</text>
+<text x="1174" y="348" class="c14-kp">6. Agent Runtime 承载模型/上下文/工具/环境</text>
+<text x="1190" y="372" class="c14-kp">Orchestration：任务组织方式</text>
 </g>
 <g id="c14-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c14-sec">应用场景</text>
-<text x="1174" y="480" class="c14-kp">• 企业标准作业流程（SOP）封装</text>
-<text x="1174" y="508" class="c14-kp">• 专业领域知识包（审计/合规）</text>
-<text x="1174" y="536" class="c14-kp">• 报告与文档生成模板库</text>
-<text x="1174" y="564" class="c14-kp">• 团队经验资产化与共享</text>
+<text x="1174" y="480" class="c14-kp">• 多步骤调研报告生成</text>
+<text x="1174" y="508" class="c14-kp">• 跨系统数据处理流水线</text>
+<text x="1174" y="536" class="c14-kp">• 多 Agent 分工协作</text>
+<text x="1174" y="564" class="c14-kp">• Workflow Engineering：流程设计</text>
 </g>
 <g id="c14-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c14-sec">关键认知</text>
-<text x="64" y="716" class="c14-kp">• Skill 是"可复用的做事方法"：说明 + 脚本 + 知识 + 资源的打包，让专业能力脱离个人经验。</text>
-<text x="64" y="746" class="c14-kp">• Progressive Disclosure 是核心设计：先读简短说明，需要时才加载细节，控制上下文成本。</text>
-<text x="64" y="776" class="c14-kp">• Skill 与 MCP 互补：MCP 标准化连接外部能力，Skill 组织完成任务的知识与方法。</text>
+<text x="64" y="716" class="c14-kp">• Agent 的本质是循环而非单向流程：执行 → 观察 → 验证 → 调整，直到目标达成或触发终止条件。</text>
+<text x="64" y="746" class="c14-kp">• 编排决定"怎么组织"：顺序、并行、分支、委派四种模式覆盖绝大多数任务结构。</text>
+<text x="64" y="776" class="c14-kp">• Orchestration 管执行组织，Durable Execution 管跨时间可靠性——长任务两者缺一不可。</text>
 </g>
 <g id="c14-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#d97a2e"/>
-<text x="800" y="855" text-anchor="middle" class="c14-sm">Skill 让 Agent 的能力可以像文档一样被编写、评审和复用——组织智慧的资产化载体</text>
+<text x="800" y="855" text-anchor="middle" class="c14-sm">编排是 Agent 的"项目管理能力"：把模糊目标变成可执行、可检查、可调整的任务循环</text>
 </g>
 </svg>
 </template>
@@ -1565,8 +1565,8 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 </svg>
 </template>
 <template class="svg-template" id="svg-16"><svg role="img" aria-labelledby="c16-title-16 c16-desc-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c16-title-16">16 Agent 评估 — Agent Evaluations</title>
-<desc id="c16-desc-16">Agent 时代的 20 个基本概念，第 16 张：Agent 评估。如何判断 Agent 是否真正完成了任务。</desc>
+<title id="c16-title-16">16 身份、权限与沙箱 — Agent Identity, Permissions &amp; Sandbox</title>
+<desc id="c16-desc-16">Agent 时代的 20 个基本概念，第 16 张：身份、权限与沙箱。Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。</desc>
 <defs>
 <marker id="c16-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -1587,82 +1587,96 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c16-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">16</text>
-<text x="132" y="66" class="c16-h1">Agent Evaluations</text>
-<text x="132" y="98"><tspan class="c16-hcn">Agent 评估</tspan><tspan class="c16-dfn" dx="14">如何判断 Agent 是否真正完成了任务</tspan></text>
+<text x="132" y="66" class="c16-h1">Agent Identity, Permissions &amp; Sandbox</text>
+<text x="132" y="98"><tspan class="c16-hcn">身份、权限与沙箱</tspan><tspan class="c16-dfn" dx="14">Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c16-diagram">
-<text x="50" y="170" class="c16-sec">评估闭环</text>
-<rect x="50" y="190" width="160" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="130" y="224" text-anchor="middle" class="c16-nt">测试任务集</text>
-<line x1="210" y1="218" x2="246" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
-<rect x="250" y="190" width="160" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="330" y="224" text-anchor="middle" class="c16-nt">Agent 执行</text>
-<line x1="410" y1="218" x2="446" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
-<rect x="450" y="190" width="170" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="535" y="224" text-anchor="middle" class="c16-nt">采集执行轨迹</text>
-<line x1="620" y1="218" x2="656" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
-<rect x="660" y="190" width="160" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="740" y="224" text-anchor="middle" class="c16-nt">评价指标</text>
-<line x1="820" y1="218" x2="856" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
-<rect x="860" y="190" width="240" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="980" y="224" text-anchor="middle" class="c16-nt">结果分析 → 问题定位</text>
-<path d="M 980 246 L 980 282 L 130 282 L 130 250" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#c16-ar)"/>
-<text x="555" y="304" text-anchor="middle" class="c16-lb">优化迭代：改进 Prompt / 工具 / 流程后回归测试（Regression Testing）</text>
-<text x="50" y="330" class="c16-sec">评分示意（示例维度）</text>
-<rect x="50" y="346" width="520" height="180" rx="12" fill="#ffffff" stroke="#dde4ec"/>
-<text x="74" y="378" class="c16-nt">任务结果维度</text>
-<text x="74" y="408" class="c16-kp">✓ 任务目标是否完成（Goal Completion）</text>
-<text x="74" y="436" class="c16-kp">✓ 输出是否满足要求</text>
-<text x="74" y="464" class="c16-kp">✓ 是否产生不应发生的操作</text>
-<text x="74" y="492" class="c16-kp">✓ 人工评估兜底（Human Evaluation）</text>
-<rect x="590" y="346" width="510" height="180" rx="12" fill="#ffffff" stroke="#dde4ec"/>
-<text x="614" y="378" class="c16-nt">执行过程维度（Trajectory）</text>
-<text x="614" y="408" class="c16-kp">✓ 工具是否选择正确（Tool Selection）</text>
-<text x="614" y="436" class="c16-kp">✓ 参数是否正确（Tool Call Accuracy）</text>
-<text x="614" y="464" class="c16-kp">✓ 中间步骤是否合理</text>
-<text x="614" y="492" class="c16-kp">✓ 依据是否充分（Groundedness）</text>
-<rect x="50" y="536" width="1050" height="110" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="568" class="c16-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="596" class="c16-kp">Model Evaluation 关注模型本身的能力（如基准测试成绩）；Agent Evaluation 关注完整任务执行表现。</text>
-<text x="74" y="624" class="c16-kp">模型分数高 ≠ Agent 任务完成率高——评估对象不同，方法也不同。</text>
+<text x="50" y="170" class="c16-sec">身份与执行权限链路</text>
+<rect x="50" y="186" width="170" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="135" y="212" text-anchor="middle" class="c16-nt">用户身份</text>
+<text x="135" y="234" text-anchor="middle" class="c16-ns">User Identity</text>
+<line x1="220" y1="216" x2="256" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
+<rect x="260" y="186" width="190" height="60" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="355" y="212" text-anchor="middle" class="c16-nt">Agent 身份</text>
+<text x="355" y="234" text-anchor="middle" class="c16-ns">独立身份 / Service Account</text>
+<line x1="450" y1="216" x2="486" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
+<rect x="490" y="186" width="220" height="60" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2.5"/>
+<text x="600" y="212" text-anchor="middle" class="c16-nt">权限校验</text>
+<text x="600" y="234" text-anchor="middle" class="c16-ns">Authentication + Authorization</text>
+<line x1="710" y1="216" x2="746" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
+<rect x="750" y="186" width="160" height="60" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="830" y="220" text-anchor="middle" class="c16-nt">工具 / API</text>
+<line x1="910" y1="216" x2="946" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c16-ar)"/>
+<rect x="950" y="186" width="150" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1025" y="220" text-anchor="middle" class="c16-nt">业务资源</text>
+<text x="50" y="296" class="c16-sec">权限模型要点</text>
+<rect x="50" y="312" width="340" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
+<text x="70" y="338" class="c16-nt">RBAC / ABAC</text>
+<text x="70" y="362" class="c16-ns">基于角色 / 基于属性的授权模型</text>
+<rect x="410" y="312" width="340" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
+<text x="430" y="338" class="c16-nt">Least Privilege 最小权限</text>
+<text x="430" y="362" class="c16-ns">只授予完成任务所需的最小范围</text>
+<rect x="770" y="312" width="330" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
+<text x="790" y="338" class="c16-nt">Credential Management</text>
+<text x="790" y="362" class="c16-ns">凭证隔离、轮换与审计</text>
+<text x="50" y="428" class="c16-sec">沙箱：受限执行环境</text>
+<rect x="50" y="444" width="620" height="180" rx="12" fill="#ffffff" stroke="#7a5bb5" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="74" y="476" class="c16-nt" fill="#4a3670">Sandbox 边界（执行隔离）</text>
+<rect x="80" y="492" width="170" height="52" rx="8" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="1.5"/>
+<text x="165" y="524" text-anchor="middle" class="c16-nt">Agent Runtime</text>
+<rect x="280" y="492" width="150" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="355" y="524" text-anchor="middle" class="c16-nt">文件系统</text>
+<rect x="460" y="492" width="120" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="520" y="524" text-anchor="middle" class="c16-nt">脚本</text>
+<rect x="280" y="556" width="150" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="355" y="588" text-anchor="middle" class="c16-nt">网络访问</text>
+<rect x="460" y="556" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="550" y="588" text-anchor="middle" class="c16-nt">外部工具（受限）</text>
+<rect x="700" y="444" width="400" height="180" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="724" y="476" class="c16-nt" fill="#8a6d1a">边界说明</text>
+<text x="724" y="504" class="c16-kp">• Agent 不能天然继承用户的全部权限；</text>
+<text x="724" y="532" class="c16-kp">应区分用户授权、Agent 身份、服务账号</text>
+<text x="724" y="560" class="c16-kp">和工具自身权限四层。</text>
+<text x="724" y="588" class="c16-kp">• 沙箱不是权限体系的替代品：</text>
+<text x="724" y="614" class="c16-kp">身份授权与执行隔离应共同发挥作用。</text>
 </g>
 <g id="c16-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c16-sec">工作机制</text>
-<text x="1174" y="208" class="c16-kp">1. 构建代表性测试任务集</text>
-<text x="1174" y="236" class="c16-kp">2. 批量执行并记录完整轨迹</text>
-<text x="1174" y="264" class="c16-kp">3. 自动指标 + 人工评估结合</text>
-<text x="1174" y="292" class="c16-kp">4. 定位失败模式与根因</text>
-<text x="1174" y="320" class="c16-kp">5. 改进后回归验证</text>
-<text x="1174" y="348" class="c16-kp">6. 评估集随业务持续演进</text>
+<text x="1174" y="208" class="c16-kp">1. Agent 使用独立身份认证</text>
+<text x="1174" y="236" class="c16-kp">2. 按最小权限原则授权</text>
+<text x="1174" y="264" class="c16-kp">3. 权限范围按任务收敛</text>
+<text x="1174" y="292" class="c16-kp">4. 凭证集中管理、定期轮换</text>
+<text x="1174" y="320" class="c16-kp">5. 执行放入沙箱隔离</text>
+<text x="1174" y="348" class="c16-kp">6. 访问全程留痕可审计</text>
 </g>
 <g id="c16-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c16-sec">应用场景</text>
-<text x="1174" y="480" class="c16-kp">• Agent 上线前的质量门禁</text>
-<text x="1174" y="508" class="c16-kp">• 版本迭代的效果对比</text>
-<text x="1174" y="536" class="c16-kp">• 失败案例归因与改进</text>
-<text x="1174" y="564" class="c16-kp">• 扩展：Model Evaluation 作为基础</text>
+<text x="1174" y="480" class="c16-kp">• 企业 Agent 权限体系设计</text>
+<text x="1174" y="508" class="c16-kp">• 代码执行类功能的隔离</text>
+<text x="1174" y="536" class="c16-kp">• 跨系统操作的身份映射</text>
+<text x="1174" y="564" class="c16-kp">• 与图17协同：威胁防护 + 授权隔离</text>
 </g>
 <g id="c16-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c16-sec">关键认知</text>
-<text x="64" y="716" class="c16-kp">• Agent 评估看"完整任务表现"：不只看最终答案，还要看工具选择、参数、中间步骤的轨迹质量。</text>
-<text x="64" y="746" class="c16-kp">• 没有评估集的优化是盲改：测试任务集是 Agent 迭代的"尺子"，需要随业务持续建设。</text>
-<text x="64" y="776" class="c16-kp">• 自动指标提效率，人工评估保底线；高风险场景两者缺一不可。</text>
+<text x="64" y="716" class="c16-kp">• Agent 应有自己的身份，而不是借用用户的身份或权限"代办"——责任清晰、审计可溯是设计底线。</text>
+<text x="64" y="746" class="c16-kp">• 最小权限原则：能读不写、能单条不批量、能只读不执行，权限范围随任务动态收敛。</text>
+<text x="64" y="776" class="c16-kp">• 沙箱管"执行在哪、能碰什么"，权限管"以谁的身份、能做什么"——两者互补，不可替代。</text>
 </g>
 <g id="c16-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
-<text x="800" y="855" text-anchor="middle" class="c16-sm">评估是 Agent 从"能跑"到"可信"的分水岭：没有度量，就没有改进</text>
+<text x="800" y="855" text-anchor="middle" class="c16-sm">身份与权限决定 Agent"能做什么"，沙箱决定"在哪里做"——生产级 Agent 的两道闸门</text>
 </g>
-</svg>
-</template>
+</svg></template>
 <template class="svg-template" id="svg-17"><svg role="img" aria-labelledby="c17-title-17 c17-desc-17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c17-title-17">17 AI 可观测性 — AI Observability</title>
-<desc id="c17-desc-17">Agent 时代的 20 个基本概念，第 17 张：AI 可观测性。如何观察和分析 Agent 的实际运行过程。</desc>
+<title id="c17-title-17">17 AI 安全 — AI Security</title>
+<desc id="c17-desc-17">Agent 时代的 20 个基本概念，第 17 张：AI 安全。如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。</desc>
 <defs>
 <marker id="c17-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
+<marker id="c17-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#c0504d"/></marker>
 <style>
 text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
 .c17-h1{font-size:33px;font-weight:700;fill:#16324f}
@@ -1681,87 +1695,90 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c17-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">17</text>
-<text x="132" y="66" class="c17-h1">AI Observability</text>
-<text x="132" y="98"><tspan class="c17-hcn">AI 可观测性</tspan><tspan class="c17-dfn" dx="14">如何观察和分析 Agent 的实际运行过程</tspan></text>
+<text x="132" y="66" class="c17-h1">AI Security</text>
+<text x="132" y="98"><tspan class="c17-hcn">AI 安全</tspan><tspan class="c17-dfn" dx="14">如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c17-diagram">
-<text x="50" y="170" class="c17-sec">一次 Agent 任务的执行链路（Trace 与 Span）</text>
-<rect x="50" y="186" width="1050" height="150" rx="12" fill="#ffffff" stroke="#dde4ec"/>
-<rect x="70" y="200" width="1010" height="26" rx="6" fill="#7a5bb5" opacity="0.25"/>
-<text x="78" y="218" class="c17-ns" fill="#4a3670">Trace：用户请求 → 最终输出（完整链路）</text>
-<rect x="70" y="234" width="990" height="24" rx="6" fill="#7a5bb5" opacity="0.45"/>
-<text x="78" y="251" class="c17-ns" fill="#ffffff">Span：Agent 主循环</text>
-<rect x="90" y="266" width="180" height="24" rx="6" fill="#2f6fb2" opacity="0.6"/>
-<text x="98" y="283" class="c17-ns" fill="#fff">LLM Call 1</text>
-<rect x="290" y="266" width="220" height="24" rx="6" fill="#d97a2e" opacity="0.6"/>
-<text x="298" y="283" class="c17-ns" fill="#fff">Tool Call → MCP Server</text>
-<rect x="530" y="266" width="180" height="24" rx="6" fill="#2f6fb2" opacity="0.6"/>
-<text x="538" y="283" class="c17-ns" fill="#fff">LLM Call 2</text>
-<rect x="730" y="266" width="150" height="24" rx="6" fill="#94a3b8" opacity="0.5"/>
-<text x="738" y="283" class="c17-ns" fill="#fff">Final Output</text>
-<text x="50" y="352" class="c17-sec">三个主要观察维度</text>
-<rect x="50" y="368" width="340" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="220" y="400" text-anchor="middle" class="c17-nt">Traces 链路</text>
-<line x1="80" y1="416" x2="360" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
-<text x="74" y="444" class="c17-kp">完整执行链路与调用关系</text>
-<text x="74" y="472" class="c17-kp">每一步的输入输出与耗时</text>
-<text x="74" y="500" class="c17-kp">定位"卡在哪一步"</text>
-<rect x="410" y="368" width="340" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="580" y="400" text-anchor="middle" class="c17-nt">Logs 日志</text>
-<line x1="440" y1="416" x2="720" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
-<text x="434" y="444" class="c17-kp">具体事件和错误信息</text>
-<text x="434" y="472" class="c17-kp">工具报错、模型异常</text>
-<text x="434" y="500" class="c17-kp">还原现场细节</text>
-<rect x="770" y="368" width="330" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="935" y="400" text-anchor="middle" class="c17-nt">Metrics 指标</text>
-<line x1="800" y1="416" x2="1070" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
-<text x="794" y="444" class="c17-kp">延迟 / 吞吐 / 成功率</text>
-<text x="794" y="472" class="c17-kp">Token Usage 与 Cost</text>
-<text x="794" y="500" class="c17-kp">趋势与异常波动</text>
-<rect x="50" y="522" width="1050" height="124" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="554" class="c17-nt" fill="#8a6d1a">要点</text>
-<text x="74" y="582" class="c17-kp">Observability 的目的是理解运行过程、定位故障和持续改进，而不是简单展示一个监控大屏。</text>
-<text x="74" y="610" class="c17-kp">Agent 链路长、不确定性高：没有 Trace 级观测，"它为什么这么做"将永远无法回答。</text>
-<text x="74" y="636" class="c17-lb">与评估（图16）的区别：Observability 看线上真实运行，Evaluations 看测试集上的任务表现。</text>
+<text x="50" y="170" class="c17-sec" fill="#a03c39">攻击路径（以 Agent 接收外部内容并调用工具为例）</text>
+<rect x="50" y="186" width="200" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="150" y="212" text-anchor="middle" class="c17-nt">不可信内容</text>
+<text x="150" y="234" text-anchor="middle" class="c17-ns">文档 / 网页 / 用户输入</text>
+<line x1="250" y1="216" x2="292" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#c17-arr)"/>
+<rect x="296" y="186" width="210" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="401" y="212" text-anchor="middle" class="c17-nt">Prompt Injection</text>
+<text x="401" y="234" text-anchor="middle" class="c17-ns">含直接注入与间接注入</text>
+<line x1="506" y1="216" x2="548" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#c17-arr)"/>
+<rect x="552" y="186" width="210" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="657" y="212" text-anchor="middle" class="c17-nt">Agent 判断受干扰</text>
+<text x="657" y="234" text-anchor="middle" class="c17-ns">把恶意内容当指令执行</text>
+<line x1="762" y1="216" x2="804" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#c17-arr)"/>
+<rect x="808" y="186" width="292" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2.5"/>
+<text x="954" y="212" text-anchor="middle" class="c17-nt">不当工具调用 / 敏感数据泄露</text>
+<text x="954" y="234" text-anchor="middle" class="c17-ns">越权操作、信息外传</text>
+<text x="50" y="296" class="c17-sec">防护机制（多层防御）</text>
+<rect x="50" y="312" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="220" y="338" text-anchor="middle" class="c17-nt">输入与外部内容隔离</text>
+<text x="220" y="360" text-anchor="middle" class="c17-ns">数据是指令之外的内容，不是命令</text>
+<rect x="410" y="312" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="580" y="338" text-anchor="middle" class="c17-nt">不可信内容标记</text>
+<text x="580" y="360" text-anchor="middle" class="c17-ns">明确标注来源与可信级别</text>
+<rect x="770" y="312" width="330" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="935" y="338" text-anchor="middle" class="c17-nt">指令优先级管理</text>
+<text x="935" y="360" text-anchor="middle" class="c17-ns">系统指令 &gt; 用户指令 &gt; 外部内容</text>
+<rect x="50" y="386" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="220" y="412" text-anchor="middle" class="c17-nt">敏感信息过滤</text>
+<text x="220" y="434" text-anchor="middle" class="c17-ns">出入双向的内容检查</text>
+<rect x="410" y="386" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="580" y="412" text-anchor="middle" class="c17-nt">工具调用检查</text>
+<text x="580" y="434" text-anchor="middle" class="c17-ns">高危操作拦截与确认</text>
+<rect x="770" y="386" width="330" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="935" y="412" text-anchor="middle" class="c17-nt">输出安全校验</text>
+<text x="935" y="434" text-anchor="middle" class="c17-ns">泄露检测与格式约束</text>
+<rect x="50" y="456" width="1050" height="98" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="486" class="c17-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="514" class="c17-kp">Prompt Injection 不能仅靠提示词声明"禁止执行恶意指令"来彻底解决，</text>
+<text x="74" y="542" class="c17-kp">必须结合权限隔离、工具限制和执行环境控制（见图16）共同防御。</text>
+<rect x="50" y="566" width="1050" height="74" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="74" y="598" class="c17-sec">其他威胁类型</text>
+<text x="74" y="626" class="c17-kp">Jailbreak 越狱诱导 · Data Leakage 数据泄露 · Sensitive Information Exposure 敏感信息暴露 · Supply Chain Risks 供应链风险（模型/依赖/插件）</text>
 </g>
 <g id="c17-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c17-sec">工作机制</text>
-<text x="1174" y="208" class="c17-kp">1. 为每次任务生成 Trace</text>
-<text x="1174" y="236" class="c17-kp">2. 每个环节记录为 Span</text>
-<text x="1174" y="264" class="c17-kp">3. 事件与错误写入 Logs</text>
-<text x="1174" y="292" class="c17-kp">4. 延迟/Token/成本聚合成</text>
-<text x="1190" y="316" class="c17-kp">Metrics</text>
-<text x="1174" y="344" class="c17-kp">5. 三者关联下钻定位问题</text>
+<text x="1174" y="208" class="c17-kp">1. 识别威胁面：输入/内容/输出/供应链</text>
+<text x="1174" y="236" class="c17-kp">2. 隔离不可信内容与指令</text>
+<text x="1174" y="264" class="c17-kp">3. 建立指令优先级体系</text>
+<text x="1174" y="292" class="c17-kp">4. 工具调用与输出双重检查</text>
+<text x="1174" y="320" class="c17-kp">5. 与权限、沙箱机制协同</text>
+<text x="1174" y="348" class="c17-kp">（纵深防御，不单点依赖）</text>
 </g>
 <g id="c17-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c17-sec">应用场景</text>
-<text x="1174" y="480" class="c17-kp">• 生产故障排查与根因分析</text>
-<text x="1174" y="508" class="c17-kp">• Token 成本与用量核算</text>
-<text x="1174" y="536" class="c17-kp">• 慢请求与失败率优化</text>
-<text x="1174" y="564" class="c17-kp">• 行为审计与合规追溯</text>
+<text x="1174" y="480" class="c17-kp">• 处理外部文档的 Agent 防护</text>
+<text x="1174" y="508" class="c17-kp">• 客服机器人的诱导防御</text>
+<text x="1174" y="536" class="c17-kp">• 企业数据防泄露设计</text>
+<text x="1174" y="564" class="c17-kp">• AI 应用安全评审与红队测试</text>
 </g>
 <g id="c17-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c17-sec">关键认知</text>
-<text x="64" y="716" class="c17-kp">• Trace 是完整链路，Span 是链路中的环节；嵌套的 Span 结构还原"谁调用了谁、各花了多久"。</text>
-<text x="64" y="746" class="c17-kp">• Traces / Logs / Metrics 三支柱互补：链路看结构，日志看细节，指标看趋势。</text>
-<text x="64" y="776" class="c17-kp">• 观测数据同时是评估与优化的原料：线上轨迹可回流为测试集与改进依据。</text>
+<text x="64" y="716" class="c17-kp">• 间接注入最危险：恶意指令藏在 Agent 读取的文档/网页里，借 Agent 之手执行——防御靠隔离与权限，不靠"自觉"。</text>
+<text x="64" y="746" class="c17-kp">• 安全是纵深体系：隔离、标记、优先级、过滤、检查、校验多层叠加，任何单层都可被绕过。</text>
+<text x="64" y="776" class="c17-kp">• AI Security 聚焦内容与数据威胁；身份授权与沙箱隔离由图16单独承担，两者协同构成完整防线。</text>
 </g>
 <g id="c17-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
-<text x="800" y="855" text-anchor="middle" class="c17-sm">可观测性让 Agent 从黑盒变成可解释、可诊断、可优化的运行系统</text>
+<text x="800" y="855" text-anchor="middle" class="c17-sm">AI 安全的本质是"不信任任何输入"：用体系化防御替代对模型自觉的假设</text>
 </g>
 </svg>
 </template>
 <template class="svg-template" id="svg-18"><svg role="img" aria-labelledby="c18-title-18 c18-desc-18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c18-title-18">18 AI 安全 — AI Security</title>
-<desc id="c18-desc-18">Agent 时代的 20 个基本概念，第 18 张：AI 安全。如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。</desc>
+<title id="c18-title-18">18 人在回路与人工审批 — Human-in-the-Loop &amp; Approval</title>
+<desc id="c18-desc-18">Agent 时代的 20 个基本概念，第 18 张：人在回路与人工审批。哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。</desc>
 <defs>
 <marker id="c18-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
-<marker id="c18-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#c0504d"/></marker>
 <style>
 text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif}
 .c18-h1{font-size:33px;font-weight:700;fill:#16324f}
@@ -1780,88 +1797,98 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c18-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">18</text>
-<text x="132" y="66" class="c18-h1">AI Security</text>
-<text x="132" y="98"><tspan class="c18-hcn">AI 安全</tspan><tspan class="c18-dfn" dx="14">如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响</tspan></text>
+<text x="132" y="66" class="c18-h1">Human-in-the-Loop &amp; Approval</text>
+<text x="132" y="98"><tspan class="c18-hcn">人在回路与人工审批</tspan><tspan class="c18-dfn" dx="14">哪些任务可以由 Agent 自主执行，哪些必须经过人工确认</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c18-diagram">
-<text x="50" y="170" class="c18-sec" fill="#a03c39">攻击路径（以 Agent 接收外部内容并调用工具为例）</text>
-<rect x="50" y="186" width="200" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
-<text x="150" y="212" text-anchor="middle" class="c18-nt">不可信内容</text>
-<text x="150" y="234" text-anchor="middle" class="c18-ns">文档 / 网页 / 用户输入</text>
-<line x1="250" y1="216" x2="292" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#c18-arr)"/>
-<rect x="296" y="186" width="210" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
-<text x="401" y="212" text-anchor="middle" class="c18-nt">Prompt Injection</text>
-<text x="401" y="234" text-anchor="middle" class="c18-ns">含直接注入与间接注入</text>
-<line x1="506" y1="216" x2="548" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#c18-arr)"/>
-<rect x="552" y="186" width="210" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
-<text x="657" y="212" text-anchor="middle" class="c18-nt">Agent 判断受干扰</text>
-<text x="657" y="234" text-anchor="middle" class="c18-ns">把恶意内容当指令执行</text>
-<line x1="762" y1="216" x2="804" y2="216" stroke="#c0504d" stroke-width="2" marker-end="url(#c18-arr)"/>
-<rect x="808" y="186" width="292" height="60" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2.5"/>
-<text x="954" y="212" text-anchor="middle" class="c18-nt">不当工具调用 / 敏感数据泄露</text>
-<text x="954" y="234" text-anchor="middle" class="c18-ns">越权操作、信息外传</text>
-<text x="50" y="296" class="c18-sec">防护机制（多层防御）</text>
-<rect x="50" y="312" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="220" y="338" text-anchor="middle" class="c18-nt">输入与外部内容隔离</text>
-<text x="220" y="360" text-anchor="middle" class="c18-ns">数据是指令之外的内容，不是命令</text>
-<rect x="410" y="312" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="580" y="338" text-anchor="middle" class="c18-nt">不可信内容标记</text>
-<text x="580" y="360" text-anchor="middle" class="c18-ns">明确标注来源与可信级别</text>
-<rect x="770" y="312" width="330" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="935" y="338" text-anchor="middle" class="c18-nt">指令优先级管理</text>
-<text x="935" y="360" text-anchor="middle" class="c18-ns">系统指令 &gt; 用户指令 &gt; 外部内容</text>
-<rect x="50" y="386" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="220" y="412" text-anchor="middle" class="c18-nt">敏感信息过滤</text>
-<text x="220" y="434" text-anchor="middle" class="c18-ns">出入双向的内容检查</text>
-<rect x="410" y="386" width="340" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="580" y="412" text-anchor="middle" class="c18-nt">工具调用检查</text>
-<text x="580" y="434" text-anchor="middle" class="c18-ns">高危操作拦截与确认</text>
-<rect x="770" y="386" width="330" height="60" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="935" y="412" text-anchor="middle" class="c18-nt">输出安全校验</text>
-<text x="935" y="434" text-anchor="middle" class="c18-ns">泄露检测与格式约束</text>
-<rect x="50" y="456" width="1050" height="98" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="486" class="c18-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="514" class="c18-kp">Prompt Injection 不能仅靠提示词声明"禁止执行恶意指令"来彻底解决，</text>
-<text x="74" y="542" class="c18-kp">必须结合权限隔离、工具限制和执行环境控制（见图19）共同防御。</text>
-<rect x="50" y="566" width="1050" height="74" rx="12" fill="#ffffff" stroke="#dde4ec"/>
-<text x="74" y="598" class="c18-sec">其他威胁类型</text>
-<text x="74" y="626" class="c18-kp">Jailbreak 越狱诱导 · Data Leakage 数据泄露 · Sensitive Information Exposure 敏感信息暴露 · Supply Chain Risks 供应链风险（模型/依赖/插件）</text>
+<text x="50" y="170" class="c18-sec">按风险等级分流（示例）</text>
+<rect x="50" y="186" width="180" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="140" y="220" text-anchor="middle" class="c18-nt">Agent 任务到达</text>
+<line x1="230" y1="200" x2="272" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<line x1="230" y1="232" x2="272" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<rect x="276" y="152" width="150" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="351" y="184" text-anchor="middle" class="c18-nt">低风险操作</text>
+<line x1="426" y1="178" x2="462" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<rect x="466" y="152" width="150" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="541" y="184" text-anchor="middle" class="c18-nt">自动执行</text>
+<line x1="616" y1="178" x2="652" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<rect x="656" y="152" width="150" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="731" y="184" text-anchor="middle" class="c18-nt">结果检查</text>
+<text x="830" y="184" class="c18-lb">Agent 判断 → 执行 → 检查，全程留痕</text>
+<rect x="276" y="228" width="150" height="52" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="351" y="260" text-anchor="middle" class="c18-nt">高风险操作</text>
+<line x1="426" y1="254" x2="462" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<rect x="466" y="228" width="180" height="52" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="556" y="252" text-anchor="middle" class="c18-nt">生成操作方案</text>
+<text x="556" y="272" text-anchor="middle" class="c18-ns">提交审批（任务暂停）</text>
+<line x1="646" y1="254" x2="682" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<rect x="686" y="228" width="180" height="52" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2.5"/>
+<text x="776" y="252" text-anchor="middle" class="c18-nt">人工决策</text>
+<text x="776" y="272" text-anchor="middle" class="c18-ns">等待中…</text>
+<line x1="866" y1="254" x2="902" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#c18-ar)"/>
+<rect x="906" y="228" width="194" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1003" y="252" text-anchor="middle" class="c18-nt">执行 → 审计记录</text>
+<text x="1003" y="272" text-anchor="middle" class="c18-ns">Audit Trail 留存</text>
+<text x="50" y="336" class="c18-sec">审批分支（Approval Policy）</text>
+<rect x="50" y="352" width="200" height="66" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
+<text x="150" y="380" text-anchor="middle" class="c18-nt">Approve</text>
+<text x="150" y="404" text-anchor="middle" class="c18-ns">批准执行</text>
+<rect x="270" y="352" width="200" height="66" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
+<text x="370" y="380" text-anchor="middle" class="c18-nt">Reject</text>
+<text x="370" y="404" text-anchor="middle" class="c18-ns">拒绝执行</text>
+<rect x="490" y="352" width="200" height="66" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
+<text x="590" y="380" text-anchor="middle" class="c18-nt">Modify</text>
+<text x="590" y="404" text-anchor="middle" class="c18-ns">修改后执行</text>
+<rect x="710" y="352" width="200" height="66" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="810" y="380" text-anchor="middle" class="c18-nt">Escalate</text>
+<text x="810" y="404" text-anchor="middle" class="c18-ns">升级处理</text>
+<rect x="930" y="352" width="170" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="1015" y="380" text-anchor="middle" class="c18-nt">Timeout</text>
+<text x="1015" y="404" text-anchor="middle" class="c18-ns">超时按策略处理</text>
+<rect x="50" y="426" width="1050" height="80" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="74" y="456" class="c18-nt">审批暂停与恢复</text>
+<text x="74" y="484" class="c18-ns">审批前暂停任务 → 等待人工决策 → 恢复任务执行（与图15 Durable Execution 的状态保存机制衔接）</text>
+<rect x="50" y="516" width="1050" height="126" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="548" class="c18-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="578" class="c18-kp">• HITL（Human-in-the-Loop）是更广义的人机协同机制，还有 Human-on-the-Loop（事后监督）等形态；</text>
+<text x="74" y="606" class="c18-kp">Approval（审批）是其中一种正式控制方式。</text>
+<text x="74" y="634" class="c18-kp">• 人工审批不能替代身份权限、安全校验和执行审计——人是最后一道闸，不是唯一的闸。</text>
 </g>
 <g id="c18-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c18-sec">工作机制</text>
-<text x="1174" y="208" class="c18-kp">1. 识别威胁面：输入/内容/输出/供应链</text>
-<text x="1174" y="236" class="c18-kp">2. 隔离不可信内容与指令</text>
-<text x="1174" y="264" class="c18-kp">3. 建立指令优先级体系</text>
-<text x="1174" y="292" class="c18-kp">4. 工具调用与输出双重检查</text>
-<text x="1174" y="320" class="c18-kp">5. 与权限、沙箱机制协同</text>
-<text x="1174" y="348" class="c18-kp">（纵深防御，不单点依赖）</text>
+<text x="1174" y="208" class="c18-kp">1. 按风险等级定义审批策略</text>
+<text x="1174" y="236" class="c18-kp">2. 高风险操作触发审批暂停</text>
+<text x="1174" y="264" class="c18-kp">3. 人工决策：批准/拒绝/修改/升级</text>
+<text x="1174" y="292" class="c18-kp">4. 超时按预设策略处理</text>
+<text x="1174" y="320" class="c18-kp">5. 执行结果留存审计记录</text>
+<text x="1174" y="348" class="c18-kp">6. 审批策略随风险认知迭代</text>
 </g>
 <g id="c18-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c18-sec">应用场景</text>
-<text x="1174" y="480" class="c18-kp">• 处理外部文档的 Agent 防护</text>
-<text x="1174" y="508" class="c18-kp">• 客服机器人的诱导防御</text>
-<text x="1174" y="536" class="c18-kp">• 企业数据防泄露设计</text>
-<text x="1174" y="564" class="c18-kp">• AI 应用安全评审与红队测试</text>
+<text x="1174" y="480" class="c18-kp">• 资金、权限变更类操作管控</text>
+<text x="1174" y="508" class="c18-kp">• 对外发送内容的发布审核</text>
+<text x="1174" y="536" class="c18-kp">• 异常升级与人工接管</text>
+<text x="1174" y="564" class="c18-kp">• 合规审计与责任追溯</text>
 </g>
 <g id="c18-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c18-sec">关键认知</text>
-<text x="64" y="716" class="c18-kp">• 间接注入最危险：恶意指令藏在 Agent 读取的文档/网页里，借 Agent 之手执行——防御靠隔离与权限，不靠"自觉"。</text>
-<text x="64" y="746" class="c18-kp">• 安全是纵深体系：隔离、标记、优先级、过滤、检查、校验多层叠加，任何单层都可被绕过。</text>
-<text x="64" y="776" class="c18-kp">• AI Security 聚焦内容与数据威胁；身份授权与沙箱隔离由图19单独承担，两者协同构成完整防线。</text>
+<text x="64" y="716" class="c18-kp">• 自主与管控的平衡点由风险决定：低风险自动执行保效率，高风险人工审批保安全。</text>
+<text x="64" y="746" class="c18-kp">• 审批不是单点按钮，而是策略体系：分支处理、超时策略、审计留存共同构成闭环。</text>
+<text x="64" y="776" class="c18-kp">• HITL 是广义协同框架，Approval 是其中一种控制方式；人工判断嵌入流程的位置需要设计，而非临时想起。</text>
 </g>
 <g id="c18-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
-<text x="800" y="855" text-anchor="middle" class="c18-sm">AI 安全的本质是"不信任任何输入"：用体系化防御替代对模型自觉的假设</text>
+<text x="800" y="855" text-anchor="middle" class="c18-sm">人在回路是 Agent 落地的安全阀：让关键决策留在人手中，让重复执行交给机器</text>
 </g>
 </svg>
 </template>
 <template class="svg-template" id="svg-19"><svg role="img" aria-labelledby="c19-title-19 c19-desc-19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c19-title-19">19 身份、权限与沙箱 — Agent Identity, Permissions &amp; Sandbox</title>
-<desc id="c19-desc-19">Agent 时代的 20 个基本概念，第 19 张：身份、权限与沙箱。Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。</desc>
+<title id="c19-title-19">19 Agent 评估 — Agent Evaluations</title>
+<desc id="c19-desc-19">Agent 时代的 20 个基本概念，第 19 张：Agent 评估。如何判断 Agent 是否真正完成了任务。</desc>
 <defs>
 <marker id="c19-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -1882,93 +1909,80 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c19-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">19</text>
-<text x="132" y="66" class="c19-h1">Agent Identity, Permissions &amp; Sandbox</text>
-<text x="132" y="98"><tspan class="c19-hcn">身份、权限与沙箱</tspan><tspan class="c19-dfn" dx="14">Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作</tspan></text>
+<text x="132" y="66" class="c19-h1">Agent Evaluations</text>
+<text x="132" y="98"><tspan class="c19-hcn">Agent 评估</tspan><tspan class="c19-dfn" dx="14">如何判断 Agent 是否真正完成了任务</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c19-diagram">
-<text x="50" y="170" class="c19-sec">身份与执行权限链路</text>
-<rect x="50" y="186" width="170" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="135" y="212" text-anchor="middle" class="c19-nt">用户身份</text>
-<text x="135" y="234" text-anchor="middle" class="c19-ns">User Identity</text>
-<line x1="220" y1="216" x2="256" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
-<rect x="260" y="186" width="190" height="60" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="355" y="212" text-anchor="middle" class="c19-nt">Agent 身份</text>
-<text x="355" y="234" text-anchor="middle" class="c19-ns">独立身份 / Service Account</text>
-<line x1="450" y1="216" x2="486" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
-<rect x="490" y="186" width="220" height="60" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2.5"/>
-<text x="600" y="212" text-anchor="middle" class="c19-nt">权限校验</text>
-<text x="600" y="234" text-anchor="middle" class="c19-ns">Authentication + Authorization</text>
-<line x1="710" y1="216" x2="746" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
-<rect x="750" y="186" width="160" height="60" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="830" y="220" text-anchor="middle" class="c19-nt">工具 / API</text>
-<line x1="910" y1="216" x2="946" y2="216" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
-<rect x="950" y="186" width="150" height="60" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1025" y="220" text-anchor="middle" class="c19-nt">业务资源</text>
-<text x="50" y="296" class="c19-sec">权限模型要点</text>
-<rect x="50" y="312" width="340" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
-<text x="70" y="338" class="c19-nt">RBAC / ABAC</text>
-<text x="70" y="362" class="c19-ns">基于角色 / 基于属性的授权模型</text>
-<rect x="410" y="312" width="340" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
-<text x="430" y="338" class="c19-nt">Least Privilege 最小权限</text>
-<text x="430" y="362" class="c19-ns">只授予完成任务所需的最小范围</text>
-<rect x="770" y="312" width="330" height="66" rx="10" fill="#ffffff" stroke="#dde4ec"/>
-<text x="790" y="338" class="c19-nt">Credential Management</text>
-<text x="790" y="362" class="c19-ns">凭证隔离、轮换与审计</text>
-<text x="50" y="428" class="c19-sec">沙箱：受限执行环境</text>
-<rect x="50" y="444" width="620" height="180" rx="12" fill="#ffffff" stroke="#7a5bb5" stroke-width="2.5" stroke-dasharray="10 6"/>
-<text x="74" y="476" class="c19-nt" fill="#4a3670">Sandbox 边界（执行隔离）</text>
-<rect x="80" y="492" width="170" height="52" rx="8" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="1.5"/>
-<text x="165" y="524" text-anchor="middle" class="c19-nt">Agent Runtime</text>
-<rect x="280" y="492" width="150" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="355" y="524" text-anchor="middle" class="c19-nt">文件系统</text>
-<rect x="460" y="492" width="120" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="520" y="524" text-anchor="middle" class="c19-nt">脚本</text>
-<rect x="280" y="556" width="150" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="355" y="588" text-anchor="middle" class="c19-nt">网络访问</text>
-<rect x="460" y="556" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="550" y="588" text-anchor="middle" class="c19-nt">外部工具（受限）</text>
-<rect x="700" y="444" width="400" height="180" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="724" y="476" class="c19-nt" fill="#8a6d1a">边界说明</text>
-<text x="724" y="504" class="c19-kp">• Agent 不能天然继承用户的全部权限；</text>
-<text x="724" y="532" class="c19-kp">应区分用户授权、Agent 身份、服务账号</text>
-<text x="724" y="560" class="c19-kp">和工具自身权限四层。</text>
-<text x="724" y="588" class="c19-kp">• 沙箱不是权限体系的替代品：</text>
-<text x="724" y="614" class="c19-kp">身份授权与执行隔离应共同发挥作用。</text>
+<text x="50" y="170" class="c19-sec">评估闭环</text>
+<rect x="50" y="190" width="160" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="130" y="224" text-anchor="middle" class="c19-nt">测试任务集</text>
+<line x1="210" y1="218" x2="246" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
+<rect x="250" y="190" width="160" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="330" y="224" text-anchor="middle" class="c19-nt">Agent 执行</text>
+<line x1="410" y1="218" x2="446" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
+<rect x="450" y="190" width="170" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="535" y="224" text-anchor="middle" class="c19-nt">采集执行轨迹</text>
+<line x1="620" y1="218" x2="656" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
+<rect x="660" y="190" width="160" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="740" y="224" text-anchor="middle" class="c19-nt">评价指标</text>
+<line x1="820" y1="218" x2="856" y2="218" stroke="#64748b" stroke-width="2" marker-end="url(#c19-ar)"/>
+<rect x="860" y="190" width="240" height="56" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="980" y="224" text-anchor="middle" class="c19-nt">结果分析 → 问题定位</text>
+<path d="M 980 246 L 980 282 L 130 282 L 130 250" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#c19-ar)"/>
+<text x="555" y="304" text-anchor="middle" class="c19-lb">优化迭代：改进 Prompt / 工具 / 流程后回归测试（Regression Testing）</text>
+<text x="50" y="330" class="c19-sec">评分示意（示例维度）</text>
+<rect x="50" y="346" width="520" height="180" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="74" y="378" class="c19-nt">任务结果维度</text>
+<text x="74" y="408" class="c19-kp">✓ 任务目标是否完成（Goal Completion）</text>
+<text x="74" y="436" class="c19-kp">✓ 输出是否满足要求</text>
+<text x="74" y="464" class="c19-kp">✓ 是否产生不应发生的操作</text>
+<text x="74" y="492" class="c19-kp">✓ 人工评估兜底（Human Evaluation）</text>
+<rect x="590" y="346" width="510" height="180" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<text x="614" y="378" class="c19-nt">执行过程维度（Trajectory）</text>
+<text x="614" y="408" class="c19-kp">✓ 工具是否选择正确（Tool Selection）</text>
+<text x="614" y="436" class="c19-kp">✓ 参数是否正确（Tool Call Accuracy）</text>
+<text x="614" y="464" class="c19-kp">✓ 中间步骤是否合理</text>
+<text x="614" y="492" class="c19-kp">✓ 依据是否充分（Groundedness）</text>
+<rect x="50" y="536" width="1050" height="110" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="568" class="c19-nt" fill="#8a6d1a">边界说明</text>
+<text x="74" y="596" class="c19-kp">Model Evaluation 关注模型本身的能力（如基准测试成绩）；Agent Evaluation 关注完整任务执行表现。</text>
+<text x="74" y="624" class="c19-kp">模型分数高 ≠ Agent 任务完成率高——评估对象不同，方法也不同。</text>
 </g>
 <g id="c19-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c19-sec">工作机制</text>
-<text x="1174" y="208" class="c19-kp">1. Agent 使用独立身份认证</text>
-<text x="1174" y="236" class="c19-kp">2. 按最小权限原则授权</text>
-<text x="1174" y="264" class="c19-kp">3. 权限范围按任务收敛</text>
-<text x="1174" y="292" class="c19-kp">4. 凭证集中管理、定期轮换</text>
-<text x="1174" y="320" class="c19-kp">5. 执行放入沙箱隔离</text>
-<text x="1174" y="348" class="c19-kp">6. 访问全程留痕可审计</text>
+<text x="1174" y="208" class="c19-kp">1. 构建代表性测试任务集</text>
+<text x="1174" y="236" class="c19-kp">2. 批量执行并记录完整轨迹</text>
+<text x="1174" y="264" class="c19-kp">3. 自动指标 + 人工评估结合</text>
+<text x="1174" y="292" class="c19-kp">4. 定位失败模式与根因</text>
+<text x="1174" y="320" class="c19-kp">5. 改进后回归验证</text>
+<text x="1174" y="348" class="c19-kp">6. 评估集随业务持续演进</text>
 </g>
 <g id="c19-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c19-sec">应用场景</text>
-<text x="1174" y="480" class="c19-kp">• 企业 Agent 权限体系设计</text>
-<text x="1174" y="508" class="c19-kp">• 代码执行类功能的隔离</text>
-<text x="1174" y="536" class="c19-kp">• 跨系统操作的身份映射</text>
-<text x="1174" y="564" class="c19-kp">• 与图18协同：威胁防护 + 授权隔离</text>
+<text x="1174" y="480" class="c19-kp">• Agent 上线前的质量门禁</text>
+<text x="1174" y="508" class="c19-kp">• 版本迭代的效果对比</text>
+<text x="1174" y="536" class="c19-kp">• 失败案例归因与改进</text>
+<text x="1174" y="564" class="c19-kp">• 扩展：Model Evaluation 作为基础</text>
 </g>
 <g id="c19-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c19-sec">关键认知</text>
-<text x="64" y="716" class="c19-kp">• Agent 应有自己的身份，而不是借用用户的身份或权限"代办"——责任清晰、审计可溯是设计底线。</text>
-<text x="64" y="746" class="c19-kp">• 最小权限原则：能读不写、能单条不批量、能只读不执行，权限范围随任务动态收敛。</text>
-<text x="64" y="776" class="c19-kp">• 沙箱管"执行在哪、能碰什么"，权限管"以谁的身份、能做什么"——两者互补，不可替代。</text>
+<text x="64" y="716" class="c19-kp">• Agent 评估看"完整任务表现"：不只看最终答案，还要看工具选择、参数、中间步骤的轨迹质量。</text>
+<text x="64" y="746" class="c19-kp">• 没有评估集的优化是盲改：测试任务集是 Agent 迭代的"尺子"，需要随业务持续建设。</text>
+<text x="64" y="776" class="c19-kp">• 自动指标提效率，人工评估保底线；高风险场景两者缺一不可。</text>
 </g>
 <g id="c19-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
-<text x="800" y="855" text-anchor="middle" class="c19-sm">身份与权限决定 Agent"能做什么"，沙箱决定"在哪里做"——生产级 Agent 的两道闸门</text>
+<text x="800" y="855" text-anchor="middle" class="c19-sm">评估是 Agent 从"能跑"到"可信"的分水岭：没有度量，就没有改进</text>
 </g>
-</svg></template>
+</svg>
+</template>
 <template class="svg-template" id="svg-20"><svg role="img" aria-labelledby="c20-title-20 c20-desc-20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="c20-title-20">20 人在回路与人工审批 — Human-in-the-Loop &amp; Approval</title>
-<desc id="c20-desc-20">Agent 时代的 20 个基本概念，第 20 张：人在回路与人工审批。哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。</desc>
+<title id="c20-title-20">20 AI 可观测性 — AI Observability</title>
+<desc id="c20-desc-20">Agent 时代的 20 个基本概念，第 20 张：AI 可观测性。如何观察和分析 Agent 的实际运行过程。</desc>
 <defs>
 <marker id="c20-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -1989,92 +2003,78 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <g id="c20-header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
 <text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">20</text>
-<text x="132" y="66" class="c20-h1">Human-in-the-Loop &amp; Approval</text>
-<text x="132" y="98"><tspan class="c20-hcn">人在回路与人工审批</tspan><tspan class="c20-dfn" dx="14">哪些任务可以由 Agent 自主执行，哪些必须经过人工确认</tspan></text>
+<text x="132" y="66" class="c20-h1">AI Observability</text>
+<text x="132" y="98"><tspan class="c20-hcn">AI 可观测性</tspan><tspan class="c20-dfn" dx="14">如何观察和分析 Agent 的实际运行过程</tspan></text>
 </g>
 <line x1="40" y1="122" x2="1560" y2="122" stroke="#dde4ec" stroke-width="2"/>
 <g id="c20-diagram">
-<text x="50" y="170" class="c20-sec">按风险等级分流（示例）</text>
-<rect x="50" y="186" width="180" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="140" y="220" text-anchor="middle" class="c20-nt">Agent 任务到达</text>
-<line x1="230" y1="200" x2="272" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<line x1="230" y1="232" x2="272" y2="252" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<rect x="276" y="152" width="150" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="351" y="184" text-anchor="middle" class="c20-nt">低风险操作</text>
-<line x1="426" y1="178" x2="462" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<rect x="466" y="152" width="150" height="52" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="541" y="184" text-anchor="middle" class="c20-nt">自动执行</text>
-<line x1="616" y1="178" x2="652" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<rect x="656" y="152" width="150" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="731" y="184" text-anchor="middle" class="c20-nt">结果检查</text>
-<text x="830" y="184" class="c20-lb">Agent 判断 → 执行 → 检查，全程留痕</text>
-<rect x="276" y="228" width="150" height="52" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
-<text x="351" y="260" text-anchor="middle" class="c20-nt">高风险操作</text>
-<line x1="426" y1="254" x2="462" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<rect x="466" y="228" width="180" height="52" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="556" y="252" text-anchor="middle" class="c20-nt">生成操作方案</text>
-<text x="556" y="272" text-anchor="middle" class="c20-ns">提交审批（任务暂停）</text>
-<line x1="646" y1="254" x2="682" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<rect x="686" y="228" width="180" height="52" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2.5"/>
-<text x="776" y="252" text-anchor="middle" class="c20-nt">人工决策</text>
-<text x="776" y="272" text-anchor="middle" class="c20-ns">等待中…</text>
-<line x1="866" y1="254" x2="902" y2="254" stroke="#64748b" stroke-width="2" marker-end="url(#c20-ar)"/>
-<rect x="906" y="228" width="194" height="52" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text x="1003" y="252" text-anchor="middle" class="c20-nt">执行 → 审计记录</text>
-<text x="1003" y="272" text-anchor="middle" class="c20-ns">Audit Trail 留存</text>
-<text x="50" y="336" class="c20-sec">审批分支（Approval Policy）</text>
-<rect x="50" y="352" width="200" height="66" rx="10" fill="#e6f5f2" stroke="#17968a" stroke-width="2"/>
-<text x="150" y="380" text-anchor="middle" class="c20-nt">Approve</text>
-<text x="150" y="404" text-anchor="middle" class="c20-ns">批准执行</text>
-<rect x="270" y="352" width="200" height="66" rx="10" fill="#fbecec" stroke="#c0504d" stroke-width="2"/>
-<text x="370" y="380" text-anchor="middle" class="c20-nt">Reject</text>
-<text x="370" y="404" text-anchor="middle" class="c20-ns">拒绝执行</text>
-<rect x="490" y="352" width="200" height="66" rx="10" fill="#fdf1e6" stroke="#d97a2e" stroke-width="2"/>
-<text x="590" y="380" text-anchor="middle" class="c20-nt">Modify</text>
-<text x="590" y="404" text-anchor="middle" class="c20-ns">修改后执行</text>
-<rect x="710" y="352" width="200" height="66" rx="10" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
-<text x="810" y="380" text-anchor="middle" class="c20-nt">Escalate</text>
-<text x="810" y="404" text-anchor="middle" class="c20-ns">升级处理</text>
-<rect x="930" y="352" width="170" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
-<text x="1015" y="380" text-anchor="middle" class="c20-nt">Timeout</text>
-<text x="1015" y="404" text-anchor="middle" class="c20-ns">超时按策略处理</text>
-<rect x="50" y="426" width="1050" height="80" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="74" y="456" class="c20-nt">审批暂停与恢复</text>
-<text x="74" y="484" class="c20-ns">审批前暂停任务 → 等待人工决策 → 恢复任务执行（与图15 Durable Execution 的状态保存机制衔接）</text>
-<rect x="50" y="516" width="1050" height="126" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
-<text x="74" y="548" class="c20-nt" fill="#8a6d1a">边界说明</text>
-<text x="74" y="578" class="c20-kp">• HITL（Human-in-the-Loop）是更广义的人机协同机制，还有 Human-on-the-Loop（事后监督）等形态；</text>
-<text x="74" y="606" class="c20-kp">Approval（审批）是其中一种正式控制方式。</text>
-<text x="74" y="634" class="c20-kp">• 人工审批不能替代身份权限、安全校验和执行审计——人是最后一道闸，不是唯一的闸。</text>
+<text x="50" y="170" class="c20-sec">一次 Agent 任务的执行链路（Trace 与 Span）</text>
+<rect x="50" y="186" width="1050" height="150" rx="12" fill="#ffffff" stroke="#dde4ec"/>
+<rect x="70" y="200" width="1010" height="26" rx="6" fill="#7a5bb5" opacity="0.25"/>
+<text x="78" y="218" class="c20-ns" fill="#4a3670">Trace：用户请求 → 最终输出（完整链路）</text>
+<rect x="70" y="234" width="990" height="24" rx="6" fill="#7a5bb5" opacity="0.45"/>
+<text x="78" y="251" class="c20-ns" fill="#ffffff">Span：Agent 主循环</text>
+<rect x="90" y="266" width="180" height="24" rx="6" fill="#2f6fb2" opacity="0.6"/>
+<text x="98" y="283" class="c20-ns" fill="#fff">LLM Call 1</text>
+<rect x="290" y="266" width="220" height="24" rx="6" fill="#d97a2e" opacity="0.6"/>
+<text x="298" y="283" class="c20-ns" fill="#fff">Tool Call → MCP Server</text>
+<rect x="530" y="266" width="180" height="24" rx="6" fill="#2f6fb2" opacity="0.6"/>
+<text x="538" y="283" class="c20-ns" fill="#fff">LLM Call 2</text>
+<rect x="730" y="266" width="150" height="24" rx="6" fill="#94a3b8" opacity="0.5"/>
+<text x="738" y="283" class="c20-ns" fill="#fff">Final Output</text>
+<text x="50" y="352" class="c20-sec">三个主要观察维度</text>
+<rect x="50" y="368" width="340" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="220" y="400" text-anchor="middle" class="c20-nt">Traces 链路</text>
+<line x1="80" y1="416" x2="360" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
+<text x="74" y="444" class="c20-kp">完整执行链路与调用关系</text>
+<text x="74" y="472" class="c20-kp">每一步的输入输出与耗时</text>
+<text x="74" y="500" class="c20-kp">定位"卡在哪一步"</text>
+<rect x="410" y="368" width="340" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="580" y="400" text-anchor="middle" class="c20-nt">Logs 日志</text>
+<line x1="440" y1="416" x2="720" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
+<text x="434" y="444" class="c20-kp">具体事件和错误信息</text>
+<text x="434" y="472" class="c20-kp">工具报错、模型异常</text>
+<text x="434" y="500" class="c20-kp">还原现场细节</text>
+<rect x="770" y="368" width="330" height="150" rx="12" fill="#f1ecfa" stroke="#7a5bb5" stroke-width="2"/>
+<text x="935" y="400" text-anchor="middle" class="c20-nt">Metrics 指标</text>
+<line x1="800" y1="416" x2="1070" y2="416" stroke="#d4c8ec" stroke-width="1.5"/>
+<text x="794" y="444" class="c20-kp">延迟 / 吞吐 / 成功率</text>
+<text x="794" y="472" class="c20-kp">Token Usage 与 Cost</text>
+<text x="794" y="500" class="c20-kp">趋势与异常波动</text>
+<rect x="50" y="522" width="1050" height="124" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
+<text x="74" y="554" class="c20-nt" fill="#8a6d1a">要点</text>
+<text x="74" y="582" class="c20-kp">Observability 的目的是理解运行过程、定位故障和持续改进，而不是简单展示一个监控大屏。</text>
+<text x="74" y="610" class="c20-kp">Agent 链路长、不确定性高：没有 Trace 级观测，"它为什么这么做"将永远无法回答。</text>
+<text x="74" y="636" class="c20-lb">与评估（图19）的区别：Observability 看线上真实运行，Evaluations 看测试集上的任务表现。</text>
 </g>
 <g id="c20-mechanism">
 <rect x="1150" y="140" width="410" height="252" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="176" class="c20-sec">工作机制</text>
-<text x="1174" y="208" class="c20-kp">1. 按风险等级定义审批策略</text>
-<text x="1174" y="236" class="c20-kp">2. 高风险操作触发审批暂停</text>
-<text x="1174" y="264" class="c20-kp">3. 人工决策：批准/拒绝/修改/升级</text>
-<text x="1174" y="292" class="c20-kp">4. 超时按预设策略处理</text>
-<text x="1174" y="320" class="c20-kp">5. 执行结果留存审计记录</text>
-<text x="1174" y="348" class="c20-kp">6. 审批策略随风险认知迭代</text>
+<text x="1174" y="208" class="c20-kp">1. 为每次任务生成 Trace</text>
+<text x="1174" y="236" class="c20-kp">2. 每个环节记录为 Span</text>
+<text x="1174" y="264" class="c20-kp">3. 事件与错误写入 Logs</text>
+<text x="1174" y="292" class="c20-kp">4. 延迟/Token/成本聚合成</text>
+<text x="1190" y="316" class="c20-kp">Metrics</text>
+<text x="1174" y="344" class="c20-kp">5. 三者关联下钻定位问题</text>
 </g>
 <g id="c20-application">
 <rect x="1150" y="412" width="410" height="218" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="1174" y="448" class="c20-sec">应用场景</text>
-<text x="1174" y="480" class="c20-kp">• 资金、权限变更类操作管控</text>
-<text x="1174" y="508" class="c20-kp">• 对外发送内容的发布审核</text>
-<text x="1174" y="536" class="c20-kp">• 异常升级与人工接管</text>
-<text x="1174" y="564" class="c20-kp">• 合规审计与责任追溯</text>
+<text x="1174" y="480" class="c20-kp">• 生产故障排查与根因分析</text>
+<text x="1174" y="508" class="c20-kp">• Token 成本与用量核算</text>
+<text x="1174" y="536" class="c20-kp">• 慢请求与失败率优化</text>
+<text x="1174" y="564" class="c20-kp">• 行为审计与合规追溯</text>
 </g>
 <g id="c20-keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="64" y="686" class="c20-sec">关键认知</text>
-<text x="64" y="716" class="c20-kp">• 自主与管控的平衡点由风险决定：低风险自动执行保效率，高风险人工审批保安全。</text>
-<text x="64" y="746" class="c20-kp">• 审批不是单点按钮，而是策略体系：分支处理、超时策略、审计留存共同构成闭环。</text>
-<text x="64" y="776" class="c20-kp">• HITL 是广义协同框架，Approval 是其中一种控制方式；人工判断嵌入流程的位置需要设计，而非临时想起。</text>
+<text x="64" y="716" class="c20-kp">• Trace 是完整链路，Span 是链路中的环节；嵌套的 Span 结构还原"谁调用了谁、各花了多久"。</text>
+<text x="64" y="746" class="c20-kp">• Traces / Logs / Metrics 三支柱互补：链路看结构，日志看细节，指标看趋势。</text>
+<text x="64" y="776" class="c20-kp">• 观测数据同时是评估与优化的原料：线上轨迹可回流为测试集与改进依据。</text>
 </g>
 <g id="c20-summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>
-<text x="800" y="855" text-anchor="middle" class="c20-sm">人在回路是 Agent 落地的安全阀：让关键决策留在人手中，让重复执行交给机器</text>
+<text x="800" y="855" text-anchor="middle" class="c20-sm">可观测性让 Agent 从黑盒变成可解释、可诊断、可优化的运行系统</text>
 </g>
 </svg>
 </template>
@@ -2085,18 +2085,18 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 var BASE_TITLE = 'Agent 时代的 20 个基本概念：一图读懂';
 
 var THEMES = [
-  { id: 1, name: '01 模型基础与运行机制', question: 'Agent 如何思考？', color: 'var(--p1)' },
-  { id: 2, name: '02 知识与上下文工程', question: 'Agent 如何获得信息？', color: 'var(--p2)' },
-  { id: 3, name: '03 Agent 能力与执行', question: 'Agent 如何采取行动？', color: 'var(--p3)' },
-  { id: 4, name: '04 Agent 治理与运营', question: 'Agent 如何可靠运行？', color: 'var(--p4)' }
+  { id: 1, name: '01 模型基础与运行机制', stage: '第一阶段 · 理解模型', question: 'Agent 如何思考？', color: 'var(--p1)' },
+  { id: 2, name: '02 知识与上下文工程', stage: '第二阶段 · 组织知识', question: 'Agent 如何获得信息？', color: 'var(--p2)' },
+  { id: 3, name: '03 Agent 能力与执行', stage: '第三阶段 · 赋予行动能力', question: 'Agent 如何采取行动？', color: 'var(--p3)' },
+  { id: 4, name: '04 Agent 治理与运营', stage: '第四阶段 · 保障可靠运行', question: 'Agent 如何可靠运行？', color: 'var(--p4)' }
 ];
 
 var CONCEPTS = [
-  { num: '01', en: 'Transformer & Self-Attention', cn: 'Transformer 与自注意力', desc: '大语言模型的基本架构：通过自注意力机制理解上下文中的信息。' },
-  { num: '02', en: 'Tokenization', cn: 'Token 化', desc: '模型如何将人类语言转换为数字序列，Token 是处理文本的基本单位。' },
-  { num: '03', en: 'Embeddings', cn: '向量嵌入', desc: '信息如何转换为向量表示：语义相近的内容在向量空间中彼此接近。' },
-  { num: '04', en: 'Inference & Serving', cn: '模型推理与部署', desc: '模型如何从输入生成输出，并作为服务稳定运行。' },
-  { num: '05', en: 'Pretraining & Fine-tuning', cn: '预训练与微调', desc: '模型能力如何形成，又如何适配特定任务。' },
+  { num: '01', en: 'Tokenization', cn: 'Token 化', desc: '模型如何将人类语言转换为数字序列，Token 是处理文本的基本单位。' },
+  { num: '02', en: 'Embeddings', cn: '向量嵌入', desc: '信息如何转换为向量表示：语义相近的内容在向量空间中彼此接近。' },
+  { num: '03', en: 'Transformer & Self-Attention', cn: 'Transformer 与自注意力', desc: '大语言模型的基本架构：通过自注意力机制理解上下文中的信息。' },
+  { num: '04', en: 'Pretraining & Fine-tuning', cn: '预训练与微调', desc: '模型能力如何形成，又如何适配特定任务。' },
+  { num: '05', en: 'Inference & Serving', cn: '模型推理与部署', desc: '模型如何从输入生成输出，并作为服务稳定运行。' },
   { num: '06', en: 'Context Engineering', cn: '上下文工程', desc: '如何系统性组织模型需要的信息，让模型在正确的上下文中完成任务。' },
   { num: '07', en: 'Structured Outputs', cn: '结构化输出', desc: '如何让模型输出能够被程序可靠使用的数据。' },
   { num: '08', en: 'RAG', cn: '检索增强生成', desc: '如何通过外部知识增强生成，让模型"带着资料回答问题"。' },
@@ -2104,14 +2104,14 @@ var CONCEPTS = [
   { num: '10', en: 'Agent Memory', cn: 'Agent 记忆', desc: 'Agent 如何在多轮任务和长期交互中保留有价值的信息。' },
   { num: '11', en: 'Tool Calling', cn: '工具调用', desc: '模型如何通过外部工具完成实际操作：模型负责决策，环境负责执行。' },
   { num: '12', en: 'MCP', cn: '模型上下文协议', desc: '如何以标准化方式连接模型应用与外部工具、资源和上下文。' },
-  { num: '13', en: 'Agent Orchestration', cn: 'Agent 编排', desc: 'Agent 如何理解目标、规划任务并组织多个步骤的执行。' },
-  { num: '14', en: 'Agent Skills', cn: 'Agent 技能', desc: '如何将专业知识、操作方法和工具封装为可复用能力。' },
+  { num: '13', en: 'Agent Skills', cn: 'Agent 技能', desc: '如何将专业知识、操作方法和工具封装为可复用能力。' },
+  { num: '14', en: 'Agent Orchestration', cn: 'Agent 编排', desc: 'Agent 如何理解目标、规划任务并组织多个步骤的执行。' },
   { num: '15', en: 'Durable Execution & State Management', cn: '持久化执行与状态管理', desc: 'Agent 如何可靠地完成跨越较长时间的复杂任务。' },
-  { num: '16', en: 'Agent Evaluations', cn: 'Agent 评估', desc: '如何判断 Agent 是否真正完成了任务。' },
-  { num: '17', en: 'AI Observability', cn: 'AI 可观测性', desc: '如何观察和分析 Agent 的实际运行过程。' },
-  { num: '18', en: 'AI Security', cn: 'AI 安全', desc: '如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。' },
-  { num: '19', en: 'Agent Identity, Permissions & Sandbox', cn: '身份、权限与沙箱', desc: 'Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。' },
-  { num: '20', en: 'Human-in-the-Loop & Approval', cn: '人在回路与人工审批', desc: '哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。' }
+  { num: '16', en: 'Agent Identity, Permissions & Sandbox', cn: '身份、权限与沙箱', desc: 'Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。' },
+  { num: '17', en: 'AI Security', cn: 'AI 安全', desc: '如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。' },
+  { num: '18', en: 'Human-in-the-Loop & Approval', cn: '人在回路与人工审批', desc: '哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。' },
+  { num: '19', en: 'Agent Evaluations', cn: 'Agent 评估', desc: '如何判断 Agent 是否真正完成了任务。' },
+  { num: '20', en: 'AI Observability', cn: 'AI 可观测性', desc: '如何观察和分析 Agent 的实际运行过程。' }
 ];
 
 var current = -1; // -1 表示目录页
@@ -2123,7 +2123,7 @@ function renderHome() {
   var html = '';
   THEMES.forEach(function (t, ti) {
     html += '<div class="ui-theme" style="--tc:' + t.color + '">';
-    html += '<div class="ui-theme-head"><h2>' + t.name + '</h2><span>' + t.question + '</span></div>';
+    html += '<div class="ui-theme-head"><h2>' + t.name + '</h2><span>' + t.stage + ' · ' + t.question + '</span></div>';
     html += '<div class="ui-grid">';
     for (var i = ti * 5; i < ti * 5 + 5; i++) {
       var c = CONCEPTS[i];

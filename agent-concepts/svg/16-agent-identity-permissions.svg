@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-19 desc-19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-19">19 身份、权限与沙箱 — Agent Identity, Permissions &amp; Sandbox</title>
-<desc id="desc-19">Agent 时代的 20 个基本概念，第 19 张：身份、权限与沙箱。Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。</desc>
+<svg role="img" aria-labelledby="title-16 desc-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-16">16 身份、权限与沙箱 — Agent Identity, Permissions &amp; Sandbox</title>
+<desc id="desc-16">Agent 时代的 20 个基本概念，第 16 张：身份、权限与沙箱。Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#7a5bb5"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">19</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">16</text>
 <text x="132" y="66" class="h1">Agent Identity, Permissions &amp; Sandbox</text>
 <text x="132" y="98"><tspan class="hcn">身份、权限与沙箱</tspan><tspan class="dfn" dx="14">Agent 以谁的身份执行，可以访问什么资源，能够执行哪些操作</tspan></text>
 </g>
@@ -91,7 +91,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <text x="1174" y="480" class="kp">• 企业 Agent 权限体系设计</text>
 <text x="1174" y="508" class="kp">• 代码执行类功能的隔离</text>
 <text x="1174" y="536" class="kp">• 跨系统操作的身份映射</text>
-<text x="1174" y="564" class="kp">• 与图18协同：威胁防护 + 授权隔离</text>
+<text x="1174" y="564" class="kp">• 与图17协同：威胁防护 + 授权隔离</text>
 </g>
 <g id="keypoints">
 <rect x="40" y="650" width="1520" height="152" rx="12" fill="#ffffff" stroke="#dde4ec"/>

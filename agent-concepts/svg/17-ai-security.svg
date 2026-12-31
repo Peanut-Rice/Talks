@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-18 desc-18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-18">18 AI 安全 — AI Security</title>
-<desc id="desc-18">Agent 时代的 20 个基本概念，第 18 张：AI 安全。如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。</desc>
+<svg role="img" aria-labelledby="title-17 desc-17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-17">17 AI 安全 — AI Security</title>
+<desc id="desc-17">Agent 时代的 20 个基本概念，第 17 张：AI 安全。如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#c0504d"/></marker>
@@ -21,7 +21,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#7a5bb5"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">18</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">17</text>
 <text x="132" y="66" class="h1">AI Security</text>
 <text x="132" y="98"><tspan class="hcn">AI 安全</tspan><tspan class="dfn" dx="14">如何防止 AI 系统受到恶意输入、数据泄露和不可信内容的影响</tspan></text>
 </g>
@@ -65,7 +65,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect x="50" y="456" width="1050" height="98" rx="12" fill="#fdf9ec" stroke="#d9c48a" stroke-width="1.5"/>
 <text x="74" y="486" class="nt" fill="#8a6d1a">边界说明</text>
 <text x="74" y="514" class="kp">Prompt Injection 不能仅靠提示词声明"禁止执行恶意指令"来彻底解决，</text>
-<text x="74" y="542" class="kp">必须结合权限隔离、工具限制和执行环境控制（见图19）共同防御。</text>
+<text x="74" y="542" class="kp">必须结合权限隔离、工具限制和执行环境控制（见图16）共同防御。</text>
 <rect x="50" y="566" width="1050" height="74" rx="12" fill="#ffffff" stroke="#dde4ec"/>
 <text x="74" y="598" class="sec">其他威胁类型</text>
 <text x="74" y="626" class="kp">Jailbreak 越狱诱导 · Data Leakage 数据泄露 · Sensitive Information Exposure 敏感信息暴露 · Supply Chain Risks 供应链风险（模型/依赖/插件）</text>
@@ -93,7 +93,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <text x="64" y="686" class="sec">关键认知</text>
 <text x="64" y="716" class="kp">• 间接注入最危险：恶意指令藏在 Agent 读取的文档/网页里，借 Agent 之手执行——防御靠隔离与权限，不靠"自觉"。</text>
 <text x="64" y="746" class="kp">• 安全是纵深体系：隔离、标记、优先级、过滤、检查、校验多层叠加，任何单层都可被绕过。</text>
-<text x="64" y="776" class="kp">• AI Security 聚焦内容与数据威胁；身份授权与沙箱隔离由图19单独承担，两者协同构成完整防线。</text>
+<text x="64" y="776" class="kp">• AI Security 聚焦内容与数据威胁；身份授权与沙箱隔离由图16单独承担，两者协同构成完整防线。</text>
 </g>
 <g id="summary">
 <rect x="40" y="822" width="1520" height="52" rx="12" fill="#7a5bb5"/>

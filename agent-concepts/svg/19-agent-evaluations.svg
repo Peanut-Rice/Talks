@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-16 desc-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-16">16 Agent 评估 — Agent Evaluations</title>
-<desc id="desc-16">Agent 时代的 20 个基本概念，第 16 张：Agent 评估。如何判断 Agent 是否真正完成了任务。</desc>
+<svg role="img" aria-labelledby="title-19 desc-19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-19">19 Agent 评估 — Agent Evaluations</title>
+<desc id="desc-19">Agent 时代的 20 个基本概念，第 19 张：Agent 评估。如何判断 Agent 是否真正完成了任务。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#7a5bb5"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">16</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">19</text>
 <text x="132" y="66" class="h1">Agent Evaluations</text>
 <text x="132" y="98"><tspan class="hcn">Agent 评估</tspan><tspan class="dfn" dx="14">如何判断 Agent 是否真正完成了任务</tspan></text>
 </g>

@@ -1,6 +1,6 @@
-<svg role="img" aria-labelledby="title-20 desc-20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<title id="title-20">20 人在回路与人工审批 — Human-in-the-Loop &amp; Approval</title>
-<desc id="desc-20">Agent 时代的 20 个基本概念，第 20 张：人在回路与人工审批。哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。</desc>
+<svg role="img" aria-labelledby="title-18 desc-18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<title id="title-18">18 人在回路与人工审批 — Human-in-the-Loop &amp; Approval</title>
+<desc id="desc-18">Agent 时代的 20 个基本概念，第 18 张：人在回路与人工审批。哪些任务可以由 Agent 自主执行，哪些必须经过人工确认。</desc>
 <defs>
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/></marker>
 <style>
@@ -20,7 +20,7 @@ text{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro
 <rect width="1600" height="10" fill="#7a5bb5"/>
 <g id="header">
 <rect x="40" y="34" width="72" height="72" rx="14" fill="#7a5bb5"/>
-<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">20</text>
+<text x="76" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">18</text>
 <text x="132" y="66" class="h1">Human-in-the-Loop &amp; Approval</text>
 <text x="132" y="98"><tspan class="hcn">人在回路与人工审批</tspan><tspan class="dfn" dx="14">哪些任务可以由 Agent 自主执行，哪些必须经过人工确认</tspan></text>
 </g>

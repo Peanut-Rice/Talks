@@ -126,6 +126,14 @@ function goHome() {
   showHomeView();
 }
 
+function goBack() {
+  if (current >= 0) {
+    goHome();
+    return;
+  }
+  window.location.href = '../index.html';
+}
+
 function step(d) { showConcept(current + d); }
 
 function toggleZoom() {
